@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cena con delitto</title>
+<meta name="claude:search" content="App per giocare una cena con delitto tra amici senza un master: si sceglie un caso, il numero di giocatori e i nomi, l'app distribuisce personaggi in buste segrete e fa da narratore portata per portata, con indizi sigillati, timer, voto segreto passando il telefono e una busta finale che si apre tenendo premuto il sigillo. Stile notturno a riquadri con illustrazioni a filo animate; è un murder mystery party, un gioco di ruolo da tavola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasione: una serata con delitto, notturna ed elegante
+   IDEA un invito notturno: buste con la ceralacca, un menù a riquadri, disegni a filo che si muovono come fiamme di candela
+   PICTURE l'illustrazione animata di ogni caso e la busta finale con il sigillo da spezzare
+   COLOUR notte d'inchiostro, riquadri prugna scuro, ceralacca, oro di candela, un accento per caso
+   TYPE Instrument Serif per i titoli, Manrope per il testo
+   LAYOUT riquadri a griglia: titolo e disegno in alto, il lavoro sotto; su telefono una colonna */
+:root{color-scheme:dark;--bg:#110e15;--tile:#1b1721;--tile2:#252030;--line:#332c3d;--ink:#f4f0f7;--mute:#ada3b8;--wax:#e23b52;--gold:#dcb66e;--paper:#f8f5ef;--acc:#dcb66e;--r:22px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+[data-case=nando]{--acc:#f3bb4f}[data-case=villa]{--acc:#dcb66e}[data-case=porto]{--acc:#5fc8c2}[data-case=rifugio]{--acc:#9cc8f4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(1100px 520px at 75% -12%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%) no-repeat,var(--bg);min-height:100vh}
+h1,h2,.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.03;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--acc)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(16px,4vw)}
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.4vw,28px)}
+.tile h3{margin:0 0 10px;font-size:17px;font-weight:800}
+.btn{min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--tile2);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--acc)}.btn.main{background:var(--acc);border-color:var(--acc);color:#15111a}.btn.wax{background:var(--wax);border-color:var(--wax);color:#fff}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.small{font-size:14px;color:var(--mute)}.mute{color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ill{display:block;width:100%;height:auto;color:var(--ink)}.ill .a{stroke:var(--acc)}.ill .m{stroke:var(--mute)}.ill .fa{fill:var(--acc);stroke:none}.ill .fw{fill:var(--wax);stroke:none}.ill .fg{fill:var(--gold);stroke:none}.ill .fb{fill:var(--tile);stroke:none}.ill .w{stroke:var(--wax)}
+.ill .sl{font-family:"Instrument Serif",serif;font-size:19px;fill:var(--gold);stroke:none}
+@keyframes flick{0%,100%{transform:scaleY(1) skewX(0)}30%{transform:scaleY(1.14) skewX(4deg)}62%{transform:scaleY(.9) skewX(-3deg)}}
+@keyframes lift{0%,34%,100%{transform:none}47%,74%{transform:translate(6px,-40px) rotate(9deg)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}25%{opacity:.95}100%{transform:translateY(-34px);opacity:0}}
+@keyframes pulse{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes spark{0%,84%,100%{opacity:0}86%,91%{opacity:1}88%{opacity:.2}}
+@keyframes fall{0%{transform:translateY(-10px)}100%{transform:translateY(160px)}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes inUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ill .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.7s ease-in-out infinite}
+.ill .cloche{transform-box:fill-box;transform-origin:90% 100%;animation:lift 6.5s ease-in-out infinite}
+.ill .steam,.ill .bubble{animation:rise 3s ease-in infinite}.ill .bubble{animation-duration:2.4s;animation-timing-function:linear}
+.ill .wave,.ill .tw{animation:pulse 1.9s ease-in-out infinite}.ill .spark{animation:spark 4s linear infinite}
+.ill .snow{animation:fall 6s linear infinite}.ill .glow{animation:glow 2.6s ease-in-out infinite}.ill .float{animation:float 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-case="nando">
+<style>
+.top{padding-block:18px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.brand b{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1}
+.seal{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 34% 30%,#f06a7b,#c51f3a 55%,#7a0c1f);color:#f6d891;font-family:"Instrument Serif",serif;box-shadow:inset 0 -3px 6px rgba(0,0,0,.3)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--tile)}
+.tabs a{flex:none;color:var(--mute);text-decoration:none;padding:9px 15px;border-radius:999px;font-weight:700;font-size:14px}
+.tabs a.on{background:var(--ink);color:var(--bg)}
+main{padding-block:12px 70px}
+@media(max-width:640px){.top .wrap{flex-direction:column;align-items:stretch}.tabs{border-radius:16px;justify-content:space-between}.tabs a{padding:8px 9px;font-size:13px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#prepara"><span class="seal" style="width:38px;height:38px;font-size:22px">D</span><b>Cena con delitto</b></a>
+    <nav class="tabs" id="tabs" aria-label="Sezioni"><a href="#prepara" data-v="prepara">Prepara</a><a href="#buste" data-v="buste">Buste</a><a href="#serata" data-v="serata">Serata</a><a href="#regole" data-v="regole">Regole</a><a href="#busta" data-v="busta">La mia busta</a></nav>
+  </div>
+</header>
+
+<style>
+.sec{margin-top:44px}.sec>h2{font-size:clamp(32px,4vw,44px);margin:0 0 6px}.sec>.lead{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.hero .intro{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.hero h1{font-size:clamp(46px,6.4vw,78px);margin:0}
+.hero .intro p{margin:0;font-size:18px;color:var(--mute);max-width:52ch}
+.hero .art{display:grid;place-items:center;padding:20px}
+.hero .art .ill{max-width:440px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .art .ill{max-width:340px}}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.how{grid-template-columns:minmax(0,1fr)}}
+.how .tile{padding:20px}.how b{display:block;font-size:16px;margin-bottom:4px}.how p{margin:0;font-size:15px;color:var(--mute)}
+.how .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);font-weight:800;margin-bottom:10px}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cases{grid-template-columns:minmax(0,1fr)}}
+.case{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 18px;position:relative;transition:border-color .2s,transform .2s}
+.case:hover{transform:translateY(-3px)}.case:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.case.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.case .ill{height:120px;margin-bottom:6px}
+.case .era{font-size:13px;font-weight:700;color:var(--acc)}
+.case .ct{font-family:"Instrument Serif",serif;font-size:28px;line-height:1.05}
+.case .cd{font-size:15px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chip{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.case .pick{position:absolute;top:14px;right:14px;font-size:12.5px;font-weight:800;background:var(--acc);color:#15111a;padding:3px 10px;border-radius:999px}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}
+@media(max-width:860px){.setup{grid-template-columns:minmax(0,1fr)}}
+.stepper{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.stepper button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--tile2);font-size:22px;cursor:pointer}
+.stepper input{width:90px;height:56px;text-align:center;font-family:"Instrument Serif",serif;font-size:36px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.names label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.names input{width:100%;height:44px;padding:0 12px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.warn{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--wax) 14%,transparent);border:1px solid color-mix(in srgb,var(--wax) 60%,transparent);margin:10px 0}
+.hint{color:var(--mute);font-size:15px;margin:10px 0}
+.assign{display:grid;gap:6px}
+.assign label{display:grid;grid-template-columns:minmax(80px,30%) minmax(0,1fr);gap:10px;align-items:center;font-weight:700;font-size:15px}
+.assign select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 10px;font-size:15px;font-weight:500}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.info{grid-template-columns:minmax(0,1fr)}}
+.info p{margin:0}
+</style>
+
+<style>
+.envs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.envt{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.envb{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:14px}
+.envb:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.envb .ill{transition:transform .25s}.envb:hover .ill{transform:translateY(-4px) rotate(-1.5deg)}
+.envb .nm{display:block;text-align:center;font-weight:800;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.envb .st{display:block;text-align:center;font-size:13px;color:var(--mute)}
+.envt.open .ill{opacity:.5}
+.meta{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap;font-size:14px}
+.code{font-weight:800;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.meta button,.meta a{min-height:36px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--tile2);cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.ways{grid-template-columns:minmax(0,1fr)}}
+.ways p{margin:0 0 8px;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#15111a;background:var(--acc);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.finalnote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:14px}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;z-index:40;background:rgba(9,6,12,.86);overflow:auto;padding:28px 12px;display:grid;justify-items:center;align-items:start}
+.ov[hidden]{display:none}
+.dlg{width:100%;max-width:520px;margin-top:6vh;text-align:center;animation:inUp .3s ease}
+.dlg h2{font-size:38px;margin:14px 0 8px}.dlg p{color:var(--mute)}
+.dlg .row{justify-content:center;margin-top:18px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:16px;text-align:left}
+.picks button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--tile)}
+.picks button:hover,.picks button:focus-visible{border-color:var(--acc)}
+.picks b{display:block}.picks span{font-size:13px;color:var(--mute)}
+.bigenv{position:relative;width:min(300px,78vw);aspect-ratio:3/2;margin:0 auto;perspective:900px}
+.bigenv>div{position:absolute;border-radius:12px}
+.bigenv .bk{inset:0;background:#d9d0c1}
+.bigenv .lt{left:7%;right:7%;top:8%;bottom:6%;background:var(--paper);border-radius:6px;transition:transform .7s .35s ease;background-image:repeating-linear-gradient(transparent 0 18px,#e2dccf 18px 19px);background-position:0 34px;background-size:76% 100%;background-repeat:no-repeat;background-origin:content-box;padding:0 12%}
+.bigenv .fr{inset:0;background:#efe9dd;clip-path:polygon(0 34%,50% 64%,100% 34%,100% 100%,0 100%)}
+.bigenv .fl{left:0;right:0;top:0;height:64%;background:#e6decf;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .5s ease;border-radius:12px 12px 0 0}
+.bigenv .sl{all:unset;position:absolute;left:50%;top:64%;width:70px;height:70px;transform:translate(-50%,-50%);z-index:5;cursor:pointer;border-radius:50%;display:grid;place-items:center;font-family:"Instrument Serif",serif;font-size:34px;color:#f6d891;background:radial-gradient(circle at 34% 30%,#f06a7b,#c51f3a 55%,#7a0c1f);box-shadow:inset 0 -3px 6px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.35);transition:opacity .3s,transform .3s;touch-action:none;user-select:none;-webkit-user-select:none}
+.bigenv .sl:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.bigenv .ring{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);transform:rotate(-90deg);pointer-events:none}
+.bigenv .ring circle{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round}
+.bigenv .bk{z-index:1}.bigenv .lt{z-index:2}.bigenv .fr{z-index:3}.bigenv .fl{z-index:4}
+.bigenv.opened .fl{transform:rotateX(180deg);z-index:1}
+.bigenv.opened .sl{opacity:0;transform:translate(-50%,-50%) scale(1.4);pointer-events:none}
+.bigenv.opened .lt{transform:translateY(-46%)}
+.sheet{width:100%;max-width:700px;background:var(--paper);color:#1e1922;border-radius:18px;padding:clamp(20px,4vw,40px);animation:inUp .35s ease;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.sheet .who{margin:0 0 6px;font-size:14px;color:#6c6371}
+.sheet h2.cn{font-size:clamp(40px,7vw,58px);margin:0}
+.sheet .role{margin:4px 0 16px;font-size:18px;color:#8a6a22;font-weight:700}
+.stamp{display:inline-block;margin:0 0 14px;padding:6px 14px;border:3px solid #c51f3a;color:#c51f3a;font-weight:800;font-size:20px;transform:rotate(-2deg);border-radius:8px}
+.sheet .note{padding:10px 14px;border-left:4px solid #b78f3a;background:#efe9dc;margin-bottom:14px;border-radius:0 10px 10px 0;font-size:15px}
+.sheet section{padding:16px 0;border-top:1px solid #e3ddd2}
+.sheet h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.sheet section p{margin:0 0 6px}.sheet ul{margin:0;padding-left:20px}.sheet li{margin-bottom:6px}
+.sheet .secret,.sheet .kill{padding-inline:14px;border-radius:12px;border-top:0;margin-top:6px}
+.sheet .secret{background:#f1e4e3}.sheet .kill{background:#f2d6d9}
+.sheet .act{margin-bottom:12px}.sheet .act .course{font-weight:800;color:#b0182f;margin:0 0 2px}
+.sheet .small{color:#6c6371}
+.tk{font-weight:800}.pl{color:#6c6371;font-weight:500}
+.sheet .foot{font-size:14px;color:#6c6371;border-top:1px solid #e3ddd2;padding-top:12px;margin:4px 0 0}
+.sheet .bar{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.sheet .btn{background:#1e1922;color:#fff;border-color:#1e1922}
+textarea.dump{width:100%;min-height:50vh;font:14px/1.5 ui-monospace,monospace;padding:12px;border:1px solid #d8d1c4;border-radius:12px;background:#fff;color:#1e1922}
+</style>
+
+<style>
+.courses{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;position:relative}
+.cs{all:unset;box-sizing:border-box;flex:1 0 130px;scroll-snap-align:start;cursor:pointer;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--tile)}
+.cs b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:22px;line-height:1.1}
+.cs span{font-size:12.5px;color:var(--mute);font-weight:600}
+.cs.on{background:var(--acc);border-color:var(--acc);color:#15111a}.cs.on span{color:#15111a}
+.cs.lock{cursor:not-allowed;opacity:.45}.cs:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.shead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.shead .h{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.shead h2{font-size:clamp(38px,5vw,60px);margin:0}
+.kick{margin:0;font-weight:800;color:var(--acc);font-size:15px}
+.narr{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}.narr b{color:var(--ink)}
+.shead .art{display:grid;place-items:center;padding:12px}.shead .art .ill{max-height:200px}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+@media(max-width:860px){.shead,.sgrid{grid-template-columns:minmax(0,1fr)}.shead .art .ill{max-height:150px}}
+.col{display:grid;gap:14px}
+.read{font-size:18px;line-height:1.65}.read .lab{display:block;font-size:13px;font-weight:800;color:var(--gold);margin-bottom:8px}
+.clue{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:var(--tile);border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px}
+.clue.open{cursor:default;border-style:solid;border-color:var(--line);animation:inUp .35s ease}
+.clue .lab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:800;margin-bottom:6px}
+.clue .lab span:last-child{color:var(--mute);font-weight:600}
+.clue p{margin:0;font-size:17px}
+.clue .tap{display:flex;align-items:center;gap:12px;color:var(--mute);font-weight:600}
+.todo ol{margin:0;padding-left:20px}.todo li{margin-bottom:8px}
+.timer .tv{font-family:"Instrument Serif",serif;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.timer.end .tv{color:var(--wax)}
+.timer .row button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--tile2);cursor:pointer;font-weight:700}
+.order{margin:0;padding-left:22px}.order li{margin-bottom:6px}
+.prog{height:8px;border-radius:4px;background:var(--tile2);overflow:hidden;margin:12px 0 6px}.prog span{display:block;height:100%;background:var(--acc);transition:width .4s}
+.res{display:grid;gap:8px;margin-top:10px}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.rs .b{grid-column:1/-1;height:8px;border-radius:4px;background:var(--acc);transform-origin:left;animation:grow .8s ease both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rs .v{font-weight:800;font-variant-numeric:tabular-nums}
+.final{text-align:center}
+.final .bigenv{margin-block:30px 20px}
+.final p{color:var(--mute);margin:6px 0}
+.sol{margin-top:14px}.sol.anim{animation:inUp .6s ease}.final.done .bigenv{margin-top:96px}
+.sol .who{font-size:clamp(48px,8vw,84px);margin:0}
+.sol h3{margin:0 0 8px}
+.sol .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:760px){.sol .grid2{grid-template-columns:minmax(0,1fr)}}
+.sol p{margin:0}.sol ul{margin:0;padding-left:20px}.sol li{margin-bottom:6px}
+.score{display:grid;gap:6px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--tile2)}
+.sc.top{box-shadow:0 0 0 2px var(--acc)}
+.sc .p{font-weight:800}.sc .c{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.sc .g{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.sc .g button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--tile);cursor:pointer;font-weight:800}
+.sc .pt{font-family:"Instrument Serif",serif;font-size:30px;min-width:2ch;text-align:right}
+@media(max-width:520px){.sc{grid-template-columns:minmax(0,1fr) auto}.sc .g{grid-column:1/-1}}
+.navb{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+</style>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules .wide{grid-column:1/-1}
+.rules p{margin:0 0 10px}.rules ol,.rules ul{margin:0;padding-left:20px}.rules li{margin-bottom:8px}
+.toc{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+.toc button{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--tile);cursor:pointer;font-weight:700;font-size:14px}
+.steps{display:grid;gap:10px}
+.st{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.st b{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;line-height:1.1;color:var(--acc)}
+@media(max-width:520px){.st{grid-template-columns:minmax(0,1fr);gap:4px}}
+details{border-top:1px solid var(--line);padding:12px 0}details summary{cursor:pointer;font-weight:800}details p{margin:8px 0 0;color:var(--mute)}
+.pentry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:14px;align-items:stretch}
+@media(max-width:760px){.pentry{grid-template-columns:minmax(0,1fr)}}
+.pentry form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pentry input{flex:1 1 180px;height:56px;font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.pcard{margin-top:18px;display:grid;justify-items:center}
+@media print{.top,.navb,.bar,#view{display:none!important}.ov{position:static;background:none;padding:0}.sheet{box-shadow:none;max-width:none}}
+</style>
+
+<main class="wrap" id="view"><p class="small">Apparecchiamo la tavola…</p></main>
+<div class="ov" id="ov" hidden></div>
+
+<script src="caso-nando.js"></script>
+<script src="caso-villa.js"></script>
+<script src="caso-portofino.js"></script>
+<script src="caso-rifugio.js"></script>
+<script>
+{
+const CASI = window.CASI || [];
+const KEY = "cenaDelitto.v2", MIN_P = 4, MAX_P = 40;
+const SAMPLE = ["Giulia","Marco","Chiara","Luca","Sara","Andrea","Francesca","Davide","Elena","Matteo","Martina","Simone","Valentina","Paolo","Federica","Lorenzo"];
+const NAMES = ["Aldo Ferri","Bruna Valli","Carlo Neri","Dora Bassi","Elio Conti","Fiamma Riva","Guido Sala","Ida Marchi","Lino Greco","Maria Testa","Nino Rizzo","Olga Serra","Piero Gatti","Rina Costa","Sergio Villa","Tina Bruno","Ugo Fabbri","Vera Leone","Walter Pace","Zita Monti"];
+const MINUTES = { aperitivo: 15, delitto: 5, atto: 25, accuse: 15, soluzione: 10 };
+
+const rseed = () => 100 + Math.floor(Math.random() * 900);
+const rng = s => { let x = (s * 16807) % 2147483647 || 1; return () => (x = x * 16807 % 2147483647) / 2147483647; };
+const shuffle = (n, seed) => { const a = [...Array(n).keys()], r = rng(seed * 7 + n); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+/* ---------- illustrazioni a filo ---------- */
+const SV = (vb, inner) => `<svg class="ill" viewBox="${vb}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+function flakes() { const r = rng(42); let s = ""; for (let i = 0; i < 22; i++) s += `<circle class="snow" cx="${(r() * 236 + 2).toFixed(1)}" cy="-4" r="${(1 + r() * 1.4).toFixed(1)}" fill="currentColor" stroke="none" style="animation-duration:${(4 + r() * 5).toFixed(1)}s;animation-delay:${(-r() * 9).toFixed(1)}s"/>`; return s; }
+const ILL = {
+  hero: () => SV("0 0 320 210", `<path class="m" d="M16 194 H304"/>
+    <rect x="44" y="118" width="16" height="76" rx="3"/><path class="m" d="M52 118 V110"/><path class="flame fg" d="M52 82 C44 94 46 104 52 108 C58 104 60 94 52 82 Z"/>
+    <rect x="260" y="134" width="16" height="60" rx="3"/><path class="m" d="M268 134 V126"/><path class="flame fg" style="animation-delay:-.7s" d="M268 98 C260 110 262 120 268 124 C274 120 276 110 268 98 Z"/>
+    <ellipse cx="160" cy="188" rx="80" ry="7"/>
+    <rect class="a" x="130" y="148" width="60" height="38" rx="3"/><path class="a" d="M130 150 L160 170 L190 150"/><circle class="fw" cx="160" cy="170" r="6"/>
+    <g class="cloche"><path class="fb" d="M96 186 C96 122 224 122 224 186 Z"/><path d="M96 186 C96 122 224 122 224 186"/><path class="a" d="M88 186 H232"/><circle class="a" cx="160" cy="120" r="6"/><path class="m" d="M116 152 C122 140 132 134 146 132"/></g>
+    <path class="tw a" d="M112 40 v10 M107 45 h10"/><path class="tw a" style="animation-delay:-1s" d="M214 62 v8 M210 66 h8"/><path class="tw a" style="animation-delay:-1.6s" d="M162 18 v6 M159 21 h6"/>`),
+  nando: () => SV("0 0 240 150", `<path class="steam m" d="M100 60 C94 52 106 46 100 36"/><path class="steam m" style="animation-delay:-1s" d="M120 56 C114 46 126 40 120 28"/><path class="steam m" style="animation-delay:-2s" d="M140 60 C134 52 146 46 140 36"/>
+    <ellipse cx="120" cy="106" rx="84" ry="24"/><ellipse class="m" cx="120" cy="104" rx="58" ry="14"/>
+    <path class="a" d="M80 102 C86 84 154 84 160 102"/><path class="a" d="M88 104 C96 90 144 90 152 104"/><path class="a" d="M96 102 C104 94 136 94 144 102"/><path class="a" d="M104 98 C112 92 128 92 136 98"/><circle class="fa" cx="120" cy="90" r="7"/>
+    <g transform="rotate(-20 196 40)"><rect x="170" y="34" width="52" height="12" rx="6"/><path d="M162 40 H170 M222 40 H230"/></g>`),
+  villa: () => SV("0 0 240 150", `<path class="tw a" d="M42 34 v10 M37 39 h10"/><path class="tw a" style="animation-delay:-1.3s" d="M204 112 v8 M200 116 h8"/>
+    <circle class="bubble fa" cx="112" cy="74" r="2.4"/><circle class="bubble fa" style="animation-delay:-.8s" cx="124" cy="78" r="2"/><circle class="bubble fa" style="animation-delay:-1.6s" cx="132" cy="72" r="1.8"/>
+    <path d="M74 54 Q120 106 166 54 Z"/><path class="a" d="M82 60 Q120 98 158 60"/><path d="M120 80 V130"/><path d="M96 134 Q120 124 144 134"/>
+    <g class="m" transform="translate(168 22) rotate(10)"><path d="M0 18 C8 6 40 6 48 18 C44 32 30 32 24 24 C18 32 4 32 0 18 Z"/><path d="M9 17 q5 -4 10 0 M29 17 q5 -4 10 0"/><path d="M48 18 L58 40"/></g>`),
+  porto: () => SV("0 0 240 150", `<path class="wave a" d="M158 40 Q170 56 158 72"/><path class="wave a" style="animation-delay:-.6s" d="M170 30 Q190 56 170 82"/><path class="wave a" d="M82 40 Q70 56 82 72"/><path class="wave a" style="animation-delay:-.6s" d="M70 30 Q50 56 70 82"/>
+    <rect x="102" y="22" width="36" height="58" rx="18"/><path class="m" d="M106 40 H134 M104 52 H136 M106 64 H134"/><path d="M94 58 Q94 96 120 96 Q146 96 146 58"/><path d="M120 96 V130"/><path d="M98 132 H142"/>
+    <path class="spark w" d="M48 98 L58 110 L52 112 L62 126"/><g class="float m"><path d="M188 114 V96 L202 92 V110"/><circle cx="185" cy="114" r="3.5"/><circle cx="199" cy="110" r="3.5"/></g>`),
+  rifugio: () => SV("0 0 240 150", `<path class="m" d="M0 112 L44 62 L70 88 L112 38 L160 96 L192 70 L240 112"/><path class="m" d="M100 52 L112 38 L124 52"/>
+    <path d="M8 140 H232"/><path d="M86 116 L120 86 L154 116"/><rect x="94" y="112" width="52" height="28"/><rect class="glow fg" x="112" y="119" width="16" height="12" rx="1"/><path d="M136 99 V88 H144 V106"/>
+    <path class="a" d="M176 140 L190 104 L204 140 Z M182 124 H198"/><path class="a" d="M40 140 L50 116 L60 140 Z"/>${flakes()}`),
+  env: (letter, open) => SV("0 0 160 104", `<rect class="a" x="6" y="8" width="148" height="88" rx="9"/>${open ? '<path class="m" d="M6 16 L80 46 L154 16" stroke-dasharray="4 6"/><path class="fw" d="M70 54 a11 11 0 0 1 9 -10 l-2 8 l5 4 l-4 9 a11 11 0 0 1 -8 -11 Z"/><path class="fw" d="M92 52 a11 11 0 0 1 -8 13 l2 -8 l-4 -5 l3 -8 a11 11 0 0 1 7 8 Z"/>' : `<path class="a" d="M6 16 L80 60 L154 16"/><circle class="fw" cx="80" cy="60" r="14"/><text class="sl" x="80" y="66.5" text-anchor="middle">${esc(letter)}</text>`}`)
+};
+
+/* ---------- stato ---------- */
+function fresh() { const n = 16, seed = rseed(); return { cid: CASI[0].id, n, names: SAMPLE.slice(), sample: true, seed, perm: shuffle(n, seed), step: 0, reached: 0, opened: {}, clues: {}, ballots: {}, closed: false, revealed: false, goals: {} }; }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.cid && Array.isArray(s.perm) && s.perm.length === s.n) return s; } catch (e) {} return null; }
+let S = load() || fresh();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const T = { left: 0, run: false, step: -1 };
+function resetNight() { Object.assign(S, { step: 0, reached: 0, clues: {}, ballots: {}, closed: false, revealed: false, goals: {} }); T.step = -1; }
+function resetGame() { resetNight(); S.opened = {}; }
+
+const C = () => CASI.find(c => c.id === S.cid) || CASI[0];
+const ordered = c => c.chars.filter(x => x.core).concat(c.chars.filter(x => !x.core));
+function makeExtra(c, j, seed) {
+  const L = c.extra.length, t = c.extra[j % L];
+  const pool = c.chars.filter(x => x.core && x.id !== c.ghost).map(x => x.id);
+  const r = rng(seed * 31 + j * 17 + 3), picks = [];
+  while (picks.length < 3) { const id = pool[Math.floor(r() * pool.length)]; if (!picks.includes(id)) picks.push(id); }
+  const fill = s => s.replace(/\{\{r(\d)\}\}/g, (m, k) => "[[" + picks[(+k - 1) % 3] + "]]");
+  const round = Math.floor(j / L);
+  return { id: "x" + j, key: "x" + j, extra: 1, n: NAMES[(seed + j * 7) % NAMES.length], r: t.r + (round ? " " + (round + 1) : ""), pub: t.pub, look: "Libero, in tema con l'ambientazione.", sec: t.sec, obj: t.obj.map(fill), know: [], acts: t.acts.map(fill) };
+}
+function entry(c, i, seed) { const o = ordered(c); return i < o.length ? Object.assign({ key: o[i].id }, o[i]) : makeExtra(c, i - o.length, seed); }
+const pname = p => (S.names[p] || "").trim() || "Giocatore " + (p + 1);
+function pmap() { const c = C(), m = {}; S.perm.forEach((ri, p) => { m[entry(c, ri, S.seed).key] = pname(p); }); return m; }
+const codeFor = (c, ri, seed) => c.code + String((ri * 37 + seed) % 100).padStart(2, "0") + "-" + seed;
+function decode(str) {
+  const m = String(str).toUpperCase().replace(/\s/g, "").match(/^([A-Z])(\d{2})-?(\d{3})$/);
+  if (!m) return null;
+  const c = CASI.find(x => x.code === m[1]); if (!c) return null;
+  const seed = +m[3], ri = ((((+m[2] - seed) % 100) + 100) % 100 * 73) % 100;
+  return ri < MAX_P ? { c, ri, seed } : null;
+}
+function nameOf(c, id) { const ch = c.chars.find(x => x.id === id); return ch ? ch.n : id; }
+function fmt(t, c, map) { return esc(t).replace(/\[\[(\w+)\]\]/g, (m, id) => '<b class="tk">' + esc(nameOf(c, id)) + "</b>" + (map && map[id] ? ' <span class="pl">(' + esc(map[id]) + ")</span>" : "")).replace(/\n/g, "<br>"); }
+const plain = (t, c, map) => String(t || "").replace(/\[\[(\w+)\]\]/g, (m, id) => nameOf(c, id) + (map && map[id] ? " (" + map[id] + ")" : ""));
+const narrator = i => (S.seed * 3 + i * 5) % S.n;
+function reader(i, j) { let p = (S.seed + i * 7 + j * 3 + 1) % S.n; if (p === narrator(i) && S.n > 1) p = (p + 1) % S.n; return p; }
+const suspects = c => S.perm.map(ri => entry(c, ri, S.seed)).filter(e => !e.extra && e.key !== c.ghost);
+function tally() { const t = {}; Object.values(S.ballots).forEach(k => { t[k] = (t[k] || 0) + 1; }); return t; }
+
+/* ---------- busta del personaggio ---------- */
+function cardHTML(c, e, player, map) {
+  const acts = c.steps.filter(s => s.k === "atto"), L = t => fmt(t, c, map);
+  return `<p class="who">${player ? "Busta di " + esc(player) : "La tua busta"} · ${esc(c.title)}</p>
+  <h2 class="cn">${esc(e.n)}</h2><p class="role">${esc(e.r)}</p>
+  ${e.killer ? '<div class="stamp">Sei l\'assassino</div>' : ""}
+  ${c.ghost === e.key ? '<div class="note">Sei la vittima: giochi da vivo nell\'antipasto, muori nella portata «Il delitto» e poi continui come Fantasma.</div>' : ""}
+  ${e.extra ? '<div class="note">Ruolo aggiuntivo: non sei un sospettato e non puoi essere l\'assassino, ma i tuoi obiettivi e le tue domande muovono la serata.</div>' : ""}
+  <div class="note">Leggi tutto adesso, con calma. Durante la cena torna qui solo per le azioni della portata in corso.</div>
+  <section><h3>Cosa sanno tutti di te</h3><p>${L(e.pub)}</p><p class="small">Questa parte puoi raccontarla ad alta voce all'aperitivo. Costume: ${L(e.look)}</p></section>
+  <section class="secret"><h3>Il tuo segreto</h3><p>${L(e.sec)}</p></section>
+  ${e.killer && e.killer_info ? `<section class="kill"><h3>Cosa è successo davvero</h3><p>${L(e.killer_info.truth)}</p><h3>Come giocare da assassino</h3><p>${L(e.killer_info.tips)}</p></section>` : ""}
+  <section><h3>I tuoi obiettivi</h3><ul>${e.obj.map(o => "<li>" + L(o) + "</li>").join("")}</ul><p class="small">Ogni obiettivo completato vale un punto nella classifica finale.</p></section>
+  ${e.know && e.know.length ? `<section><h3>Cosa sai</h3><ul>${e.know.map(o => "<li>" + L(o) + "</li>").join("")}</ul></section>` : ""}
+  <section><h3>Le tue azioni, portata per portata</h3>${acts.map((s, i) => `<div class="act"><p class="course">${esc(s.course)}: ${esc(s.title)}</p><p>${L(e.acts[i] || "Improvvisa: fai domande e insegui i tuoi obiettivi.")}</p></div>`).join("")}</section>
+  <p class="foot">Puoi mentire o tacere sui tuoi segreti. Sul delitto (dove eri, cosa hai fatto e visto) ${e.killer ? "puoi mentire: sei l'unico." : "non puoi mentire: al massimo puoi rifiutarti di rispondere."} Non mostrare questa busta a nessuno.</p>`;
+}
+function cardText(c, e, player, map) {
+  const P = t => plain(t, c, map), acts = c.steps.filter(s => s.k === "atto");
+  const out = ["BUSTA DI " + player.toUpperCase() + " · " + c.title, "", e.n + " · " + e.r];
+  if (e.killer) out.push("*** SEI L'ASSASSINO ***");
+  out.push("", "Cosa sanno tutti di te: " + P(e.pub), "Costume: " + P(e.look), "", "Il tuo segreto: " + P(e.sec));
+  if (e.killer && e.killer_info) out.push("", "Cosa è successo davvero: " + P(e.killer_info.truth), "Come giocare da assassino: " + P(e.killer_info.tips));
+  out.push("", "Obiettivi (1 punto ciascuno):", ...e.obj.map(o => "- " + P(o)));
+  if (e.know && e.know.length) out.push("", "Cosa sai:", ...e.know.map(o => "- " + P(o)));
+  out.push("", "Azioni:", ...acts.map((s, i) => s.course + ": " + P(e.acts[i] || "Improvvisa.")));
+  out.push("", "Puoi mentire sui tuoi segreti; sul delitto mente solo l'assassino.");
+  return out.join("\n");
+}
+
+/* ---------- Prepara ---------- */
+function vPrepara() {
+  const c = C(), U = ordered(c).length, n = S.n, opened = Object.keys(S.opened).length;
+  const cases = CASI.map(x => `<button class="case ${x.id === c.id ? "on" : ""}" data-case="${x.id}" data-a="case" data-id="${x.id}" aria-pressed="${x.id === c.id}">
+    ${x.id === c.id ? '<span class="pick">Scelto</span>' : ""}${ILL[x.id]()}<span class="era">${esc(x.era)} · ${esc(x.tone)}</span><span class="ct">${esc(x.title)}</span><span class="cd">${esc(x.sub)}</span>
+    <span class="chips"><span class="chip">${esc(x.durata)}</span><span class="chip">da ${x.min} giocatori</span><span class="chip">${x.chars.length} personaggi</span>${x.id === "nando" ? '<span class="chip">caso di prova</span>' : ""}</span></button>`).join("");
+  const names = Array.from({ length: n }, (_, p) => `<label>${p + 1}<input data-name="${p}" value="${esc(S.names[p] || "")}" placeholder="Giocatore ${p + 1}" aria-label="Nome giocatore ${p + 1}"></label>`).join("");
+  const note = n < c.min ? `<p class="warn">«${esc(c.title)}» richiede almeno ${c.min} giocatori: sotto questo numero mancherebbero personaggi necessari alla soluzione. Aggiungete giocatori o scegliete un altro caso.</p>`
+    : n > U ? `<p class="hint">Il caso ha ${U} personaggi: ${n - U} ${n - U === 1 ? "giocatore riceverà" : "giocatori riceveranno"} un ruolo aggiuntivo creato dall'app, con segreto, obiettivi e azioni. Non sono sospettati, ma giocano come tutti.</p>`
+    : `<p class="hint">In gioco ${n} personaggi su ${U}. Quelli necessari alla soluzione entrano sempre; gli altri si aggiungono in ordine.</p>`;
+  return `<section class="hero"><div class="tile intro"><h1>Cena con delitto</h1>
+      <p>Quattro misteri da giocare a tavola, da ${MIN_P} a ${MAX_P} persone. Giocano tutti, anche chi prepara: l'app fa da narratore, distribuisce le buste segrete e custodisce la soluzione in una busta finale che si apre solo al caffè.</p>
+      <div class="row"><a class="btn main" href="#regole">Leggi come si gioca</a><button class="btn" data-a="goto" data-t="scegli">Prepara la serata</button></div></div>
+    <div class="tile art">${ILL.hero()}</div></section>
+  <div class="how">${[["Scegliete il caso", "Indicate quanti siete e i vostri nomi. L'app assegna i personaggi a caso, senza che nessuno veda chi è l'assassino."], ["Aprite le buste", "Ognuno legge da solo la propria: personaggio, segreto, obiettivi e azioni per ogni portata."], ["Giocate a ogni portata", "L'app racconta e indica chi legge. Gli indizi si svelano uno alla volta, voi recitate e indagate."], ["Votate e scoprite", "Al dolce voto segreto passando il telefono, al caffè si apre la busta finale con soluzione e classifica."]].map((s, i) => `<div class="tile"><span class="n">${i + 1}</span><b>${s[0]}</b><p>${s[1]}</p></div>`).join("")}</div>
+  <section class="sec" id="scegli"><h2>Scegliete il caso</h2><p class="lead">La prima volta iniziate da «L'ultima carbonara»: è più corto e serve a prendere confidenza con il meccanismo.</p><div class="cases">${cases}</div></section>
+  <section class="sec"><h2>Giocatori e personaggi</h2><p class="lead">Chi prepara vede solo nomi e mestieri, mai segreti o colpevole: può giocare come tutti.</p>
+    ${opened ? `<p class="warn">${opened === 1 ? "Una busta è già stata aperta" : opened + " buste sono già state aperte"}. Se cambiate caso, numero di giocatori o ruoli, i personaggi cambiano e le buste vanno riaperte.</p>` : ""}
+    <div class="setup"><div class="tile"><h3>Quanti siete</h3>
+      <div class="stepper"><button data-a="n" data-d="-1" aria-label="Un giocatore in meno">−</button><input id="nIn" type="number" min="${MIN_P}" max="${MAX_P}" value="${n}" aria-label="Numero di giocatori"><button data-a="n" data-d="1" aria-label="Un giocatore in più">+</button><span class="small">da ${MIN_P} a ${MAX_P}</span></div>
+      ${note}${S.sample ? '<p class="small">Nomi di esempio: sostituiteli con i vostri.</p>' : ""}<div class="names">${names}</div></div>
+    <div class="tile"><h3>Chi interpreta chi</h3><p class="small">Estrazione casuale. Potete rimescolare o scambiare a mano, per esempio per adattare i ruoli maschili e femminili, ma fatelo prima di aprire le buste.</p>
+      <div class="assign" id="assign">${assignHTML()}</div>
+      <div class="row" style="margin-top:16px"><button class="btn" data-a="shuffle">Rimescola i ruoli</button><a class="btn main" href="#buste">Vai alle buste</a></div></div></div></section>
+  <section class="sec" data-case="${c.id}"><h2>${esc(c.title)}</h2><p class="lead">${esc(c.place)} · ${esc(c.era)} · ${esc(c.durata)}</p>
+    <div class="info"><div class="tile"><h3>La vittima</h3><p><b>${esc(c.vittima.nome)}</b>. ${esc(c.vittima.desc)}</p></div>
+    <div class="tile"><h3>Dress code per l'invito</h3><p>${esc(c.dress)}</p></div>
+    <div class="tile"><h3>Menù consigliato</h3><p>${esc(c.menu)}</p></div></div></section>`;
+}
+function assignHTML() {
+  const c = C(), opts = Array.from({ length: S.n }, (_, i) => entry(c, i, S.seed));
+  return S.perm.map((ri, p) => `<label><span>${esc(pname(p))}</span><select data-swap="${p}" aria-label="Personaggio di ${esc(pname(p))}">${opts.map((e, i) => `<option value="${i}" ${i === ri ? "selected" : ""}>${esc(e.n)}, ${esc(e.r)}</option>`).join("")}</select></label>`).join("");
+}
+
+/* ---------- Buste ---------- */
+function vBuste() {
+  const c = C();
+  if (S.n < c.min) return `<p class="warn">Servono almeno ${c.min} giocatori per «${esc(c.title)}». <a href="#prepara">Torna a Prepara</a>.</p>`;
+  const envs = S.perm.map((ri, p) => {
+    const e = entry(c, ri, S.seed), code = codeFor(c, ri, S.seed), nm = pname(p), op = !!S.opened[p];
+    const msg = `Cena con delitto «${c.title}». ${nm}, il tuo personaggio è ${e.n} (${e.r}). Apri l'app, vai su «La mia busta» e inserisci il tuo codice segreto: ${code}. Non mostrarlo a nessuno!`;
+    return `<div class="envt ${op ? "open" : ""}"><button class="envb" data-a="open" data-p="${p}" aria-label="Busta di ${esc(nm)}">${ILL.env(nm.charAt(0).toUpperCase(), op)}<span class="nm">${esc(nm)}</span><span class="st">${op ? "aperta · tocca per rileggerla" : "sigillata"}</span></button>
+      <div class="meta"><span class="code">${code}</span><button data-a="copy" data-t="${esc(code)}">Copia</button><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`;
+  }).join("");
+  return `<section class="sec" style="margin-top:20px"><h2>Le buste</h2><p class="lead">${esc(c.title)} · ${S.n} giocatori. Ogni busta è per una sola persona: chi la apre deve essere il suo proprietario. Sotto le buste trovate i tre modi per consegnarle.</p><div class="envs">${envs}</div>
+    <div class="tile finalnote"><span class="seal" style="width:64px;height:64px;font-size:30px">?</span><div><h3 style="margin:0 0 4px">E la busta finale?</h3><p class="mute" style="margin:0">La soluzione non è in nessuna di queste buste. È chiusa nella busta finale, che si apre al caffè dalla scheda «Serata», tenendo premuto il sigillo. Fino ad allora non la vede nessuno, nemmeno chi ha preparato.</p></div></div></section>
+  <section class="sec"><h2>Come consegnarle</h2>
+    <div class="ways"><div class="tile"><h3>Sul telefono di ognuno <span class="tag">consigliato</span></h3><p>Condividete il link dell'app nel gruppo. Mandate a ciascuno, in privato, il codice sotto la sua busta (anche con il tasto WhatsApp). Ognuno lo inserisce in «La mia busta» e può rileggerla quando vuole.</p></div>
+    <div class="tile"><h3>Passando questo telefono</h3><p>Toccate una busta e date il telefono al suo proprietario: la apre, legge e la richiude. Per rileggerla durante la cena, la ritocca quando nessuno guarda.</p></div>
+    <div class="tile"><h3>Su carta</h3><p>Copiate il testo di tutte le buste, incollatelo in un documento, stampate e mettete ogni foglio in una busta vera con il nome.</p><button class="btn" data-a="copyall">Copia tutte le buste</button></div></div></section>`;
+}
+
+/* ---------- Serata ---------- */
+function todo(s, i) {
+  const nr = "<b>" + esc(pname(narrator(i))) + "</b>";
+  if (s.k === "aperitivo") return [`${nr} legge ad alta voce il testo qui accanto.`, "Giro di presentazioni nell'ordine indicato: ognuno dice nome e mestiere del personaggio e racconta «Cosa sanno tutti di te».", "Chiacchierate liberamente, già nei panni dei personaggi.", "Quando tutti si sono presentati, premete «Avanti»."];
+  if (s.k === "delitto") return [`${nr} legge il racconto del delitto, con il tono giusto. Abbassare le luci aiuta.`, "Da questo momento l'assassino è seduto a tavola con voi.", "Premete «Avanti» per cominciare l'indagine."];
+  if (s.k === "atto") return [`${nr} legge ad alta voce il testo di questa portata.`, "Toccate gli indizi uno alla volta: ognuno lo legge ad alta voce la persona indicata.", `Ognuno guarda nella propria busta le azioni per «${esc(s.course)}» e le svolge mentre si mangia: domande, accuse, rivelazioni.`, "Allo scadere del timer, o a fine portata, premete «Avanti»."];
+  if (s.k === "accuse") return [`${nr} legge il testo.`, "Chi vuole fa un'accusa, un minuto a testa: chi è stato, come e perché.", "Voto segreto: passate il telefono, ognuno tocca il proprio nome e sceglie il colpevole.", "Quando hanno votato tutti, chiudete la votazione e passate alla busta finale."];
+  return ["Riunitevi tutti attorno al telefono.", "Se volete, prima chiedete all'assassino di alzarsi e confessare in modo teatrale.", `${nr} tiene premuto il sigillo e legge ad alta voce la soluzione.`, "Segnate gli obiettivi completati e guardate la classifica."];
+}
+function vSerata() {
+  const c = C(), st = c.steps, i = Math.min(S.step, st.length - 1), s = st[i], map = pmap();
+  if (S.n < c.min) return `<p class="warn">Servono almeno ${c.min} giocatori per «${esc(c.title)}». <a href="#prepara">Torna a Prepara</a>.</p>`;
+  if (T.step !== i) { T.step = i; T.run = false; T.left = (MINUTES[s.k] || 20) * 60; }
+  const strip = st.map((x, k) => `<button class="cs ${k === i ? "on" : ""} ${k > S.reached ? "lock" : ""}" data-a="step" data-i="${k}" ${k > S.reached ? 'aria-disabled="true"' : ""}><b>${esc(x.course)}</b><span>${k < i ? "fatto" : k === i ? "ora" : k > S.reached ? "chiusa" : "già vista"}</span></button>`).join("");
+  let main = "", side = `<div class="tile todo"><h3>Cosa fare ora</h3><ol>${todo(s, i).map(t => "<li>" + t + "</li>").join("")}</ol></div>`;
+  if (s.read) main += `<div class="tile read"><span class="lab">Legge ad alta voce ${esc(pname(narrator(i)))}</span>${fmt(s.read, c, map)}</div>`;
+  if (s.k === "aperitivo") side += `<div class="tile"><h3>Ordine delle presentazioni</h3><ol class="order">${S.perm.map((ri, p) => { const e = entry(c, ri, S.seed); return `<li><b>${esc(pname(p))}</b>: ${esc(e.n)}, ${esc(e.r)}</li>`; }).join("")}</ol></div>`;
+  if (s.k === "atto") {
+    const ai = st.slice(0, i + 1).filter(x => x.k === "atto").length;
+    main += (s.clues || []).map((t, j) => { const k = i + "." + j, who = esc(pname(reader(i, j))); return S.clues[k] ? `<div class="clue open"><div class="lab"><span>Indizio ${ai}.${j + 1}</span><span>Lo legge ${who}</span></div><p>${fmt(t, c, map)}</p></div>` : `<button class="clue" data-a="clue" data-k="${k}"><div class="lab"><span>Indizio ${ai}.${j + 1}</span><span>Lo legge ${who}</span></div><span class="tap"><span class="seal" style="width:34px;height:34px;font-size:17px">${ai}</span>Tocca per svelarlo quando ${who} è pronto a leggerlo</span></button>`; }).join("");
+  }
+  if (s.k === "accuse") main += voteHTML(c, map);
+  if (s.k === "soluzione") main += finalHTML(c, map);
+  if (s.k !== "soluzione") {
+    const mm = Math.floor(T.left / 60), ss = T.left % 60;
+    side += `<div class="tile timer ${T.left === 0 ? "end" : ""}"><h3>Timer della portata</h3><span class="tv" id="tv">${mm}:${String(ss).padStart(2, "0")}</span><div class="row" style="margin-top:10px"><button data-a="t-run">${T.run ? "Pausa" : "Avvia"}</button><button data-a="t-add" data-d="-60">−1 min</button><button data-a="t-add" data-d="300">+5 min</button></div><p class="small" style="margin:8px 0 0">Solo un aiuto: il ritmo lo decide la cucina.</p></div>`;
+  }
+  const next = i < st.length - 1 ? `<button class="btn main" data-a="next">Avanti: ${esc(st[i + 1].course)}</button>` : `<button class="btn" data-a="newnight">Ricomincia la serata</button>`;
+  return `<nav class="courses" aria-label="Portate">${strip}</nav>
+    <div class="shead"><div class="tile h"><p class="kick">${esc(s.course)} · portata ${i + 1} di ${st.length}</p><h2>${esc(s.title)}</h2>${s.read ? `<span class="narr">Legge ad alta voce <b>${esc(pname(narrator(i)))}</b></span>` : ""}</div><div class="tile art">${ILL[c.id]()}</div></div>
+    <div class="sgrid"><div class="col">${main}</div><aside class="col">${side}</aside></div>
+    ${s.k === "soluzione" && S.revealed ? solHTML(c, map) : ""}
+    <div class="navb"><button class="btn" data-a="step" data-i="${i - 1}" ${i === 0 ? "disabled" : ""}>Portata precedente</button>${next}</div>`;
+}
+function voteHTML(c, map) {
+  const n = S.n, v = Object.keys(S.ballots).length;
+  if (!S.closed) return `<div class="tile"><h3>Voto segreto</h3><p class="mute" style="margin:0">Passate il telefono: ognuno tocca il proprio nome, sceglie il colpevole e conferma. I voti restano nascosti finché non chiudete la votazione.</p>
+    <div class="prog"><span style="width:${Math.round(v / n * 100)}%"></span></div><p class="small" style="margin:0 0 14px">Hanno votato ${v} su ${n}</p>
+    <div class="row"><button class="btn main" data-a="vstart" ${v >= n ? "disabled" : ""}>${v >= n ? "Hanno votato tutti" : "Vota: passa il telefono"}</button><button class="btn" data-a="vclose">Chiudi la votazione</button></div></div>`;
+  const t = tally(), rows = Object.entries(t).sort((a, b) => b[1] - a[1]), max = rows.length ? rows[0][1] : 1;
+  return `<div class="tile"><h3>Risultato del voto</h3><p class="small" style="margin:0">${v} voti. Il più accusato non è per forza il colpevole: lo dirà la busta finale.</p><div class="res">${rows.map(([k, x]) => `<div class="rs"><span>${fmt("[[" + k + "]]", c, map)}</span><span class="v">${x}</span><span class="b" style="width:${Math.round(x / max * 100)}%"></span></div>`).join("") || '<p class="small">Nessun voto registrato.</p>'}</div>
+    <div class="row" style="margin-top:14px"><button class="btn" data-a="vreopen">Riapri la votazione</button></div></div>`;
+}
+function finalHTML(c, map) {
+  if (!S.revealed) return `<div class="tile final"><h3>La busta finale</h3>
+    <div class="bigenv" id="fenv"><div class="bk"></div><div class="lt"></div><div class="fr"></div><div class="fl"></div><button class="sl" id="hold" aria-label="Tieni premuto il sigillo per aprire la busta finale">?<svg class="ring" viewBox="0 0 100 100"><circle id="ringc" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="0 100"/></svg></button></div>
+    <p><b>Tenete premuto il sigillo per due secondi</b> per spezzarlo.</p><p class="small">Così nessuno la apre per sbaglio.</p>
+    ${S.closed ? "" : '<p class="warn">La votazione non è ancora chiusa: tornate al Dolce prima di aprire, se non avete votato.</p>'}</div>`;
+  return `<div class="tile final done"><div class="bigenv opened"><div class="bk"></div><div class="lt"></div><div class="fr"></div><div class="fl"></div></div><p>La busta è aperta: leggete ad alta voce qui sotto.</p></div>`;
+}
+let freshReveal = false;
+function solHTML(c, map) {
+  const ki = c.chars.find(x => x.id === c.sol.chi), t = tally(), max = Math.max(0, ...Object.values(t)), caught = max > 0 && (t[ki.id] || 0) === max;
+  const rows = S.perm.map((ri, p) => { const e = entry(c, ri, S.seed), right = S.ballots[p] === ki.id, g = S.goals[p] || 0, esc5 = e.key === ki.id && !caught; return { p, e, right, g, esc5, pts: (right ? 3 : 0) + (esc5 ? 5 : 0) + g }; }).sort((a, b) => b.pts - a.pts || a.p - b.p);
+  const best = rows.length ? rows[0].pts : 0;
+  const an = freshReveal ? " anim" : ""; freshReveal = false;
+  return `<div class="sol${an}"><div class="tile"><p class="kick">L'assassino è</p><h2 class="who">${esc(ki.n)}</h2><p class="mute">${map[ki.id] ? "interpretato da <b style=\"color:var(--ink)\">" + esc(map[ki.id]) + "</b> · " : ""}${caught ? "Il tavolo l'ha smascherato!" : max > 0 ? "L'ha fatta franca: il più accusato era un innocente." : "Nessun voto registrato."}</p></div>
+    <div class="grid2"><div class="tile"><h3>Il movente</h3><p>${esc(c.sol.movente)}</p></div><div class="tile"><h3>Come è andata</h3><p>${esc(c.sol.metodo)}</p></div>
+    <div class="tile"><h3>Gli indizi decisivi</h3><ul>${c.sol.prove.map(x => "<li>" + esc(x) + "</li>").join("")}</ul></div><div class="tile"><h3>E gli altri sospettati?</h3><p>${esc(c.sol.falsi)}</p></div></div>
+    <div class="tile" style="margin-top:14px"><h3>Classifica della serata</h3><p class="small" style="margin:0 0 12px">+3 a chi ha votato l'assassino · +5 all'assassino se non è stato il più votato · +1 per ogni obiettivo completato: ognuno dichiara i suoi e li segnate qui.</p>
+      <div class="score">${rows.map(r => `<div class="sc ${r.pts === best && best > 0 ? "top" : ""}"><span><span class="p">${esc(pname(r.p))}</span><span class="c">${esc(r.e.n)}${r.right ? " · voto giusto +3" : ""}${r.esc5 ? " · assassino impunito +5" : ""}</span></span><span class="g">obiettivi <button data-a="goal" data-p="${r.p}" data-d="-1" aria-label="Un obiettivo in meno">−</button><b>${r.g}/${r.e.obj.length}</b><button data-a="goal" data-p="${r.p}" data-d="1" aria-label="Un obiettivo in più">+</button></span><span class="pt">${r.pts}</span></div>`).join("")}</div></div></div>`;
+}
+
+/* ---------- Regole ---------- */
+function vRegole() {
+  const blocks = [
+    ["breve", "In breve", `<p>Una cena con delitto è un gioco di ruolo a tavola. Ognuno riceve in una busta segreta un personaggio, con un segreto da nascondere, degli obiettivi e delle azioni da fare a ogni portata. Durante la cena avviene un omicidio: l'assassino è uno di voi, e solo lui lo sa.</p><p>Portata dopo portata l'app racconta la storia e svela gli indizi; voi recitate, fate domande, nascondete i vostri segreti e cercate di capire chi è stato. Al dolce si vota, al caffè si apre la busta finale con la soluzione.</p><p><b>Non c'è un master.</b> Giocano tutti, anche chi prepara la serata: l'app indica di volta in volta chi deve leggere, e la soluzione non la vede nessuno fino alla fine.</p>`],
+    ["serve", "Cosa serve", `<ul><li><b>Il telefono della serata</b>: quello di chi prepara. Resta sul tavolo e passa di mano quando serve: per leggere, per svelare gli indizi, per votare.</li><li><b>Il telefono di ognuno</b> (consigliato): per leggere la propria busta con il codice segreto, senza passarsi il telefono.</li><li><b>Spazio per muoversi</b>: le azioni chiedono di parlare con gli altri, cambiare posto, prendere qualcuno in disparte.</li><li><b>Costumi e menù a tema</b>: suggeriti per ogni caso in «Prepara». Non obbligatori, ma fanno metà della serata.</li></ul>`],
+    ["prima", "Prima della cena", `<ol><li>In «Prepara» scegliete il caso. La prima volta usate «L'ultima carbonara»: è più corto.</li><li>Impostate il numero di giocatori e scrivete i nomi. Ogni caso ha un minimo (8 o 10 giocatori): sotto quel numero mancherebbero personaggi necessari alla soluzione. Se siete più dei personaggi disponibili, l'app crea ruoli aggiuntivi.</li><li>L'app assegna i personaggi a caso. Chi prepara vede solo nomi e mestieri, mai i segreti né il colpevole. Se volete scambiare dei ruoli a mano, fatelo adesso: dopo, cambiare qualcosa ridistribuisce i personaggi.</li><li>Nell'invito indicate il dress code e, se volete, il personaggio di ciascuno: nome e mestiere sono pubblici.</li><li>Consegnate le buste qualche giorno prima o almeno mezz'ora prima di sedervi, così ognuno ha il tempo di leggere e prepararsi.</li></ol>`],
+    ["buste", "Consegnare le buste", `<ul><li><b>Sul telefono di ognuno (consigliato).</b> Chi prepara condivide il link dell'app nel gruppo. In «Buste», sotto ogni busta, c'è un codice: mandatelo solo a quella persona (il tasto WhatsApp prepara il messaggio). Ognuno apre l'app, va su «La mia busta», inserisce il codice e può rileggerla quando vuole.</li><li><b>Passando il telefono.</b> Toccate la busta di una persona e dategli il telefono: conferma di essere lui, legge e richiude. Durante la cena può riaprirla toccandola di nuovo.</li><li><b>Su carta.</b> «Copia tutte le buste», incollate in un documento, stampate e mettete ogni foglio in una busta vera con il nome sopra.</li></ul><p>In ogni caso: la busta di un altro non si apre. Rovina il gioco prima di tutto a chi la sbircia.</p>`],
+    ["regole", "Le regole d'oro", `<ol><li><b>La tua busta è solo tua.</b> Non mostrarla e non leggerla ad alta voce, tranne la parte «Cosa sanno tutti di te».</li><li><b>Sui tuoi segreti puoi mentire o tacere.</b> Sono tuoi: difendili.</li><li><b>Sul delitto mente solo l'assassino.</b> Su dove eri, cosa hai fatto e cosa hai visto al momento del delitto, tutti gli altri dicono la verità oppure si rifiutano di rispondere. Rifiutarsi è lecito, ma fa sospettare.</li><li><b>Resta nel personaggio.</b> Le azioni sono una traccia, non un copione: improvvisa, reagisci, esagera.</li><li><b>Quello che sai è una carta da giocare.</b> Rivelalo quando ti conviene, come dice la tua busta.</li><li><b>Nessuno guarda avanti.</b> Le portate si sbloccano in ordine, gli indizi si svelano solo quando tocca, la busta finale si apre solo al caffè.</li></ol>`],
+    ["portate", "Durante la cena, portata per portata", `<p>Aprite la scheda «Serata» sul telefono della serata. In alto vedete le portate; ognuna si sblocca premendo «Avanti». Ogni schermata dice chi legge e cosa fare.</p><div class="steps"><div class="st"><b>Aperitivo</b><span>Una persona indicata dall'app legge l'introduzione. Poi giro di presentazioni nell'ordine mostrato: ognuno presenta il proprio personaggio. Circa 15 minuti.</span></div><div class="st"><b>Il delitto</b><span>Un'altra persona legge il racconto dell'omicidio. Da qui l'assassino è tra voi. In «Una canzone per morire» il delitto arriva dopo l'antipasto, e la vittima la interpreta un giocatore.</span></div><div class="st"><b>Antipasto, primo, secondo</b><span>Le tre fasi dell'indagine, circa 25 minuti l'una. Si legge il testo della portata, poi si svelano gli indizi uno alla volta: ognuno lo legge ad alta voce un giocatore diverso. Intanto ognuno svolge le azioni della propria busta per quella portata.</span></div><div class="st"><b>Dolce</b><span>Le accuse: chi vuole, un minuto a testa, dice chi è stato, come e perché. Poi il voto segreto.</span></div><div class="st"><b>Caffè</b><span>La busta finale: soluzione, spiegazione completa e classifica.</span></div></div>`],
+    ["voto", "Il voto segreto", `<p>Al dolce premete «Vota: passa il telefono». Il telefono gira: ognuno tocca il proprio nome, sceglie il colpevole tra i personaggi e conferma. Non si può votare il proprio personaggio; anche l'assassino vota, ovviamente qualcun altro. Nessuno vede i voti finché non si chiude la votazione. Se qualcuno sbaglia, si può riaprire.</p>`],
+    ["finale", "La busta finale", `<p>Contiene la soluzione: chi è stato, perché, come, quali indizi portavano a lui e la verità sugli altri sospettati. Si apre tenendo premuto il sigillo per due secondi, così nessuno la apre per sbaglio. Consiglio: prima di aprirla, chiedete all'assassino di alzarsi e confessare in modo teatrale. Poi una persona legge tutto ad alta voce.</p>`],
+    ["punti", "Il punteggio", `<ul><li><b>+3</b> a chi ha votato l'assassino.</li><li><b>+5</b> all'assassino se non è stato il più votato. Se è il più votato, anche a pari merito, è stato scoperto.</li><li><b>+1</b> per ogni obiettivo della propria busta completato. Ognuno li dichiara sul proprio onore e si segnano nella busta finale.</li></ul><p>L'app calcola la classifica. Vince chi ha più punti; i premi per il miglior attore li decidete voi.</p>`],
+    ["casi", "Casi particolari", `<ul><li><b>Il Fantasma</b>, solo in «Una canzone per morire»: chi interpreta Dino gioca da vivo nell'antipasto, muore in scena e poi risponde solo «sì», «no» o «non lo so». Non sa chi l'ha ucciso. Vota anche lui.</li><li><b>Ruoli aggiuntivi</b>: quando siete più dei personaggi del caso, alcuni ricevono un ruolo extra (per esempio «Cameriere di rinforzo»). Non sono sospettati e non possono essere l'assassino, ma hanno segreto, obiettivi, azioni e partecipano alla classifica.</li><li><b>I personaggi citati nella tua busta sono sempre a tavola.</b> Se apri la busta dal telefono della serata, accanto ai nomi vedi anche chi li interpreta.</li><li><b>Manca qualcuno all'ultimo?</b> Non cambiate il numero di giocatori: ridistribuirebbe tutti i ruoli. Un volontario prende anche la busta dell'assente e la gioca insieme alla propria.</li></ul>`]
+  ];
+  const faq = [["Chi prepara può giocare?", "Sì. Vede solo nomi, mestieri e codici, mai segreti o colpevole. Basta che non apra le buste degli altri."], ["Se ricarico la pagina perdo tutto?", "No. Su questo telefono restano salvati caso, giocatori, buste aperte, indizi svelati e voti."], ["Si può tornare indietro?", "Sì, alle portate già giocate. Quelle future restano chiuse finché non premete «Avanti»."], ["E se qualcuno capisce subito chi è stato?", "Se lo tiene per sé o sospetta ad alta voce, ma le accuse ufficiali si fanno al dolce. Spesso chi è sicuro presto sbaglia."], ["L'assassino deve mentire su tutto?", "No: sulle cose innocue conviene dire la verità. Mentire su tutto è il modo più veloce per farsi scoprire."], ["E se non indovina nessuno?", "Vince l'assassino, con 5 punti. La busta finale spiega comunque tutto."], ["Quanto dura?", "Circa un'ora e mezza il caso di prova, due ore e mezza gli altri. Il timer di ogni portata è solo indicativo."], ["Il codice non funziona.", "Controllate lettera, numeri e trattino (per esempio V27-418). Se nel frattempo chi prepara ha cambiato caso, numero o ruoli, i codici sono cambiati: fateveli rimandare."]];
+  return `<section class="sec" style="margin-top:20px"><h2>Come si gioca</h2><p class="lead">Tutto quello che serve sapere, per chi prepara e per chi gioca. Leggetelo una volta prima della serata: evita incomprensioni a tavola.</p>
+    <div class="toc">${blocks.map(b => `<button data-a="goto" data-t="r-${b[0]}">${b[1]}</button>`).join("")}<button data-a="goto" data-t="r-faq">Domande frequenti</button></div>
+    <div class="rules">${blocks.map((b, k) => `<div class="tile ${k === 0 || k === 5 ? "wide" : ""}" id="r-${b[0]}"><h3>${b[1]}</h3>${b[2]}</div>`).join("")}
+    <div class="tile wide" id="r-faq"><h3>Domande frequenti</h3>${faq.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div></div></section>`;
+}
+
+/* ---------- La mia busta ---------- */
+function vBusta() {
+  return `<section class="pentry" style="margin-top:20px"><div class="tile"><h2 class="serif" style="font-size:clamp(36px,5vw,52px);margin:0">Apri la tua busta</h2>
+      <p class="mute">Inserisci il codice segreto che ti ha mandato chi prepara la serata, per esempio V27-418. Il codice apre solo la tua busta: non darlo a nessuno.</p>
+      <form id="cf"><input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Codice" aria-label="Codice segreto"><button class="btn main" type="submit">Apri</button></form>
+      <p id="cerr" class="warn" hidden>Codice non valido. Controlla lettera, numeri e trattino; se i ruoli sono stati rimescolati, fattelo rimandare.</p></div>
+    <div class="tile" style="display:grid;place-items:center">${ILL.env("?", false)}</div></section><div class="pcard" id="pcard"></div>`;
+}
+
+/* ---------- overlay ---------- */
+const ov = document.getElementById("ov");
+function showOv(html) { ov.innerHTML = html; ov.hidden = false; ov.scrollTop = 0; document.body.style.overflow = "hidden"; const f = ov.querySelector("[data-focus]"); if (f) f.focus(); }
+function hideOv() { ov.hidden = true; ov.innerHTML = ""; document.body.style.overflow = ""; }
+const envHTML = (letter, id) => `<div class="bigenv" id="${id}"><div class="bk"></div><div class="lt"></div><div class="fr"></div><div class="fl"></div><span class="sl" aria-hidden="true">${esc(letter)}</span></div>`;
+function gate(p) {
+  const nm = pname(p);
+  showOv(`<div class="dlg">${envHTML(nm.charAt(0).toUpperCase(), "genv")}<h2>Busta di ${esc(nm)}</h2><p>Passa il telefono a <b style="color:var(--ink)">${esc(nm)}</b>. Tutti gli altri, occhi altrove.</p><div class="row"><button class="btn" data-a="close">Annulla</button><button class="btn main" data-a="show" data-p="${p}" data-focus>Sono ${esc(nm)}: apri</button></div></div>`);
+}
+function showCard(p) {
+  const env = document.getElementById("genv");
+  const go = () => { const c = C(), e = entry(c, S.perm[p], S.seed); showOv(`<div class="sheet">${cardHTML(c, e, pname(p), pmap())}<div class="bar"><button class="btn" data-a="seal" data-p="${p}" data-focus>Ho letto: richiudi la busta</button></div></div>`); };
+  if (env && !matchMedia("(prefers-reduced-motion: reduce)").matches) { env.classList.add("opened"); ov.querySelectorAll(".row button").forEach(b => { b.disabled = true; }); setTimeout(go, 1000); } else go();
+}
+function confirmOv(title, text, yes, label) { pending = yes; showOv(`<div class="dlg tile"><h2>${title}</h2><p>${text}</p><div class="row"><button class="btn" data-a="close">Annulla</button><button class="btn main" data-a="yes" data-focus>${label || "Continua"}</button></div></div>`); }
+let pending = null;
+function guard(fn) { if (Object.keys(S.opened).length) confirmOv("Ridistribuire i ruoli?", "Alcune buste sono già state aperte. Se continuate, i personaggi cambiano: tutte le buste andranno riaperte e i codici rimandati.", fn); else fn(); }
+function showText(t) { showOv(`<div class="sheet"><h2 class="cn" style="font-size:34px">Copia il testo</h2><p class="who">Il copia automatico non è disponibile qui: selezionate tutto e copiate a mano.</p><textarea class="dump" readonly>${esc(t)}</textarea><div class="bar"><button class="btn" data-a="close">Chiudi</button></div></div>`); const ta = ov.querySelector("textarea"); ta.focus(); ta.select(); }
+async function copy(t, btn) { try { await navigator.clipboard.writeText(t); if (btn) { const o = btn.textContent; btn.textContent = "Copiato"; setTimeout(() => { btn.textContent = o; }, 1400); } } catch (e) { showText(t); } }
+function voteWho() {
+  const left = S.perm.map((ri, p) => p).filter(p => !(p in S.ballots));
+  if (!left.length) { hideOv(); render(); return; }
+  showOv(`<div class="dlg" style="max-width:720px"><h2>Chi sta votando?</h2><p>Tocca il tuo nome. Mancano ${left.length} ${left.length === 1 ? "voto" : "voti"}.</p><div class="picks">${left.map(p => `<button data-a="vwho" data-p="${p}"><b>${esc(pname(p))}</b></button>`).join("")}</div><div class="row"><button class="btn" data-a="close">Chiudi</button></div></div>`);
+}
+function votePick(p) {
+  const c = C(), mine = entry(c, S.perm[p], S.seed).key, map = pmap();
+  showOv(`<div class="dlg" style="max-width:760px"><h2>${esc(pname(p))}, chi è l'assassino?</h2><p>Gli altri non guardano. Puoi scegliere chiunque tranne il tuo personaggio.</p><div class="picks">${suspects(c).filter(e => e.key !== mine).map(e => `<button data-a="vpick" data-p="${p}" data-k="${e.key}"><b>${esc(e.n)}</b><span>${esc(e.r)}${map[e.key] ? " · " + esc(map[e.key]) : ""}</span></button>`).join("")}</div><div class="row"><button class="btn" data-a="vstart">Non sono io</button></div></div>`);
+}
+
+/* ---------- router e render ---------- */
+const VIEWS = { prepara: vPrepara, buste: vBuste, serata: vSerata, regole: vRegole, busta: vBusta };
+let cur = "prepara";
+function render() {
+  document.body.dataset.case = C().id;
+  document.getElementById("view").innerHTML = VIEWS[cur]();
+  document.querySelectorAll("#tabs a").forEach(a => { a.classList.toggle("on", a.dataset.v === cur); if (a.dataset.v === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const on = document.querySelector(".courses .cs.on"), m = on && on.parentElement;
+  if (on && m.scrollWidth > m.clientWidth) m.scrollLeft = on.offsetLeft - (m.clientWidth - on.offsetWidth) / 2;
+  bindHold();
+}
+function route() { const h = location.hash.slice(1); cur = VIEWS[h] ? h : "prepara"; render(); }
+setInterval(() => {
+  if (!T.run) return;
+  T.left = Math.max(0, T.left - 1);
+  const tv = document.getElementById("tv"); if (tv) tv.textContent = Math.floor(T.left / 60) + ":" + String(T.left % 60).padStart(2, "0");
+  if (T.left === 0) { T.run = false; if (cur === "serata") render(); }
+}, 1000);
+function bindHold() {
+  const b = document.getElementById("hold"); if (!b) return;
+  const ring = document.getElementById("ringc"); let t0 = 0, raf = 0;
+  const done = () => { cancelAnimationFrame(raf); document.getElementById("fenv").classList.add("opened"); S.revealed = true; freshReveal = true; save(); setTimeout(() => { render(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1100); };
+  const loop = now => { const p = Math.min(1, (now - t0) / 1800); ring.setAttribute("stroke-dasharray", (p * 100).toFixed(1) + " 100"); if (p >= 1) done(); else raf = requestAnimationFrame(loop); };
+  const stop = () => { if (!t0) return; t0 = 0; cancelAnimationFrame(raf); ring.setAttribute("stroke-dasharray", "0 100"); };
+  b.addEventListener("pointerdown", ev => { ev.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(loop); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(x => b.addEventListener(x, stop));
+  b.addEventListener("contextmenu", ev => ev.preventDefault());
+  b.addEventListener("click", ev => { if (ev.detail === 0) confirmOv("Aprire la busta finale?", "Contiene la soluzione. Assicuratevi che abbiano votato tutti.", () => { S.revealed = true; freshReveal = true; save(); }, "Apri"); });
+}
+function setN(v) {
+  const n = Math.max(MIN_P, Math.min(MAX_P, Math.round(+v) || MIN_P));
+  if (n === S.n) { render(); return; }
+  guard(() => { while (S.names.length < n) S.names.push(S.sample && SAMPLE[S.names.length] ? SAMPLE[S.names.length] : ""); S.n = n; S.perm = shuffle(n, S.seed); resetGame(); save(); });
+  render();
+}
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-a]");
+  if (!b) { if (ev.target === ov && !ov.querySelector("[data-a=seal]")) hideOv(); return; }
+  if (b.getAttribute("aria-disabled") === "true" || b.disabled) return;
+  const a = b.dataset.a, c = C();
+  if (a === "case") { if (b.dataset.id !== S.cid) guard(() => { S.cid = b.dataset.id; resetGame(); save(); }); render(); }
+  else if (a === "n") setN(S.n + +b.dataset.d);
+  else if (a === "shuffle") { guard(() => { S.seed = rseed(); S.perm = shuffle(S.n, S.seed); resetGame(); save(); }); render(); }
+  else if (a === "goto") { const el = document.getElementById(b.dataset.t); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  else if (a === "open") gate(+b.dataset.p);
+  else if (a === "show") showCard(+b.dataset.p);
+  else if (a === "seal") { S.opened[b.dataset.p] = 1; save(); hideOv(); render(); }
+  else if (a === "close") { pending = null; hideOv(); }
+  else if (a === "yes") { const f = pending; pending = null; hideOv(); if (f) f(); save(); render(); }
+  else if (a === "copy") copy(b.dataset.t, b);
+  else if (a === "copyall") { const map = pmap(); copy(S.perm.map((ri, p) => cardText(c, entry(c, ri, S.seed), pname(p), map)).join("\n\n------------------------------\n\n"), b); }
+  else if (a === "step") { const i = +b.dataset.i; if (i >= 0 && i <= S.reached) { S.step = i; save(); render(); scrollTo({ top: 0, behavior: "smooth" }); } }
+  else if (a === "next") { S.step = Math.min(c.steps.length - 1, S.step + 1); S.reached = Math.max(S.reached, S.step); save(); render(); scrollTo({ top: 0, behavior: "smooth" }); }
+  else if (a === "clue") { S.clues[b.dataset.k] = 1; save(); render(); }
+  else if (a === "vstart") voteWho();
+  else if (a === "vwho") votePick(+b.dataset.p);
+  else if (a === "vpick") { const p = +b.dataset.p, k = b.dataset.k; showOv(`<div class="dlg tile"><h2>Confermi?</h2><p>${esc(pname(p))}, voti <b style="color:var(--ink)">${esc(nameOf(c, k))}</b>.</p><div class="row"><button class="btn" data-a="vwho" data-p="${p}">Cambia</button><button class="btn main" data-a="vok" data-p="${p}" data-k="${k}" data-focus>Conferma il voto</button></div></div>`); }
+  else if (a === "vok") { S.ballots[b.dataset.p] = b.dataset.k; save(); const left = S.n - Object.keys(S.ballots).length; showOv(`<div class="dlg tile"><span class="seal" style="width:60px;height:60px;font-size:28px;margin:0 auto">✓</span><h2>Voto registrato</h2><p>${left ? "Passa il telefono a chi deve ancora votare. Mancano " + left + "." : "Hanno votato tutti. Potete chiudere la votazione."}</p><div class="row">${left ? '<button class="btn main" data-a="vstart" data-focus>Prossimo voto</button>' : '<button class="btn main" data-a="close" data-focus>Fatto</button>'}</div></div>`); render(); }
+  else if (a === "vclose") { const left = S.n - Object.keys(S.ballots).length; if (left) confirmOv("Chiudere la votazione?", `Mancano ancora ${left} ${left === 1 ? "voto" : "voti"}. Chi non ha votato non prenderà i 3 punti del voto giusto.`, () => { S.closed = true; }, "Chiudi"); else { S.closed = true; save(); render(); } }
+  else if (a === "vreopen") { S.closed = false; save(); render(); }
+  else if (a === "goal") { const p = +b.dataset.p, e = entry(c, S.perm[p], S.seed); S.goals[p] = Math.max(0, Math.min(e.obj.length, (S.goals[p] || 0) + +b.dataset.d)); save(); render(); }
+  else if (a === "newnight") confirmOv("Ricominciare la serata?", "Indizi, voti e busta finale tornano chiusi. Personaggi e buste restano gli stessi.", () => { resetNight(); }, "Ricomincia");
+  else if (a === "t-run") { if (T.left === 0) T.left = (MINUTES[c.steps[S.step].k] || 20) * 60; T.run = !T.run; render(); }
+  else if (a === "t-add") { T.left = Math.max(0, T.left + +b.dataset.d); render(); }
+  else if (a === "hidecard") document.getElementById("pcard").innerHTML = "";
+});
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.id === "nIn") setN(t.value);
+  else if (t.dataset.swap !== undefined) {
+    const p = +t.dataset.swap, ri = +t.value;
+    guard(() => { const q = S.perm.indexOf(ri); if (q >= 0) [S.perm[p], S.perm[q]] = [S.perm[q], S.perm[p]]; resetGame(); save(); });
+    document.getElementById("assign").innerHTML = assignHTML();
+  }
+});
+document.addEventListener("input", ev => {
+  const t = ev.target;
+  if (t.dataset.name !== undefined) { S.names[+t.dataset.name] = t.value; S.sample = false; save(); document.getElementById("assign").innerHTML = assignHTML(); }
+});
+document.addEventListener("submit", ev => {
+  if (ev.target.id !== "cf") return;
+  ev.preventDefault();
+  const d = decode(document.getElementById("codeIn").value), err = document.getElementById("cerr"), pc = document.getElementById("pcard");
+  if (!d) { err.hidden = false; pc.innerHTML = ""; return; }
+  err.hidden = true; document.body.dataset.case = d.c.id;
+  pc.innerHTML = `<div class="sheet">${cardHTML(d.c, entry(d.c, d.ri, d.seed), "", null)}<div class="bar"><button class="btn" data-a="hidecard">Nascondi la busta</button></div></div>`;
+  pc.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !ov.hidden && !ov.querySelector("[data-a=seal]")) { pending = null; hideOv(); } });
+window.addEventListener("hashchange", route);
+
+function start(d) { if (d && d.cid && Array.isArray(d.perm) && "reached" in d) S = d; if (!CASI.some(c => c.id === S.cid)) S = fresh(); route(); }
+try { window.claude?.hot?.snapshot?.(() => S); } catch (e) {}
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
