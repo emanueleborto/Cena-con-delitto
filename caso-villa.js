@@ -1,6 +1,8 @@
 (window.CASI = window.CASI || []).push({
-  id: "villa", code: "V",
+  id: "villa", genre: "Giallo classico", acc: "#dcb66e", fx: "snow", world: "nove", year: 1925, code: "V",
   title: "Capodanno a Villa Ardenza",
+  premise: "Ultimo dell'anno del 1925 sul Lago di Como. Il conte Ferdinando Ardenza, re della seta, riunisce famiglia, amici e soci per l'ultimo ballo dell'anno e promette «una notizia di famiglia». Alle 23:00 brinda «alla verità» e si chiude nello studio. Venti minuti dopo è morto, con un odore di mandorle amare nell'aria.",
+  hl: ["Il giallo classico per eccellenza: cianuro, cassaforte aperta e camino acceso.","Anni ruggenti: abiti da sera, champagne e charleston.","Un caso che premia chi osserva: coppe, guanti e telegrammi."],
   sub: "Anni ruggenti, champagne e cianuro sul Lago di Como.",
   place: "Villa Ardenza, Lago di Como",
   era: "31 dicembre 1925", tone: "Giallo classico", durata: "circa 2 ore e 30", min: 10,
@@ -8,23 +10,23 @@
   menu: "Antipasto: vol-au-vent e tartine · Primo: risotto allo champagne · Secondo: arrosto con patate · Dolce: charlotte · Caffè e cognac.",
   vittima: { nome: "Conte Ferdinando Ardenza", desc: "Re della seta comasca, 64 anni. Generoso in pubblico, sospettoso in privato, conosceva i segreti di tutti." },
   steps: [
-    { k: "aperitivo", course: "Aperitivo", title: "Il ballo di San Silvestro",
+    { k: "aperitivo", cine: [["candles", "Lago di Como, 31 dicembre 1925."], ["toast", "Charleston e champagne."]], course: "Aperitivo", title: "Il ballo di San Silvestro",
       read: "Lago di Como, 31 dicembre 1925. Fuori nevica forte, dentro l'orchestrina suona charleston. Il conte Ferdinando Ardenza, re della seta, ha riunito famiglia, amici e soci per l'ultimo ballo dell'anno. Ha fatto sapere a tutti che al brindisi delle 23:00 darà «una notizia di famiglia». Molti pensano al fidanzamento della figlia Eleonora. Qualcuno teme altro.\nOgnuno si presenti, come si conviene in società: nome, titolo, e il proprio legame con il conte." },
-    { k: "delitto", course: "Il delitto", title: "Mandorle amare",
+    { k: "delitto", cine: [["toast", "23:00. Il brindisi del conte."], ["door", "Lo studio, chiuso."], ["body", "Il conte Ardenza è morto."]], course: "Il delitto", title: "Mandorle amare",
       read: "Alle 23:00 il conte solleva la sua coppa di cristallo con lo stemma di famiglia, l'unica che usa, e brinda «al nuovo anno e alla verità». Ne beve un sorso, poi si scusa: «Devo telefonare a Milano». Si chiude nello studio con la coppa in mano.\nAlle 23:20 la governante Lucia bussa. Nessuna risposta. Apre: il conte è riverso sulla scrivania, la coppa rovesciata, nell'aria un odore di mandorle amare. La cassaforte è aperta, nel camino brucia qualcosa.\nIl conte Ferdinando Ardenza è morto. La neve ha bloccato la strada per Como: nessuno può andarsene. Il commissario Achille Brambilla, ospite della festa, prende in mano le indagini." },
-    { k: "atto", course: "Antipasto", title: "La coppa con lo stemma",
+    { k: "atto", cine: [["cloche", "Vol-au-vent e tartine."], ["vial", "Odore di mandorle amare."]], course: "Antipasto", title: "La coppa con lo stemma",
       read: "Il commissario fa chiudere lo studio e chiede a tutti di restare nel salone. Regola d'oro della serata: ognuno può tacere o mentire sui propri segreti, ma solo l'assassino può mentire su ciò che ha fatto e visto attorno al delitto. Gli altri, al massimo, possono rifiutarsi di rispondere.",
       clues: [
         "È cianuro. Il veleno era nella coppa con lo stemma. Il maggiordomo l'ha riempita di champagne alle 22:50 e l'ha posata sul vassoio d'argento accanto al pianoforte. Fino al brindisi delle 23:00 il vassoio è rimasto incustodito, mentre le luci erano abbassate per il valzer.",
         "Sulla scrivania c'è l'agenda del conte, aperta su oggi: «Telefonata alla Banca Commerciale, ore 21: confermato. I conti non tornano. Stanotte stessa lo dico a tutti, davanti a lui.»"
       ] },
-    { k: "atto", course: "Primo", title: "Cenere nel camino",
+    { k: "atto", cine: [["fire", "Cenere nel camino."], ["vial", "Una boccetta tra le ortensie."]], course: "Primo", title: "Cenere nel camino",
       read: "Il risotto allo champagne arriva in tavola, ma nessuno ha più voglia di brindare. Il commissario ha frugato nello studio e in salone.",
       clues: [
         "Nel camino dello studio ci sono frammenti di carta bruciata, con la grafia del conte. Si legge ancora: «...revoco con effetto immediato la procura generale...» e «...tutto a mia figlia Eleonora, purché non sposi...». Il resto è cenere.",
         "In un vaso di ortensie accanto al pianoforte, a un passo dal vassoio, c'è una boccetta di vetro scuro, vuota. Etichetta: «Cianuro di potassio. Fotochimica Lombarda. Solo per uso fotografico»."
       ] },
-    { k: "atto", course: "Secondo", title: "Il guanto macchiato",
+    { k: "atto", cine: [["magnifier", "Un guanto macchiato."], ["letter", "Un telegramma da Milano."]], course: "Secondo", title: "Il guanto macchiato",
       read: "Con l'arrosto arrivano le ultime scoperte. Mezzanotte si avvicina: prima del nuovo anno, questa villa deve avere un colpevole.",
       clues: [
         "La cassaforte non è stata forzata: è stata aperta con la combinazione. Dentro c'è ancora una busta di gioielli. Chi l'ha aperta non cercava gioielli.",

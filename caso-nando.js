@@ -1,6 +1,8 @@
 (window.CASI = window.CASI || []).push({
-  id: "nando", code: "N",
+  id: "nando", genre: "Commedia", acc: "#f3bb4f", fx: "embers", world: "oggi", year: 2026, code: "N",
   title: "L'ultima carbonara",
+  premise: "Trastevere, una sera qualunque. Nando Sbrega, oste da trent'anni, riunisce a cena parenti, dipendenti e clienti affezionati per un annuncio importante. Alle 22:40 batte la forchetta sul bicchiere, e in quell'istante salta la luce. Tre minuti di buio, e Nando non c'è più.",
+  hl: ["Il caso ideale per cominciare: corto, comico, con indizi chiari.","Un blackout, un mattarello e una carbonara diventata frittata.","Commedia romana: parenti serpenti, camerieri stanchi e un contratto segreto."],
   sub: "Caso di prova: corto, comico, ottimo per imparare il sistema.",
   place: "Trattoria Da Nando, Trastevere (Roma)",
   era: "Oggi", tone: "Commedia romana", durata: "circa 1 ora e 30", min: 8,
@@ -8,23 +10,23 @@
   menu: "Antipasto: supplì e fiori di zucca · Primo: carbonara (ovviamente) · Secondo: saltimbocca · Dolce: maritozzi · Caffè e amaro.",
   vittima: { nome: "Nando Sbrega", desc: "Oste di Trastevere da trent'anni, simpatico con i clienti e tremendo con tutti gli altri." },
   steps: [
-    { k: "aperitivo", course: "Aperitivo", title: "Trent'anni di Da Nando",
+    { k: "aperitivo", cine: [["door", "Trattoria Da Nando, Trastevere."], ["toast", "Trent'anni di carbonare!"]], course: "Aperitivo", title: "Trent'anni di Da Nando",
       read: "Benvenuti alla Trattoria Da Nando! Stasera si festeggiano trent'anni di carbonare, cacio e pepe e litigate. Nando Sbrega ha chiuso il locale al pubblico e ha invitato parenti, amici, dipendenti e qualche nemico. Ha detto a tutti la stessa frase: «Stasera faccio un annuncio che cambierà tutto».\nLa porta d'ingresso è chiusa a chiave per la festa, il vino della casa scorre. Ognuno si presenti: chi è, cosa ci fa qui, e cosa pensa di Nando." },
-    { k: "delitto", course: "Il delitto", title: "Tre minuti di buio",
+    { k: "delitto", cine: [["clock", "22:40. L'annuncio di Nando."], ["blackout", "Tre minuti di buio."], ["body", "Nando Sbrega è morto."]], course: "Il delitto", title: "Tre minuti di buio",
       read: "Sono le 22:40. Nando batte la forchetta sul bicchiere: «Amici, è arrivato il momento dell'annuncio...». In quel preciso istante la luce salta.\nTre minuti di buio totale. Qualcuno urla, una sedia cade, si sente un tonfo sordo dal fondo del locale.\nQuando la luce torna, Nando non c'è più. Lo trovano nella dispensa, steso tra i sacchi di farina, colpito alla testa. Accanto a lui c'è un mattarello di legno.\nNando Sbrega è morto. La porta d'ingresso è ancora chiusa a chiave: nessuno è uscito. Chi l'ha ucciso è seduto a questa tavola." },
-    { k: "atto", course: "Antipasto", title: "Chi era vicino alla dispensa?",
+    { k: "atto", cine: [["cloche", "Supplì e fiori di zucca."], ["key", "Qualcuno ha abbassato l'interruttore."]], course: "Antipasto", title: "Chi era vicino alla dispensa?",
       read: "La polizia è stata chiamata, ma stasera c'è il derby e arriverà con calma. Nel frattempo tocca a voi. Ricordate: chiunque può tacere o mentire sui propri segreti, ma solo l'assassino può mentire su dove era e cosa ha visto durante il delitto.",
       clues: [
         "Il blackout non è stato un guasto: qualcuno ha abbassato a mano l'interruttore generale. Il quadro elettrico si trova in cucina, dietro la porta della cella frigorifera.",
         "Il mattarello è della trattoria: in cucina ce ne sono sei, appesi al muro accanto ai fornelli. Ora ne manca uno."
       ] },
-    { k: "atto", course: "Primo", title: "L'annuncio di Nando",
+    { k: "atto", cine: [["letter", "Un contratto nel grembiule."], ["footprints", "Impronte nella farina."]], course: "Primo", title: "L'annuncio di Nando",
       read: "Arriva la carbonara. Qualcuno nota che non è la solita: l'uovo è stracotto, quasi una frittata. Intanto nel grembiule di Nando salta fuori un foglio piegato in quattro...",
       clues: [
         "Nel grembiule di Nando c'è un contratto firmato ieri: Nando vende la trattoria alla catena PokeLove. Articolo 7: «Il nuovo locale servirà esclusivamente poke. Il personale di cucina non sarà mantenuto». Sul margine, a penna: «Stasera lo dico a tutti. Ottavio se ne farà una ragione».",
         "Nella dispensa, nella farina rovesciata, ci sono impronte di zoccoli da cucina, numero 45, che dal corpo tornano verso la cucina."
       ] },
-    { k: "atto", course: "Secondo", title: "La carbonara rappresa",
+    { k: "atto", cine: [["magnifier", "Mancano trecento euro dalla cassa."], ["cloche", "Una carbonara rappresa."]], course: "Secondo", title: "La carbonara rappresa",
       read: "Arrivano i saltimbocca. Gli animi si scaldano. Qualcuno ha cominciato a confessare, qualcun altro ha cominciato a mentire. È il momento degli ultimi indizi.",
       clues: [
         "Nel cassetto della cassa mancano 300 euro. Il cassetto si trova in sala, vicino all'ingresso, lontano dalla dispensa.",

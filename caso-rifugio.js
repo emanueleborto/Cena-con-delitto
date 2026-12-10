@@ -1,6 +1,8 @@
 (window.CASI = window.CASI || []).push({
-  id: "rifugio", code: "R",
+  id: "rifugio", genre: "Natale", acc: "#9cc8f4", fx: "snow", world: "oggi", year: 2026, code: "R",
   title: "Babbo Natale ha le mani sporche",
+  premise: "Vigilia di Natale in un rifugio a 2.400 metri, isolato dalla bufera. Il costruttore Bruno Castellani vuole comprarlo e trasformare la valle in un resort di lusso, e a mezzanotte farà «un discorso importante». Mentre Babbo Natale distribuisce i regali, Bruno esce a telefonare. Non tornerà.",
+  hl: ["Il giallo perfetto per le feste: neve, grappa e regali.","Tracce sulla neve fresca, stivali bagnati e un Babbo Natale con le mani sporche.","Niente internet e niente carabinieri fino al mattino: tocca a voi."],
   sub: "Vigilia di Natale, bufera di neve, un rifugio isolato a 2.400 metri.",
   place: "Rifugio Stella Alpina, Dolomiti",
   era: "Vigilia di Natale, oggi", tone: "Giallo natalizio", durata: "circa 2 ore e 30", min: 10,
@@ -8,23 +10,23 @@
   menu: "Antipasto: speck, formaggi e pane nero · Primo: canederli in brodo · Secondo: polenta e spezzatino · Dolce: strudel · Caffè e grappa.",
   vittima: { nome: "Ing. Bruno Castellani", desc: "Costruttore milanese, 62 anni. Voleva trasformare la valle nel «Dolomiti Dream Resort»: impianti, hotel, piste nuove. Mezza valle lo odiava." },
   steps: [
-    { k: "aperitivo", course: "Aperitivo", title: "Bloccati dalla bufera",
+    { k: "aperitivo", cine: [["mountain", "Rifugio Stella Alpina, 2.400 metri."], ["toast", "La cena della Vigilia."]], course: "Aperitivo", title: "Bloccati dalla bufera",
       read: "Vigilia di Natale. Rifugio Stella Alpina, 2.400 metri. Fuori la bufera ha chiuso la funivia e la strada: fino a domattina nessuno sale e nessuno scende. Dentro, nella stube, la stufa è accesa e la cena della Vigilia è pronta.\nAttorno al tavolo c'è un gruppo strano: la gestrice del rifugio e suo figlio, il costruttore Bruno Castellani con la famiglia, il sindaco, un'ambientalista, un influencer e il personale. Bruno vuole comprare il rifugio e costruire un enorme resort. Ha annunciato che a mezzanotte farà «un discorso importante».\nOgnuno si presenti: chi è, perché è quassù, e cosa pensa del resort." },
-    { k: "delitto", course: "Il delitto", title: "Sotto la croce",
+    { k: "delitto", cine: [["clock", "22:30. Arriva Babbo Natale."], ["footprints", "Impronte nella neve."], ["body", "Bruno Castellani è morto."]], course: "Il delitto", title: "Sotto la croce",
       read: "Alle 22:30, come ogni anno, Babbo Natale entra nella stube con il sacco dei regali. Risate, foto, grappa. Bruno però non c'è: qualcuno dice che è uscito a telefonare.\nAlle 23:00 Toni, il figlio della gestrice, esce a controllare il tempo. Torna dopo un minuto, pallido: Bruno Castellani è a terra in fondo alla scala esterna che porta alla terrazza, nella neve. Ha una ferita alla testa. È morto.\nFuori ha smesso di nevicare, ma la bufera ha isolato tutto: niente carabinieri fino a domattina. Chi l'ha ucciso è ancora qui, nella stube, tra le lucine di Natale." },
-    { k: "atto", course: "Antipasto", title: "La piccozza nella neve",
+    { k: "atto", cine: [["cloche", "Speck, formaggi e pane nero."], ["magnifier", "Una piccozza nella neve."]], course: "Antipasto", title: "La piccozza nella neve",
       read: "Toni ha coperto il corpo con una coperta. Il sindaco ha chiamato il 112 dalla terrazza, l'unico punto con un po' di segnale: arriveranno con la prima funivia. Fino ad allora, tocca a voi. Ricordate: ognuno può tacere o mentire sui propri segreti, ma solo l'assassino può mentire su dove era e cosa ha visto attorno al delitto.",
       clues: [
         "Bruno non è scivolato sul ghiaccio: ha una ferita alla nuca, causata da un oggetto di metallo pesante. Accanto al corpo, mezza sepolta nella neve, c'è una piccozza da alpinismo sporca di sangue. Sul manico è inciso: «T. Pescosta». L'orologio di Bruno, rotto nella caduta, segna le 22:11.",
         "La neve ha smesso di cadere alle 22:00. Sulla neve fresca, oltre alle tracce di chi ha trovato il corpo alle 23:00, ci sono solo due serie di impronte: quelle di Bruno, che dalla porta principale salgono alla terrazza, e quelle di grossi stivali di gomma che partono dalla porta del deposito sci, arrivano alla terrazza e tornano indietro."
       ] },
-    { k: "atto", course: "Primo", title: "Il discorso di mezzanotte",
+    { k: "atto", cine: [["key", "Il deposito sci."], ["letter", "Il discorso di mezzanotte."]], course: "Primo", title: "Il discorso di mezzanotte",
       read: "Arrivano i canederli. Fuori il vento ulula. Qualcuno è andato a guardare nel deposito sci...",
       clues: [
         "Nel deposito sci ci sono un paio di stivali di gomma numero 46, ancora bagnati di neve: fanno parte del costume di Babbo Natale, appeso lì dalle 18:00. Alle 22:30 Babbo Natale ha distribuito i regali nella stube: era Luigi, il cuoco, come ogni anno.",
         "Nella tasca interna della giacca di Bruno c'è un foglio piegato: il discorso di mezzanotte. «Amici, oggi sul ghiacciaio ho capito di aver sbagliato. Rinuncio al Dolomiti Dream Resort. Il rifugio e la valle resteranno come sono. Buon Natale.»"
       ] },
-    { k: "atto", course: "Secondo", title: "Il gemello d'oro",
+    { k: "atto", cine: [["radio", "Un router spento."], ["magnifier", "Un gemello d'oro."]], course: "Secondo", title: "Il gemello d'oro",
       read: "Polenta e spezzatino, mentre la stufa scoppietta. Ecco gli ultimi indizi: dopo questi, avete tutto quello che serve.",
       clues: [
         "Il router del rifugio si è spento alle 21:45 per un calo di corrente ed è ripartito solo alle 23:00. Per oltre un'ora nessuno, dentro il rifugio, ha avuto internet. Il telefono prende solo sulla terrazza, vicino alla croce.",

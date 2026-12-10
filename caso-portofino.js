@@ -1,6 +1,8 @@
 (window.CASI = window.CASI || []).push({
-  id: "porto", code: "P",
+  id: "porto", genre: "Anni '60", acc: "#5fc8c2", fx: "sparkle", world: "nove", year: 1964, code: "P",
   title: "Una canzone per morire",
+  premise: "Luglio 1964, Grand Hotel Miramare di Portofino: la cena di gala del Festival della Canzone. Prima del dolce, la voce di velluto Dino Fiore canterà in anteprima la sua canzone. Alla prima nota un lampo azzurro, le luci saltano e Dino cade a terra, folgorato davanti a tutti.",
+  hl: ["La vittima la interpreta un giocatore, che canta prima di morire.","Dive, discografici, giornalisti di pettegolezzi e un microfono d'oro manomesso.","Anni Sessanta: twist, Vespe e occhiali da sole anche di sera."],
   sub: "Festival, dive e un microfono d'oro. La vittima gioca e muore in diretta.",
   place: "Grand Hotel Miramare, Portofino",
   era: "Luglio 1964", tone: "Giallo pop anni Sessanta", durata: "circa 2 ore e 30", min: 10,
@@ -9,23 +11,23 @@
   vittima: { nome: "Dino Fiore", desc: "«La voce di velluto», il cantante più amato d'Italia. Affascinante sul palco, insopportabile dietro le quinte. In questo caso è interpretato da un giocatore." },
   ghost: "dino",
   steps: [
-    { k: "aperitivo", course: "Aperitivo", title: "La sera prima della finale",
+    { k: "aperitivo", cine: [["spotlight", "Portofino, luglio 1964."], ["toast", "Cena di gala sulla terrazza."]], course: "Aperitivo", title: "La sera prima della finale",
       read: "Portofino, luglio 1964. Domani sera, sulla piazzetta, si terrà la finale del Festival della Canzone di Portofino. Stasera, sulla terrazza del Grand Hotel Miramare, c'è la cena di gala con cantanti, discografici, giornalisti e qualche contessa. Prima del dolce, la grande star Dino Fiore canterà in anteprima la sua canzone per la finale.\nAttenzione: in questo caso la vittima è seduta a tavola con voi, ed è ancora viva. Ognuno si presenti: nome, mestiere, e cosa pensa di Dino Fiore." },
-    { k: "atto", course: "Antipasto", title: "La voce di velluto",
+    { k: "atto", cine: [["cloche", "Focaccia e acciughe."], ["letter", "Dino Fiore verso l'America?"]], course: "Antipasto", title: "La voce di velluto",
       read: "Dino Fiore è di pessimo umore e di ottima voce. Tra un antipasto e l'altro gira per la sala: tutti hanno qualcosa da dirgli, e lui ha qualcosa da rinfacciare a tutti. Ecco le voci che girano in albergo. Ascoltate bene: tra poco serviranno.",
       clues: [
         "Titolo di «Canzoni & Pettegolezzi» di stamattina: «DINO FIORE VERSO L'AMERICA? Si parla di un contratto con una casa discografica di New York». Dino ha smentito: «Sono e resto italiano».",
         "Programma della serata: alle 22:00, prima del dolce, Dino canterà con il suo celebre microfono d'oro portafortuna. È custodito nella cabina tecnica dietro il palco dalle 19:00. Nessuno, a parte lui, può toccarlo: è nel suo contratto."
       ] },
-    { k: "delitto", course: "Il delitto", title: "Il lampo azzurro",
+    { k: "delitto", cine: [["spotlight", "22:00. La voce di velluto!"], ["lightning", "Un lampo azzurro."], ["body", "Dino Fiore è morto."]], course: "Il delitto", title: "Il lampo azzurro",
       read: "Sono le 22:00. Il presentatore Ettore Bonanno annuncia: «E ora, signore e signori... la voce di velluto!».\n(Pausa: chi interpreta Dino si alza, prende un «microfono», una bottiglia o un cucchiaio, e canta il suo verso. Poi chi legge continua.)\nDino attacca la prima nota. Un lampo azzurro, un crepitio, odore di bruciato. Le luci della terrazza saltano. Quando tornano, Dino è a terra, immobile, il microfono d'oro ancora stretto in mano.\nIl medico dell'albergo non può fare nulla: folgorato. Dino Fiore è morto. L'ultimo battello è partito, il molo è chiuso: nessuno lascia l'albergo.\nE Dino? D'ora in poi partecipa alla cena come Fantasma. Può rispondere solo «sì», «no» o «non lo so». Non sa chi l'ha ucciso, ma sa molte cose della sua vita." },
-    { k: "atto", course: "Primo", title: "Un lavoro da tecnico",
+    { k: "atto", cine: [["key", "Un cavo manomesso."], ["clock", "Un saldatore prestato alle 20:30."]], course: "Primo", title: "Un lavoro da tecnico",
       read: "I carabinieri di Santa Margherita arriveranno domattina. Fino ad allora la terrazza è vostra. Ricordate: ognuno può tacere o mentire sui propri segreti, ma solo l'assassino può mentire su ciò che ha fatto e visto attorno al delitto.",
       clues: [
         "Il cavo del microfono d'oro è stato manomesso: il filo di terra è stato scollegato e il filo della corrente saldato a stagno al corpo del microfono. Non è un guasto e non è un lavoro da dilettanti: servono un saldatore e mani esperte.",
         "Il portiere di notte racconta che alle 20:30 un ospite gli ha chiesto in prestito il saldatore dell'albergo «per sistemare una radiolina». L'ha riavuto alle 21:00. Non ricorda la faccia, ricorda solo un forte odore di sigaro."
       ] },
-    { k: "atto", course: "Secondo", title: "Il sigaro e il contratto",
+    { k: "atto", cine: [["fire", "Un mozzicone di sigaro cubano."], ["letter", "Un telegramma da Londra."]], course: "Secondo", title: "Il sigaro e il contratto",
       read: "Arriva il pesce al forno, ma nessuno ha più fame. Il Fantasma di Dino si aggira tra i tavoli. Ecco gli ultimi indizi.",
       clues: [
         "Nella cabina tecnica, accanto alla presa del microfono d'oro, c'è un mozzicone di sigaro. Non è un toscano: è un Montecristo cubano, con la fascetta ancora attaccata.",
