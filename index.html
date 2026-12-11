@@ -1203,6 +1203,35 @@ body.notrans .vin{animation:none!important}
 body.notrans .shot{animation:iFade .6s ease both!important}
 body.notrans .pfx-svg{animation-duration:.01s!important}
 
+/* musica della homepage */
+.hmus{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(226,189,110,.22)}
+.hmus h4{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.hmo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin:0 -8px;padding:2px 8px 2px 0;border-radius:12px;border:1px solid transparent;transition:border-color .25s,background .25s}
+.hmo.sel{border-color:rgba(226,189,110,.45);background:rgba(226,189,110,.07)}
+.hmsel{all:unset;box-sizing:border-box;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;padding:7px 8px;border-radius:10px;cursor:pointer}
+.hmsel:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+.hmg{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--mute);transition:border-color .25s,color .25s}
+.hmg svg{width:18px;height:18px}
+.hmo.sel .hmg{border-color:var(--brass);color:var(--brass);box-shadow:0 0 12px rgba(226,189,110,.25)}
+.hmt b{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.hmt>span{display:block;font-size:12.5px;line-height:1.35;color:var(--mute)}
+.hmon{display:none;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1a1305;background:var(--brass);border-radius:999px;padding:1px 7px}
+.hmo.sel .hmon{display:inline-block}
+.hmpv{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s,transform .15s}
+.hmpv svg{width:15px;height:15px}
+.hmpv .st{display:none}.hmpv[aria-pressed=true] .st{display:block}.hmpv[aria-pressed=true] .pl{display:none}
+.hmpv:hover,.hmpv:focus-visible{border-color:var(--brass);color:var(--brass)}
+.hmpv:active{transform:scale(.92)}
+.hmpv[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+.hmpv[aria-pressed=true]::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--brass) var(--p,0%),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));animation:hmP 16s linear forwards}
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+@keyframes hmP{to{--p:100%}}
+.hmpv.off{opacity:.4}
+#hmnote{margin-top:6px}
+#sndb.wait{color:var(--brass);border-color:color-mix(in srgb,var(--brass) 55%,transparent)}
+#sndb.wait svg{opacity:.75}
+#sndb.wait::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--brass);opacity:0;animation:sndAsk 2.6s ease-out infinite}
+
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}.cin .dr{stroke-dashoffset:0}.cin .late,.cin .pop,.ccap .ch{opacity:1}.cin .dark,.cin .drop,.cin .flash,.cin .heart,.cin .drip,.cin .pulse3{opacity:0}.cin .unroll{transform:none}.cin .flk{opacity:1}
@@ -2291,10 +2320,23 @@ function auLater(ms, fn) { const id = setTimeout(() => { AU.timers.delete(id); f
 function auClearLater() { AU.timers.forEach(clearTimeout); AU.timers.clear(); }
 
 /* --- avvio: solo dopo un gesto dell'utente --- */
+/* su iPhone l'audio Web segue l'interruttore del silenzioso: chiediamo la categoria «riproduzione»
+   (API audioSession) o, sui sistemi più vecchi, teniamo vivo un elemento <audio> muto avviato dal tocco */
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let SIL = null;
+function auSession() {
+  try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {}
+  if (!IOS || navigator.audioSession) return;
+  if (!SIL) { const n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, t) => [...t].forEach((ch, i) => b[o + i] = ch.charCodeAt(0)); w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true); b.fill(128, 44); SIL = new Audio(URL.createObjectURL(new Blob([b], { type: "audio/wav" }))); SIL.loop = true; SIL.setAttribute("playsinline", ""); }
+  const p = SIL.play(); if (p && p.catch) p.catch(() => {});
+}
 function auInit() {
-  if (AU.ctx) { if (AU.ctx.state !== "running") AU.ctx.resume().then(auSync).catch(() => {}); return true; }
+  auSession();
+  if (AU.ctx) { if (AU.ctx.state !== "running") { const p = AU.ctx.resume(); if (p && p.then) p.then(auSync).catch(() => {}); } return true; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-  const c = AU.ctx = new AC({ latencyHint: "playback" });
+  let c; try { c = new AC({ latencyHint: "playback" }); } catch (e) { c = new AC(); }
+  AU.ctx = c;
+  c.onstatechange = () => { sndSync(); setSync(); if (c.state === "running") auSync(); };
   const comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 3.5; comp.attack.value = .01; comp.release.value = .3; comp.connect(c.destination);
   AU.M = c.createGain(); AU.M.gain.value = 0; AU.M.connect(comp);
   const rev = c.createConvolver(); rev.buffer = irBuf(3.4, 2.6); const rg = c.createGain(); rg.gain.value = .8; rev.connect(rg); rg.connect(AU.M);
@@ -2318,9 +2360,9 @@ function auApply() {
   ramp(AU.bus.sfx.gain, s.sfx ? s.sfxV * .9 : 0, f);
   ramp(AU.bus.amb.gain, s.amb ? s.ambV * .7 : 0, f);
   if (!s.sfx || !s.on) auStopSfx();
-  if (!s.on) { auStopAll(.06); setTimeout(() => { if (!P.snd.on && AU.ctx && AU.ctx.state === "running") AU.ctx.suspend(); }, 160); }
+  if (!s.on) { auStopAll(.06); if (SIL) SIL.pause(); setTimeout(() => { if (!P.snd.on && AU.ctx && AU.ctx.state === "running") AU.ctx.suspend(); }, 160); }
 }
-function auStopAll(f) { if (AU.mus) { AU.mus.stop(f); AU.mus = null; } if (AU.amb) { AU.amb.stop(f); AU.amb = null; } auStopSfx(); auClearLater(); }
+function auStopAll(f) { if (AU.pend) { clearTimeout(AU.pend.tm); AU.pend = null; } if (AU.prev) { clearTimeout(AU.prevT); AU.prev = null; } if (AU.mus) { AU.mus.stop(f); AU.mus = null; } if (AU.amb) { AU.amb.stop(f); AU.amb = null; } auStopSfx(); auClearLater(); }
 
 /* --- scene sonore: cosa suona dove ---
    view = la pagina; over = un'introduzione o una cinematica che si apre sopra la pagina */
@@ -2329,19 +2371,38 @@ function auOver(o) { AU.over = o; auSync(); }
 function auSync() {
   if (!AU.ctx || !P.snd.on) return;
   if (AU.ctx.state !== "running") { AU.ctx.resume().then(() => { if (AU.ctx.state === "running") auSync(); }).catch(() => {}); return; }
-  const sc = AU.over || AU.view || { m: null };
-  const mid = P.snd.mus ? sc.m : null, aid = P.snd.amb ? (sc.a === undefined ? sc.m : sc.a) : null;
-  if (!mid) { if (AU.mus) { AU.mus.stop(1.6); AU.mus = null; } }
-  else if (!AU.mus || AU.mus.id !== mid) { if (AU.mus) AU.mus.stop(2.4); AU.mus = musStart(mid, sc.i || 0); }
-  else AU.mus.level(sc.i || 0);
+  const sc = AU.over || AU.view || { m: null }, pv = AU.prev;
+  const mid = P.snd.mus ? (pv ? pv.m : sc.m) : null, aid = P.snd.amb ? (sc.a === undefined ? sc.m : sc.a) : null;
+  musTo(mid, pv ? 1 : sc.i || 0);
   const ak = aid && AMB[aid] && AMB[aid].length ? aid : null;
   if (!ak) { if (AU.amb) { AU.amb.stop(2); AU.amb = null; } }
   else if (!AU.amb || AU.amb.id !== ak) { if (AU.amb) AU.amb.stop(2.6); AU.amb = ambStart(ak); }
 }
+/* mai due musiche insieme: la traccia in corso sfuma, poi entra la nuova */
+function musTo(id, i) {
+  if (AU.pend && AU.pend.id !== id) { clearTimeout(AU.pend.tm); AU.pend = null; }
+  if (!id) { if (AU.mus) { AU.mus.stop(1.2); AU.mus = null; } return; }
+  if (AU.mus && AU.mus.id === id) { AU.mus.level(i); return; }
+  if (AU.pend) { AU.pend.i = i; return; }
+  if (!AU.mus) { AU.mus = musStart(id, i); return; }
+  AU.mus.stop(.85); AU.mus = null;
+  AU.pend = { id, i, tm: setTimeout(() => { const p = AU.pend; AU.pend = null; if (!p || !auOn() || !P.snd.mus || AU.mus) return; AU.mus = musStart(p.id, p.i, 1.8); }, 900) };
+}
+/* musica della homepage: cinque atmosfere a scelta, salvate nelle preferenze */
+const HMUS = [["greg", "h_greg", "Gregoriano", "Cori monastici e voci lontane: mistero e ritualità."], ["epic", "h_epic", "Epica", "Archi, corni e tamburi: grandezza fantasy."], ["magic", "home", "Magica", "Celesta, arpe e cori leggeri: l'incanto del libro."], ["lofi", "h_lofi", "Lo-fi", "Accordi morbidi e ritmo leggero: relax."], ["class", "h_class", "Classica", "Pianoforte e archi: eleganza senza tempo."]];
+const homeTrack = () => (HMUS.find(h => h[0] === P.homeMus) || HMUS[2])[1];
+function auPrev(k) {
+  clearTimeout(AU.prevT);
+  if (!k || (AU.prev && AU.prev.k === k)) { AU.prev = null; auSync(); setSync(); return true; }
+  if (!auOn() || !P.snd.mus) return false;
+  AU.prev = { k, m: (HMUS.find(h => h[0] === k) || HMUS[2])[1] };
+  AU.prevT = setTimeout(() => { AU.prev = null; auSync(); setSync(); }, 16000);
+  auSync(); setSync(); return true;
+}
 function auPage(cur, c, arg) {
   if (cur !== "home") homeP = -1;
   const st = cur === "storia" ? (CASI.find(x => x.id === arg) || c) : c;
-  if (cur === "home") return auView({ m: "home", i: 1, a: "home" });
+  if (cur === "home") return auView({ m: homeTrack(), i: 1, a: "home" });
   if (cur === "storia") return auView({ m: st.id, i: 1 });
   if (cur === "serata") { const s = st.steps[Math.min(S.step, st.steps.length - 1)]; return auView({ m: st.id, i: s && s.k === "soluzione" && S.revealed ? 1 : 0 }); }
   return auView({ m: "lobby", i: 0, a: null });
@@ -2362,8 +2423,11 @@ function nzBuf(kind) {
 }
 function toneBuf(kind, f) {
   const key = kind + Math.round(f * 4); if (AU.cache.has(key)) return AU.cache.get(key);
-  const c = AU.ctx, sr = c.sampleRate, L = { pluck: 2, harp: 3, lute: 2.2, harpsi: 1.6, piano: 3.2, bell: 3.6, celesta: 2.2, marimba: 1.4 }[kind] || 2, n = Math.floor(sr * L), b = c.createBuffer(1, n, sr), d = b.getChannelData(0);
-  if (kind === "pluck" || kind === "harp" || kind === "lute" || kind === "harpsi") {
+  const c = AU.ctx, sr = c.sampleRate, L = { pluck: 2, harp: 3, lute: 2.2, harpsi: 1.6, piano: 3.2, bell: 3.6, celesta: 2.2, marimba: 1.4, rhodes: 2.8 }[kind] || 2, n = Math.floor(sr * L), b = c.createBuffer(1, n, sr), d = b.getChannelData(0);
+  if (kind === "rhodes") {
+    const w = 2 * Math.PI * f / sr;
+    for (let i = 0; i < n; i++) { const t = i / sr, I = 1.4 * Math.exp(-t * 3.2) + .25; d[i] = Math.sin(w * i + I * Math.sin(w * i)) * Math.exp(-t * 1.1) + .18 * Math.sin(w * 7.1 * i) * Math.exp(-t * 14); }
+  } else if (kind === "pluck" || kind === "harp" || kind === "lute" || kind === "harpsi") {
     const N = Math.max(2, Math.round(sr / f)), ring = new Float32Array(N), damp = { pluck: .994, harp: .998, lute: .992, harpsi: .997 }[kind], bright = kind === "harpsi" ? .9 : kind === "lute" ? .35 : .5;
     let prev = 0; for (let i = 0; i < N; i++) { const w = Math.random() * 2 - 1; prev = prev + (w - prev) * bright; ring[i] = prev; }
     for (let i = 0; i < n; i++) { const j = i % N, nx = ring[(j + 1) % N]; d[i] = ring[j]; ring[j] = damp * .5 * (ring[j] + nx); }
@@ -2390,7 +2454,7 @@ function envASR(g, t, a, peak, hold, r) { g.gain.setValueAtTime(0, t); g.gain.li
 /* --- strumenti --- */
 function play(kind, t, f, v, dest, dur, pan) {
   const c = AU.ctx, out = pan ? nPan(pan, dest) : dest;
-  if (["pluck", "harp", "lute", "harpsi", "piano", "bell", "celesta", "marimba"].includes(kind)) {
+  if (["pluck", "harp", "lute", "harpsi", "piano", "bell", "celesta", "marimba", "rhodes"].includes(kind)) {
     const s = c.createBufferSource(); s.buffer = toneBuf(kind, f); const g = nGain(v, out); s.connect(g); s.start(t); if (dur) { g.gain.setValueAtTime(v, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .5); s.stop(t + dur + .6); }
     return;
   }
@@ -2404,6 +2468,10 @@ function play(kind, t, f, v, dest, dur, pan) {
     const g = nGain(0, out), lp = nFilt("lowpass", 500, 1, g); [-6, 6].forEach(dt => { const o = nOsc("sawtooth", f, t, dur + .8, lp); o.detune.value = dt; });
     lp.frequency.setValueAtTime(380, t); lp.frequency.linearRampToValueAtTime(1300, t + .25); lp.frequency.linearRampToValueAtTime(800, t + dur);
     envASR(g, t, .18, v, Math.max(.1, dur - .2), .6); return;
+  }
+  if (kind === "stac") {
+    const g = nGain(0, out), lp = nFilt("lowpass", 1500, .9, g); [-8, 7].forEach(dt => { const o = nOsc("sawtooth", f, t, .5, lp); o.detune.value = dt; });
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + .26); return;
   }
   if (kind === "bass") {
     const g = nGain(0, out), lp = nFilt("lowpass", 320, .8, g); nOsc("triangle", f, t, dur + .5, lp); nOsc("sine", f / 2, t, dur + .5, nGain(.5, lp));
@@ -2426,6 +2494,8 @@ function drum(kind, t, v, dest) {
   if (kind === "brush") { const g = nGain(0, dest); nNoise(t, .3, "white", nFilt("bandpass", 2600, .8, g)); envAD(g, t, .02, v * .5, .22); return; }
   if (kind === "hat") { const g = nGain(0, dest); nNoise(t, .1, "white", nFilt("highpass", 7200, .7, g)); envAD(g, t, .002, v * .35, .05); return; }
   if (kind === "tamb") { const g = nGain(0, dest); nNoise(t, .2, "white", nFilt("highpass", 5200, 1, g)); envAD(g, t, .004, v * .35, .14); return; }
+  if (kind === "snare") { const g = nGain(0, dest); nNoise(t, .25, "white", nFilt("bandpass", 1900, .8, g)); envAD(g, t, .002, v * .45, .16); const b = nGain(0, dest); nOsc("triangle", 185, t, .15, b); envAD(b, t, .002, v * .3, .08); return; }
+  if (kind === "cym") { const g = nGain(0, dest); nNoise(t, 3, "white", nFilt("highpass", 5600, .7, g)); envAD(g, t, .01, v * .18, 2.4); return; }
   if (kind === "frame") { const g = nGain(0, dest), o = nOsc("sine", 150, t, .5, g); o.frequency.exponentialRampToValueAtTime(90, t + .2); envAD(g, t, .004, v * .7, .35); const ng = nGain(0, dest); nNoise(t, .1, "pink", nFilt("bandpass", 900, 1.2, ng)); envAD(ng, t, .002, v * .3, .06); return; }
 }
 
@@ -2435,6 +2505,10 @@ function drum(kind, t, v, dest) {
 const MD = { ion: [0, 2, 4, 5, 7, 9, 11], dor: [0, 2, 3, 5, 7, 9, 10], phr: [0, 1, 3, 5, 7, 8, 10], lyd: [0, 2, 4, 6, 7, 9, 11], mix: [0, 2, 4, 5, 7, 9, 10], aeo: [0, 2, 3, 5, 7, 8, 10], hmin: [0, 2, 3, 5, 7, 8, 11], hij: [0, 1, 4, 5, 7, 8, 10] };
 const TH = {
   home: { root: 62, mode: "lyd", bpm: 62, prog: [0, 4, 5, 3], bars: 2, pad: "strings", choir: 1, lead: "celesta", arp: [0, 1, 2, 4, 2, 1, 3, 2], dens: .7, bass: 1 },
+  h_greg: { root: 50, mode: "dor", bpm: 76, chant: 1 },
+  h_epic: { root: 50, mode: "aeo", bpm: 84, prog: [0, 5, 2, 6], bars: 2, pad: "strings", choir: 1, lead: "horn", dens: .32, bass: 1, ost: [0, 0, 7, 0, 0, 7, 0, 12], perc: { 0: "taiko", 4: "taiko", 6: "frame" }, cym: 1, pl: .45, motif: [0, 2, 4, 3, 4, 2] },
+  h_lofi: { root: 53, mode: "dor", bpm: 74, prog: [0, 3, 1, 4], bars: 1, sev: 1, pad: null, epc: 1, lead: "rhodes", dens: .3, bass: 1, swing: 1, vinyl: 1, lp: 3600, pl: .6, perc: { 0: ["kick", "hat"], 1: "hat", 2: ["snare", "hat"], 3: "hat", 4: "hat", 5: ["kick", "hat"], 6: ["snare", "hat"], 7: "hat" } },
+  h_class: { root: 60, mode: "ion", bpm: 74, prog: [0, 5, 3, 4, 0, 3, 4, 0], bars: 1, pad: "strings", padV: .025, lead: "piano", dens: .55, alb: 1, motif: [4, 3, 2, 3, 4, 4, 4] },
   lobby: { root: 62, mode: "lyd", bpm: 54, prog: [0, 3, 5, 4], bars: 4, pad: "warm", cap: 0 },
   canto: { root: 57, mode: "hmin", bpm: 56, prog: [0, 5, 3, 4], bars: 2, pad: "strings", choir: 1, lead: "piano", dens: .55, bass: 1, motif: [4, 3, 2, 1, 2] },
   giuramento: { root: 50, mode: "dor", bpm: 70, prog: [0, 6, 5, 6], bars: 2, pad: "strings", choir: 1, lead: "horn", dens: .35, bass: 1, perc: { 0: "taiko", 4: "taiko", 6: "frame" }, motif: [0, 2, 4, 3, 2] },
@@ -2463,11 +2537,14 @@ const TH = {
   arcanta: { root: 59, mode: "hmin", bpm: 64, prog: [0, 5, 3, 4], bars: 2, pad: "strings", choir: 1, lead: "celesta", arp: [0, 2, 4, 2, 6, 4, 2, 1], dens: .75, bass: 1 }
 };
 function degM(T, d) { const m = MD[T.mode], o = Math.floor(d / 7); return T.root + m[((d % 7) + 7) % 7] + 12 * o; }
-function musStart(id, int) {
-  const T = TH[id] || TH.home, c = AU.ctx, out = nGain(0, AU.bus.mus); ramp(out.gain, 1, 3);
-  const lay = {}; ["pad", "lead", "bass", "perc"].forEach(k => lay[k] = nGain(0, out));
-  const inst = { id, int: -1, stopped: false };
-  inst.level = n => { n = T.cap !== undefined ? Math.min(n, T.cap) : n; if (n === inst.int) return; inst.int = n; ramp(lay.pad.gain, n >= 2 ? .9 : .75, 2.5); ramp(lay.lead.gain, n >= 2 ? .85 : n === 1 ? .55 : 0, 3); ramp(lay.bass.gain, n >= 1 ? .7 : .3, 3); ramp(lay.perc.gain, n >= 2 ? .7 : n === 1 ? .22 : 0, 3); };
+function musStart(id, int, fin) {
+  const T = TH[id] || TH.home, c = AU.ctx, out = nGain(0, AU.bus.mus); ramp(out.gain, 1, fin || 3);
+  const into = T.lp ? nFilt("lowpass", T.lp, .5, out) : out;
+  const lay = {}; ["pad", "lead", "bass", "perc"].forEach(k => lay[k] = nGain(0, into));
+  const inst = { id, int: -1, stopped: false, tm: [] };
+  inst.level = n => { n = T.cap !== undefined ? Math.min(n, T.cap) : n; if (n === inst.int) return; inst.int = n; ramp(lay.pad.gain, n >= 2 ? .9 : .75, 2.5); ramp(lay.lead.gain, n >= 2 ? .85 : n === 1 ? .55 : 0, 3); ramp(lay.bass.gain, n >= 1 ? .7 : .3, 3); ramp(lay.perc.gain, n >= 2 ? .7 : n === 1 ? (T.pl || .22) : 0, 3); };
+  if (T.vinyl) { inst.vin = nNoise(c.currentTime, 0, "pink", nFilt("highpass", 3200, .5, nGain(.018, into))); const crack = () => { if (inst.stopped) return; if (c.state === "running") { const tt = c.currentTime + .02, g = nGain(0, into); nNoise(tt, .02, "white", nFilt("highpass", 2500, .7, g)); envAD(g, tt, .001, .03 + Math.random() * .05, .008); } inst.tm.push(setTimeout(crack, 70 + Math.random() * 380)); }; crack(); }
+  if (T.chant) return chantStart(T, inst, lay, out);
   inst.level(int);
   const meter = T.meter || 8, stepD = 60 / T.bpm / 2, chordSteps = meter * (T.bars || 2);
   let next = c.currentTime + .2, step = 0, ci = 0, chord = null, last = degM(T, 7 + 4);
@@ -2476,11 +2553,16 @@ function musStart(id, int) {
     if (inChord === 0) {
       const d = T.prog[ci % T.prog.length]; ci++;
       chord = [0, 2, 4].concat(T.sev ? [6] : []).map(k => d + k);
-      chord.forEach((dg, j) => padVoice(t, mtof(degM(T, dg) + 12), chordSteps * stepD, .05, lay.pad, T.pad, (j - 1) * .35));
+      if (T.pad) chord.forEach((dg, j) => padVoice(t, mtof(degM(T, dg) + 12), chordSteps * stepD, T.padV || .05, lay.pad, T.pad, (j - 1) * .35));
+      if (T.epc) chord.forEach((dg, j) => play("rhodes", t + j * .012, mtof(degM(T, dg) + 12), .13, lay.pad, chordSteps * stepD * .9, (j - 1.5) * .25));
+      if (T.cym && ci % 4 === 1 && inst.int >= 1) drum("cym", t, .6, lay.perc);
       if (T.choir && T.pad !== "choir") padVoice(t, mtof(degM(T, chord[2]) + 12), chordSteps * stepD, .035, lay.pad, "choir", .2);
       if (T.motif && ci % 4 === 1 && inst.int >= 1) T.motif.forEach((dg, j) => play(T.lead === "horn" ? "horn" : T.lead, t + j * stepD * 2, mtof(degM(T, 7 + dg) + (T.lead === "celesta" ? 12 : 0)), .22, lay.lead, stepD * 1.8));
     }
     const r = degM(T, chord[0]) - 12;
+    if (T.epc && inBar === 5) chord.slice(1).forEach((dg, j) => play("rhodes", t + j * .01, mtof(degM(T, dg) + 12), .07, lay.pad, stepD * 1.5));
+    if (T.ost) { const o = T.ost[s % T.ost.length]; play("stac", t, mtof(r + o), inBar === 0 ? .16 : .11, lay.bass); }
+    if (T.alb) { const k = [0, 2, 1, 2][inBar % 4]; play("piano", t, mtof(degM(T, chord[k]) - 12), inBar % 4 === 0 ? .17 : .12, lay.bass); }
     if (T.bass) {
       if (T.pulse && inBar % 2 === 0) play("bass", t, mtof(r), .34, lay.bass, stepD * .9);
       else if (T.walk && inBar % 2 === 0) play("bass", t, mtof(degM(T, chord[(inBar / 2) % chord.length]) - 12), .3, lay.bass, stepD * 1.8);
@@ -2488,7 +2570,7 @@ function musStart(id, int) {
       else if (T.waltz && (inBar === 2 || inBar === 4)) play("pluck", t, mtof(degM(T, chord[1])), .12, lay.bass);
       else if (!T.pulse && !T.walk && !T.waltz && inBar === 0) play("bass", t, mtof(r), .32, lay.bass, stepD * meter * .9);
     }
-    if (T.perc && T.perc[inBar]) drum(T.perc[inBar], t, .5, lay.perc);
+    if (T.perc && T.perc[inBar]) [].concat(T.perc[inBar]).forEach(k => drum(k, t, .5, lay.perc));
     if (!T.lead || inst.int < 1 || (T.motif && ci % 4 === 1)) return;
     if (phrase === 3 && inBar >= meter / 2 && Math.random() < .7) return;
     const L = T.lead, oct = L === "celesta" || L === "bell" ? 24 : L === "horn" || L === "reed" ? 0 : 12;
@@ -2509,7 +2591,45 @@ function musStart(id, int) {
   };
   const tick = () => { if (inst.stopped || c.state !== "running") return; while (next < c.currentTime + .5) { doStep(next, step); const sw = T.swing ? (step % 2 ? .78 : 1.22) : 1; next += stepD * sw; step++; } };
   const iv = setInterval(tick, 120); tick();
-  inst.stop = f => { if (inst.stopped) return; inst.stopped = true; clearInterval(iv); ramp(out.gain, 0, f || 1.5); setTimeout(() => { try { out.disconnect(); } catch (e) {} }, ((f || 1.5) + 3.5) * 1000); };
+  inst.stop = f => { if (inst.stopped) return; inst.stopped = true; clearInterval(iv); musEnd(inst, out, f); };
+  return inst;
+}
+function musEnd(inst, out, f) { inst.tm.forEach(clearTimeout); ramp(out.gain, 0, f || 1.5); setTimeout(() => { try { if (inst.vin) inst.vin.stop(); out.disconnect(); } catch (e) {} }, ((f || 1.5) + 3.5) * 1000); }
+/* canto gregoriano: frasi originali in modo dorico, voce maschile all'unisono, a volte in organum alla quinta */
+const CHANT = [
+  [[0, 2], [1, 1], [2, 2], [3, 1], [4, 3], [3, 1], [4, 1], [5, 2], [4, 2], [3, 1], [2, 1], [1, 2], [0, 4]],
+  [[4, 2], [4, 1], [5, 1], [6, 2], [5, 1], [4, 2], [3, 1], [4, 1], [2, 2], [1, 1], [0, 1], [1, 2], [0, 4]],
+  [[2, 1], [3, 1], [4, 2], [4, 1], [3, 1], [5, 2], [4, 1], [3, 1], [2, 2], [3, 1], [2, 1], [1, 2], [0, 4]],
+  [[0, 1], [2, 1], [3, 2], [4, 2], [5, 1], [4, 1], [6, 2], [5, 1], [4, 1], [3, 2], [2, 1], [1, 1], [0, 4]]
+];
+function chantLine(T, t, notes, stepD, v, dest, shift, pan) {
+  const c = AU.ctx, g = nGain(0, nPan(pan || 0, dest)), form = nGain(1);
+  [[620, 8, 1], [1050, 9, .5], [2550, 11, .2]].forEach(([fr, q, a]) => form.connect(nFilt("bandpass", fr, q, nGain(a * 2.6, g))));
+  form.connect(nFilt("lowpass", 700, .7, nGain(.3, g)));
+  const total = notes.reduce((a, n) => a + n[1], 0) * stepD;
+  const os = [-9, 0, 8].map((dt, i) => { const o = c.createOscillator(); o.type = "sawtooth"; o.detune.value = dt; o.connect(form); o.start(t); o.stop(t + total + 1.4); nOsc("sine", 4.6 + i * .45, t, total + 1.4, nGain(6, o.detune)); return o; });
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .3);
+  let tt = t;
+  notes.forEach(([dg, len], j) => { const f = mtof(degM(T, dg) + shift); os.forEach(o => { if (j === 0) o.frequency.setValueAtTime(f, t); else o.frequency.setTargetAtTime(f, tt, .04); }); if (j > 0) { g.gain.setTargetAtTime(v * .7, tt - .05, .025); g.gain.setTargetAtTime(v, tt + .04, .06); } tt += len * stepD; });
+  g.gain.setTargetAtTime(0, t + total - .15, .3);
+  return total;
+}
+function chantStart(T, inst, lay, out) {
+  const c = AU.ctx, stepD = 60 / T.bpm / 2; let next = c.currentTime + .4, n = 0;
+  const tick = () => {
+    if (inst.stopped || c.state !== "running" || next > c.currentTime + 1.2) return;
+    const ph = CHANT[n % CHANT.length], dur = ph.reduce((a, x) => a + x[1], 0) * stepD;
+    chantLine(T, next, ph, stepD, .2, lay.pad, 0, -.1);
+    chantLine(T, next + .02, ph, stepD, .12, lay.pad, 0, .15);
+    if (n % 2 === 1) chantLine(T, next, ph, stepD, .1, lay.pad, -7, 0);
+    padVoice(next, mtof(T.root - 12), dur + 1, .03, lay.bass, "choir", 0);
+    if (n % 3 === 2) padVoice(next + 1.5, mtof(T.root + 24), dur - 1, .012, lay.lead, "choir", .3);
+    next += dur + stepD * 4; n++;
+  };
+  const iv = setInterval(tick, 200); tick();
+  inst.level = k => { if (k === inst.int) return; inst.int = k; ramp(lay.pad.gain, .85, 2); ramp(lay.bass.gain, .7, 2); ramp(lay.lead.gain, k >= 1 ? .8 : .3, 2); };
+  inst.level(1);
+  inst.stop = f => { if (inst.stopped) return; inst.stopped = true; clearInterval(iv); musEnd(inst, out, f); };
   return inst;
 }
 
@@ -2640,22 +2760,35 @@ function auHome(p) {
 
 /* --- interruttore discreto nell'intestazione --- */
 function sndIcon(on) { return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4Z"/>${on ? `<path class="sw1" d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path class="sw2" d="M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/>` : `<path d="M16 9.5l5 5M21 9.5l-5 5"/>`}</svg>`; }
+const auLive = () => !!(AU.ctx && AU.ctx.state === "running");
 function sndSync() {
   const b = document.getElementById("sndb"); if (!b) return;
-  const on = !!P.snd.on; b.innerHTML = sndIcon(on) + (P.sndSeen ? "" : `<span class="sndl">Attiva il suono</span>`);
-  b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Disattiva tutti i suoni" : "Attiva il suono"); b.title = on ? "Suono attivo" : "Suono spento";
-  b.classList.toggle("on", on); b.classList.toggle("ask", !P.sndSeen);
+  const on = !!P.snd.on, live = on && auLive(), wait = on && !live;
+  b.innerHTML = sndIcon(on) + (P.sndSeen ? "" : `<span class="sndl">Attiva il suono</span>`);
+  b.setAttribute("aria-pressed", live);
+  b.setAttribute("aria-label", live ? "Disattiva tutti i suoni" : wait ? "Suono pronto: tocca per avviarlo" : "Attiva il suono");
+  b.title = live ? "Suono attivo" : wait ? "Tocca per avviare il suono" : "Suono spento";
+  b.classList.toggle("on", live); b.classList.toggle("wait", wait); b.classList.toggle("ask", !P.sndSeen);
 }
-function sndToggle() { P.sndSeen = 1; P.snd.on = !P.snd.on; saveP(); if (P.snd.on) { auInit(); auApply(); auSync(); auSfx("magic", { root: 74, v: .35 }, 250); } else auApply(); sndSync(); setSync(); }
+function sndSet(on) {
+  P.sndSeen = 1; P.snd.on = on; saveP();
+  if (on) { auInit(); auApply(); auSync(); auSfx("magic", { root: 74, v: .35 }, 250); setTimeout(() => { sndSync(); setSync(); }, 900); }
+  else auApply();
+  sndSync(); setSync();
+}
+/* il pulsante nell'intestazione: se il suono è acceso ma il telefono non l'ha ancora avviato, il tocco lo avvia */
+function sndToggle() { if (P.snd.on && !auLive()) { P.sndSeen = 1; saveP(); auInit(); auApply(); auSync(); setTimeout(() => { sndSync(); setSync(); }, 900); sndSync(); return; } sndSet(!P.snd.on); }
 /* il primo gesto sblocca l'audio, se l'utente lo aveva già acceso in passato */
-["pointerdown", "keydown"].forEach(ev => addEventListener(ev, e => { if (P.snd && P.snd.on && !e.target.closest?.("#sndb")) { if (!AU.ctx) auInit(); else if (AU.ctx.state !== "running") AU.ctx.resume().then(auSync).catch(() => {}); } }, { capture: true, passive: true }));
-document.addEventListener("visibilitychange", () => { if (!AU.ctx) return; if (document.hidden) { if (AU.ctx.state === "running") AU.ctx.suspend(); } else if (P.snd.on && AU.ready) AU.ctx.resume().then(auSync).catch(() => {}); });
+["touchend", "click", "keydown"].forEach(ev => addEventListener(ev, e => { if (P.snd && P.snd.on && !(e.target.closest && e.target.closest("#sndb")) && (!AU.ctx || AU.ctx.state !== "running")) auInit(); }, { capture: true, passive: true }));
+document.addEventListener("visibilitychange", () => { if (!AU.ctx) return; if (document.hidden) { if (AU.ctx.state === "running") AU.ctx.suspend(); } else if (P.snd.on && AU.ready) { const p = AU.ctx.resume(); if (p && p.then) p.then(auSync).catch(() => {}); } });
 
 /* ---------- impostazioni: il grimorio delle preferenze ----------
    Tutte le scelte vivono in P (cenaDelitto.prefs), condivise da ogni pagina e ogni storia. */
 const SETICON = `<svg class="seti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="ring"><circle cx="12" cy="12" r="8.2"/>${Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4, c = Math.cos(a), s = Math.sin(a); return `<path d="M${(12 + c * 8.2).toFixed(2)} ${(12 + s * 8.2).toFixed(2)}L${(12 + c * 10.6).toFixed(2)} ${(12 + s * 10.6).toFixed(2)}"/>`; }).join("")}</g><path d="M12 6.6 14.6 12 12 17.4 9.4 12Z"/><circle class="core" cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>`;
 let SETO = null;
-const VIS0 = { cine: true, fx: true, trans: true, rmode: false };
+const VIS0 = { cine: true, fx: true, trans: true, rmode: false, homeMus: "magic" };
+const HMG = { greg: '<path d="M6 20V10a6 6 0 0 1 12 0v10Z"/><path d="M12 7v6M9.5 9.5h5"/>', epic: '<path d="M3 19 9.5 8l3.5 6 2.5-4L21 19Z"/><path d="M9.5 8V4l3 1.2-3 1.2"/>', magic: '<path d="M12 3c.7 4.2 3.3 6.8 7.5 7.5-4.2.7-6.8 3.3-7.5 7.5-.7-4.2-3.3-6.8-7.5-7.5C8.7 9.8 11.3 7.2 12 3Z"/><path d="M19 17v4M17 19h4"/>', lofi: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/>', class: '<path d="M4 6h16v12H4Z"/><path d="M8 6v8M12 6v8M16 6v8"/><path d="M8 14v4M12 14v4M16 14v4"/>' };
+const PLAYG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="pl" d="M8.5 6.5v11l9-5.5Z"/><path class="st" d="M7.5 7.5h9v9h-9Z"/></svg>';
 function visApply(rerender) {
   RMF = !!P.rmode;
   document.body.classList.toggle("nofx", !P.fx);
@@ -2685,6 +2818,10 @@ function setHTML() {
       ${vol("vol", "Volume generale")}
       <div class="ssub">${SROWS.map(([k, l, d, vk, vl]) => `<div class="srow"><div class="stx"><b id="sl-${k.replace(".", "-")}">${l}</b><span>${d}</span></div>${sw(k)}</div>${vol(vk, vl)}`).join("")}</div>
       <p class="snote" id="snote"></p>
+      <div class="hmus" role="radiogroup" aria-labelledby="hm-h"><h4 id="hm-h">Musica della homepage</h4>
+        ${HMUS.map(([k, , n, d]) => `<div class="hmo" data-hm="${k}"><button class="hmsel" role="radio" aria-checked="false" data-a="hm-pick" data-k="${k}"><span class="hmg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${HMG[k]}</svg></span><span class="hmt"><b>${n}<em class="hmon">In uso</em></b><span>${d}</span></span></button><button class="hmpv" data-a="hm-prev" data-k="${k}" aria-pressed="false" aria-label="Ascolta un'anteprima: ${n}">${PLAYG}</button></div>`).join("")}
+        <p class="snote" id="hmnote"></p>
+      </div>
     </section>
     <section class="sgrp" aria-labelledby="sh-vis"><h3 id="sh-vis">Esperienza visiva</h3>
       ${VROWS.map(([k, l, d]) => `<div class="srow"><div class="stx"><b id="sl-${k}">${l}</b><span>${d}</span></div>${sw(k)}</div>`).join("")}
@@ -2702,6 +2839,9 @@ function setSync() {
   el.querySelector(".ssub").classList.toggle("muted", !on);
   el.querySelector('[data-vk="vol"]').disabled = !on;
   SROWS.forEach(([k, , , vk]) => { el.querySelector(`[data-vk="${vk}"]`).disabled = !P.snd[k.slice(4)] || !on; });
+  const canPv = auOn() && P.snd.mus, sel = P.homeMus || "magic";
+  el.querySelectorAll(".hmo").forEach(o => { const k = o.dataset.hm, pv = !!(AU.prev && AU.prev.k === k); o.classList.toggle("sel", k === sel); o.classList.toggle("pv", pv); o.querySelector(".hmsel").setAttribute("aria-checked", k === sel); const b = o.querySelector(".hmpv"); b.setAttribute("aria-pressed", pv); b.classList.toggle("off", !canPv); b.setAttribute("aria-label", (pv ? "Ferma l'anteprima: " : "Ascolta un'anteprima: ") + o.querySelector(".hmt b").firstChild.textContent); });
+  document.getElementById("hmnote").textContent = canPv ? "Tocca ▶ per un'anteprima di qualche secondo; tocca il nome per sceglierla." : "Per le anteprime accendi il suono e la musica. La scelta si salva comunque.";
   const n = document.getElementById("snote");
   n.textContent = !on ? "Il suono è spento. Le preferenze qui sotto restano salvate e torneranno valide quando lo riaccendi." : !AU.ctx || AU.ctx.state !== "running" ? "Il suono partirà al tuo prossimo tocco sulla pagina." : "Il suono parte sempre dopo un tuo gesto: niente musica a sorpresa.";
 }
@@ -2717,12 +2857,13 @@ function setOpen() {
 }
 function setClose() {
   const el = document.getElementById("setp"); if (!el || el.hidden) return;
+  if (AU.prev) auPrev(null);
   el.classList.remove("on"); document.body.classList.remove("set-on");
   setTimeout(() => { el.hidden = true; el.innerHTML = ""; }, RM() ? 0 : 320);
   const b = SETO && document.contains(SETO) ? SETO : document.getElementById("setb"); SETO = null; try { b.focus({ preventScroll: true }); } catch (e) {}
 }
 function setToggle(k) {
-  if (k === "snd.on") { sndToggle(); setMsg(P.snd.on ? "Suono attivato" : "Tutti i suoni spenti"); return; }
+  if (k === "snd.on") { sndSet(!P.snd.on); setMsg(P.snd.on ? "Suono attivato" : "Tutti i suoni spenti"); return; }
   if (k.startsWith("snd.")) {
     const q = k.slice(4); P.snd[q] = !P.snd[q]; saveP(); auApply(); auSync();
     setMsg({ mus: ["Musica disattivata", "Musica attivata"], sfx: ["Effetti sonori disattivati", "Effetti sonori attivati"], amb: ["Atmosfere disattivate", "Atmosfere attivate"] }[q][+P.snd[q]]);
@@ -2737,6 +2878,18 @@ function setVol(r, final) {
   const v = Math.max(0, Math.min(1, r.value / 100)); P.snd[r.dataset.vk] = v; r.nextElementSibling.textContent = r.value + "%"; r.style.setProperty("--v", r.value + "%");
   auApply();
   if (final) { saveP(); setMsg(r.getAttribute("aria-label") + ": " + r.value + "%"); if (r.dataset.vk === "sfxV" || r.dataset.vk === "vol") auSfx("title", { v: .4 }); }
+}
+function hmPick(k) {
+  P.homeMus = k; saveP(); if (AU.prev) { clearTimeout(AU.prevT); AU.prev = null; }
+  if (cur === "home") auPage(cur, C(), arg); else auSync();
+  setSync();
+  const n = (HMUS.find(h => h[0] === k) || [])[2];
+  setMsg("Musica della homepage: " + n + (cur === "home" ? "" : ". La sentirai nella homepage"));
+}
+function hmPrev(k) {
+  const was = AU.prev && AU.prev.k === k;
+  if (!auPrev(k)) { setMsg("Accendi il suono e la musica per ascoltare l'anteprima"); return; }
+  if (!was) setMsg("Anteprima: " + (HMUS.find(h => h[0] === k) || [])[2]);
 }
 function setReset() {
   P.snd = Object.assign({}, SND0); Object.assign(P, VIS0); saveP(); auApply(); auSync(); visApply(true); setSync(); setMsg("Impostazioni predefinite ripristinate");
@@ -3382,6 +3535,8 @@ document.addEventListener("click", ev => {
   else if (a === "set-close") setClose();
   else if (a === "set-sw") setToggle(b.dataset.k);
   else if (a === "set-reset") setReset();
+  else if (a === "hm-pick") hmPick(b.dataset.k);
+  else if (a === "hm-prev") hmPrev(b.dataset.k);
   else if (a === "intro") playIntro(CASI.find(x => x.id === b.dataset.id) || C());
   else if (a === "pw-start") pwWho();
   else if (a === "pw-who") pwCard(+b.dataset.p);
