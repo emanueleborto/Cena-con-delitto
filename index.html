@@ -1123,11 +1123,108 @@ body.intro-on{overflow:hidden}
 .ititle .btn:not(.main){border-color:rgba(255,255,255,.3);color:#fff}
 .ititle::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,110vw);height:min(760px,90vh);transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(2,3,8,.78),rgba(2,3,8,.45) 60%,transparent)}
 
+/* ---------- icone dell'intestazione: suono e impostazioni ---------- */
+.hicons{display:flex;align-items:center;gap:6px;margin-left:10px;flex:none}
+.hib{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .25s,background .25s,color .25s,transform .15s}
+.hib svg{width:21px;height:21px}
+.hib:hover,.hib:focus-visible{border-color:var(--brass);color:var(--brass)}
+.hib:active{transform:scale(.93)}
+#setb .ring{transform-origin:12px 12px;transition:transform .6s var(--ease)}
+#setb:hover .ring,#setb[aria-expanded=true] .ring{transform:rotate(45deg)}
+#setb .core{filter:drop-shadow(0 0 3px currentColor)}
+#sndb.on{color:var(--brass);border-color:color-mix(in srgb,var(--brass) 55%,transparent)}
+#sndb.on .sw1{animation:sndW 2.4s ease-in-out infinite}#sndb.on .sw2{animation:sndW 2.4s .3s ease-in-out infinite}
+@keyframes sndW{50%{opacity:.35}}
+#sndb.ask::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--brass);opacity:0;animation:sndAsk 2.6s 1.2s ease-out 3}
+@keyframes sndAsk{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+.sndl{white-space:nowrap;font-size:13px;font-weight:700;color:var(--brass)}
+@media(min-width:1181px){#sndb.ask{width:auto;display:inline-flex;gap:7px;padding:0 14px 0 10px;border-radius:999px}#sndb.ask::after{border-radius:999px}}
+@media(max-width:1180px){.sndl{display:none}}
+@media(max-width:480px){.hicons{margin-left:6px;gap:4px}.hib{width:36px;height:36px}.hib svg{width:19px;height:19px}.mbtn{padding:6px 10px 6px 12px;margin-left:auto}}
+@media(max-width:430px){.top .brand b{font-size:18px}.top .brand svg{width:30px;height:30px}.mbtn{gap:5px;font-size:13px;padding:5px 9px 5px 11px}.hib{width:34px;height:34px}}
+@media(max-width:389px){.top .brand{gap:7px}.top .brand b{font-size:16px}.top .brand svg{width:28px;height:28px}.hicons{margin-left:4px;gap:2px}.hib{width:32px;height:32px}.hib svg{width:18px;height:18px}.mbtn{margin-left:6px}}
+@media(max-width:340px){.top .brand b{display:none}}
+/* ---------- il pannello ---------- */
+.setp{position:fixed;inset:0;z-index:95}
+.setp[hidden]{display:none}
+.setbg{position:absolute;inset:0;background:rgba(2,3,10,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}
+.setp.on .setbg{opacity:1}
+.setd{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);overflow:auto;overscroll-behavior:contain;padding:22px 24px 28px;color:var(--ink);outline:0;
+  background:radial-gradient(120% 60% at 100% 0,rgba(226,189,110,.12),transparent 60%),linear-gradient(180deg,#0b1128,#060913 70%);
+  border-left:1px solid rgba(226,189,110,.35);box-shadow:-30px 0 60px -20px #000,inset 0 0 0 8px transparent,inset 0 0 0 9px rgba(226,189,110,.12);transform:translateX(104%);transition:transform .34s var(--ease)}
+.setp.on .setd{transform:none}
+.seth{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-bottom:6px}
+.setsig{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:var(--brass);border:1px solid rgba(226,189,110,.45);box-shadow:inset 0 0 18px rgba(226,189,110,.18)}
+.setsig svg{width:30px;height:30px}
+.setsig .ring{transform-origin:12px 12px;animation:pfxRot 26s linear infinite}
+.setk{margin:0;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.seth h2{font-size:34px;margin:0}
+.setx{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,transform .15s}
+.setx svg{width:20px;height:20px}.setx:hover,.setx:focus-visible{border-color:var(--brass)}.setx:active{transform:scale(.92)}
+.sgrp{margin-top:22px;padding-top:18px;border-top:1px solid rgba(226,189,110,.18)}
+.sgrp h3{margin:0 0 8px;font-family:var(--serif);font-size:24px;font-weight:600}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0}
+.stx b{display:block;font-size:15.5px}
+.stx span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mute)}
+.srow.main .stx b{font-size:17px}
+.ssub{border-left:1px solid rgba(226,189,110,.25);padding-left:14px;margin:4px 0 0 2px;transition:opacity .3s}
+.ssub.muted{opacity:.45}
+/* interruttore */
+.sw{position:relative;width:52px;height:30px;border-radius:999px;border:1px solid var(--line2);background:#0b1024;cursor:pointer;padding:0;flex:none;transition:background .25s,border-color .25s}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#7c84a6;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.sw[aria-checked=true]{background:color-mix(in srgb,var(--brass) 26%,#0b1024);border-color:var(--brass)}
+.sw[aria-checked=true] i{transform:translateX(22px);background:var(--brass);box-shadow:0 0 12px color-mix(in srgb,var(--brass) 70%,transparent)}
+.sw::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.sw:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+/* volume */
+.svol{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:12px;align-items:center;padding:0 0 8px}
+.svol output{font-size:13px;font-weight:700;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.svol input{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;--v:50%}
+.svol input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--brass) var(--v),var(--line2) var(--v))}
+.svol input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--brass) var(--v),var(--line2) var(--v))}
+.svol input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:#f4e6c3;border:2px solid var(--brass);box-shadow:0 0 10px rgba(226,189,110,.5)}
+.svol input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f4e6c3;border:2px solid var(--brass)}
+.svol input:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
+.svol input:disabled{opacity:.35;cursor:not-allowed}
+.snote{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.setf{margin-top:24px;padding-top:18px;border-top:1px solid rgba(226,189,110,.18);display:grid;gap:10px}
+.setr{width:100%;letter-spacing:.06em;text-transform:uppercase;font-size:13.5px}
+.setok{margin:0;min-height:22px;font-size:14px;font-weight:600;color:var(--brass);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+.setok.on{opacity:1;transform:none}
+body.set-on{overflow:hidden}
+@media(max-width:560px){
+  .setd{top:auto;left:0;width:100%;max-height:88vh;max-height:88svh;border-left:0;border-top:1px solid rgba(226,189,110,.35);border-radius:20px 20px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(104%)}
+  .seth h2{font-size:28px}.setsig{width:44px;height:44px}
+}
+/* ---------- preferenze visive applicate al sito ---------- */
+body.nofx #fx,body.nofx .ifx,body.nofx .igrain,body.nofx .pfx-svg,body.nofx .act::before{display:none!important}
+body.notrans .isc.on[class*="tr-"]{animation:iFade .7s ease both!important;clip-path:none!important}
+body.notrans .vin{animation:none!important}
+body.notrans .shot{animation:iFade .6s ease both!important}
+body.notrans .pfx-svg{animation-duration:.01s!important}
+
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}.cin .dr{stroke-dashoffset:0}.cin .late,.cin .pop,.ccap .ch{opacity:1}.cin .dark,.cin .drop,.cin .flash,.cin .heart,.cin .drip,.cin .pulse3{opacity:0}.cin .unroll{transform:none}.cin .flk{opacity:1}
   .mb{height:auto}.mstage{position:relative;height:min(100svh,880px)}.rail,.mskip,.hint2{display:none!important}}
 @media print{.top,.navb,.bar,#view,#fx,.cine,.toast,.foot,.mb{display:none!important}.ov{position:static;background:none;padding:0}.sheet{box-shadow:none;max-width:none}}
+
+/* animazioni ridotte scelte dalla persona */
+body.rmode .pfx-svg,body.rmode .pfx-svg *{animation:none!important;stroke-dashoffset:0!important}
+body.rmode .act .pfx-svg{opacity:.28}
+body.rmode .pfx-svg .sp,body.rmode .pfx-svg .rn,body.rmode .pfx-dante .pfx-svg text{opacity:.8}
+body.rmode .pfx-frost .pfx-svg .fl{opacity:0}
+body.rmode .btn.main::after{display:none}
+body.rmode *,body.rmode *::before,body.rmode *::after{animation:none!important;transition:none!important}
+body.rmode .rv{opacity:1;transform:none}
+body.rmode .cin .dr{stroke-dashoffset:0}
+body.rmode .cin .late,body.rmode .cin .pop,body.rmode .ccap .ch{opacity:1}
+body.rmode .cin .dark,body.rmode .cin .drop,body.rmode .cin .flash,body.rmode .cin .heart,body.rmode .cin .drip,body.rmode .cin .pulse3{opacity:0}
+body.rmode .cin .unroll{transform:none}
+body.rmode .cin .flk{opacity:1}
+body.rmode .mb{height:auto}
+body.rmode .mstage{position:relative;height:min(100svh,880px)}
+body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 
 </style>
 </head>
@@ -1138,6 +1235,7 @@ body.intro-on{overflow:hidden}
     <a class="brand" href="#home" aria-label="Cena con delitto, vai alla home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/><path d="M26.6 22.4c0 2.7-1.9 4.6-4.1 4.6s-4.1-1.9-4.1-4.6c0-2.6 4.1-7.8 4.1-7.8s4.1 5.2 4.1 7.8Z" fill="#c8182f"/></svg><b>Cena con delitto</b></a>
     <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><span id="mlab">Menu</span><svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5.5 7 9.5 11 5.5"/></svg></button>
     <div class="tright"><a class="tlink" href="#storie">Le storie</a><a class="tlink" href="#regole">Come si gioca</a><a class="tlink" href="#busta">La mia busta</a><a class="btn main sm" id="tcta" href="#prepara">Prepara la serata</a></div>
+    <div class="hicons"><button class="hib" id="sndb" data-a="snd-tog" aria-pressed="false" aria-label="Attiva il suono" title="Suono spento"></button><button class="hib" id="setb" data-a="set-open" aria-haspopup="dialog" aria-label="Impostazioni" title="Impostazioni"><svg class="seti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="ring"><circle cx="12" cy="12" r="8.2"/><path d="M20.2 12H22.6M17.8 17.8l1.7 1.7M12 20.2v2.4M6.2 17.8l-1.7 1.7M3.8 12H1.4M6.2 6.2 4.5 4.5M12 3.8V1.4M17.8 6.2l1.7-1.7"/></g><path d="M12 6.6 14.6 12 12 17.4 9.4 12Z"/><circle class="core" cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></button></div>
   </div>
   <nav class="menu" id="menu" aria-label="Menu principale"></nav>
   <div class="ptop" id="ptop"></div>
@@ -1150,6 +1248,7 @@ body.intro-on{overflow:hidden}
 <div class="cine" id="cine" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
 <div class="intro" id="intro" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="setp" id="setp" hidden></div>
 <script src="caso-nando.js"></script>
 <script src="caso-villa.js"></script>
 <script src="caso-portofino.js"></script>
@@ -1190,7 +1289,8 @@ const rseed = () => 100 + Math.floor(Math.random() * 900);
 const rng = s => { let x = (s * 16807) % 2147483647 || 1; return () => (x = x * 16807 % 2147483647) / 2147483647; };
 const shuffle = (n, seed) => { const a = [...Array(n).keys()], r = rng(seed * 7 + n); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-const RM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let RMF = false;
+const RM = () => RMF || matchMedia("(prefers-reduced-motion: reduce)").matches;
 function lget(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : d; } catch (e) { return d; } }
 function lset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
@@ -1350,7 +1450,10 @@ function fresh() { const n = 16, seed = rseed(); return fix({ cid: CASI[0].id, n
 function load() { const s = lget(KEY, null); if (s && s.cid && Array.isArray(s.perm) && s.perm.length === s.n) return fix(s); return null; }
 let S = load() || fresh();
 function save() { lset(KEY, S); }
-let P = Object.assign({ cine: true, filt: "all", gen: "all", kind: "all", world: "all" }, lget(PREF, {}));
+const SND0 = { on: false, vol: .8, mus: true, musV: .6, sfx: true, sfxV: .8, amb: true, ambV: .5 };
+let P = Object.assign({ cine: true, fx: true, trans: true, rmode: false, filt: "all", gen: "all", kind: "all", world: "all" }, lget(PREF, {}));
+P.snd = Object.assign({}, SND0, P.snd || {});
+RMF = !!P.rmode;
 let PL = lget(PLAYKEY, {});
 const saveP = () => lset(PREF, P), savePL = () => lset(PLAYKEY, PL);
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -1689,7 +1792,7 @@ function mbLoop(now) {
   if (document.hidden) return;
   const { p, vis } = mbP(); if (!vis) return;
   const dt = MB.last ? Math.min(60, now - MB.last) : 16; MB.last = now;
-  mbSet(p, now); mbDraw(p, now, dt);
+  mbSet(p, now); mbDraw(p, now, dt); auHome(p);
 }
 const E = { o: t => 1 - (1 - t) ** 3, io: t => t < .5 ? 4 * t ** 3 : 1 - ((-2 * t + 2) ** 3) / 2, s: t => t * t * (3 - 2 * t) };
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -1773,7 +1876,7 @@ function mbDraw(p, now, dt) {
   const M = MB, gB = M.cvB.getContext("2d"), gF = M.cvF.getContext("2d"), W = M.W, H = M.H, bk = M.bk || { x: W / 2, y: H / 2, w: 200, h: 280 };
   gB.clearRect(0, 0, W, H); gF.clearRect(0, 0, W, H);
   const k = (a, b) => clamp((p - a) / (b - a)), orb = (1 - k(.15, .24)) + (p > .9 ? k(.94, .98) * .7 : 0), disp = k(.12, .24), dust = .45 + .55 * k(.1, .2) - .2 * k(.84, .9);
-  for (const q of M.parts) {
+  for (const q of (P.fx ? M.parts : [])) {
     const tw = .45 + .55 * Math.abs(Math.sin(now / 900 + q.ph));
     let x, y, g = gB, al, sz = q.s;
     if (q.o) {
@@ -2101,7 +2204,7 @@ function sceneHTML(c, sc, k) {
   h += `</div>`;
   if (sc.dim) h += `<div class="idim d${sc.dim}"></div>`;
   if (sc.motif) h += `<div class="imot">${SVC((MOT[sc.motif] || MOT.question)())}</div>`;
-  if (sc.fx && !RM()) h += ifxHTML(sc.fx);
+  if (sc.fx && !RM() && P.fx) h += ifxHTML(sc.fx);
   (sc.light || "").split(" ").filter(Boolean).forEach(l => { h += `<div class="ilt lt-${l}"></div>`; });
   if (sc.cast) {
     const cs = c.chars.filter(x => x.core).slice(0, 10), em = I.emblem;
@@ -2123,7 +2226,7 @@ function ifxHTML(t) {
 let IN = null;
 function playIntro(c, from) {
   if (IN || CN) return;
-  const el = document.getElementById("intro"), scenes = introScenes(c), I = SETS[c.id] || SETS.nando, prev = document.activeElement, rm = RM();
+  const el = document.getElementById("intro"), scenes = introScenes(c), I = SETS[c.id] || SETS.nando, prev = document.activeElement, rm = RM() || !P.cine;
   el.className = "intro st-" + (I.style || "fantasy") + (rm ? " rm" : "");
   el.style.setProperty("--acc", accOf(c)); el.style.setProperty("--ig", I.pal.glow);
   el.setAttribute("aria-label", "Introduzione: " + c.title);
@@ -2138,6 +2241,7 @@ function playIntro(c, from) {
     const all = stg.querySelectorAll(".isc"), cur = all[all.length - 1];
     if (all.length > 1) setTimeout(() => { [...stg.querySelectorAll(".isc")].slice(0, -1).forEach(x => x.remove()); }, 1700);
     const m = cur.querySelector(".imot svg"); if (m) drawPrep(m);
+    auScene(sc, (sc.t || 5200) + 1600, c);
     requestAnimationFrame(() => cur.classList.add("on"));
     el.classList.toggle("at-title", !!sc.title);
     const t = sc.title ? "" : sc.cap || "";
@@ -2151,6 +2255,8 @@ function playIntro(c, from) {
   const back = () => { if (k > 0) { k--; show(); } };
   const end = enter => {
     if (!IN) return; clearTimeout(tm); IN = null; P.intro = P.intro || {}; P.intro[c.id] = 1; saveP();
+    if (enter) { auStopSfx(); auSfx("end", { root: (TH[c.id] || TH.home).root - 12 }); } else auStopSfx();
+    auOver(null);
     el.classList.add("out");
     setTimeout(() => {
       el.hidden = true; el.className = "intro"; el.innerHTML = ""; document.body.classList.remove("intro-on"); fxStart();
@@ -2161,7 +2267,8 @@ function playIntro(c, from) {
   };
   const vis = () => { if (document.hidden) { paused = true; clearTimeout(tm); } else if (paused) { paused = false; const sc = scenes[k]; if (!rm && sc && !sc.title) tm = setTimeout(next, 2400); } };
   document.addEventListener("visibilitychange", vis);
-  IN = { next, back, end: e => { document.removeEventListener("visibilitychange", vis); end(e); }, again: () => { k = -1; next(); }, title: () => !!(scenes[k] || {}).title };
+  IN = { next, back, end: e => { document.removeEventListener("visibilitychange", vis); end(e); }, again: () => { auStopSfx(); k = -1; next(); }, title: () => !!(scenes[k] || {}).title };
+  auOver({ m: c.id, i: 2 });
   next();
   try { el.focus({ preventScroll: true }); } catch (e) {}
 }
@@ -2170,6 +2277,472 @@ function introAuto(c) {
   if ((P.intro || {})[c.id]) return;
   setTimeout(() => { if (cur === "storia" && location.hash === "#storia-" + c.id) playIntro(c); }, 450);
 }
+
+/* ---------- suono: un solo motore per tutto il sito ----------
+   Tutto è sintetizzato dal vivo con la Web Audio API: musiche, atmosfere ed effetti sono originali,
+   non c'è nessun file da scaricare. Tre canali indipendenti (musica, effetti, atmosfere) confluiscono
+   in un volume generale che ha sempre l'ultima parola. Nuove tracce: una voce in TH; nuove atmosfere:
+   una voce in AMBL e AMB; nuovi effetti: una funzione in SFX. */
+const AU = { ctx: null, M: null, bus: {}, mus: null, amb: null, live: new Set(), timers: new Set(), cache: new Map(), over: null, view: null, ready: false };
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const auOn = () => !!(P.snd && P.snd.on && AU.ctx && AU.ctx.state === "running");
+function ramp(p, v, sec, at) { const t = at || AU.ctx.currentTime; try { p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + Math.max(.01, sec)); } catch (e) {} }
+function auLater(ms, fn) { const id = setTimeout(() => { AU.timers.delete(id); fn(); }, ms); AU.timers.add(id); return id; }
+function auClearLater() { AU.timers.forEach(clearTimeout); AU.timers.clear(); }
+
+/* --- avvio: solo dopo un gesto dell'utente --- */
+function auInit() {
+  if (AU.ctx) { if (AU.ctx.state !== "running") AU.ctx.resume().then(auSync).catch(() => {}); return true; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+  const c = AU.ctx = new AC({ latencyHint: "playback" });
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 3.5; comp.attack.value = .01; comp.release.value = .3; comp.connect(c.destination);
+  AU.M = c.createGain(); AU.M.gain.value = 0; AU.M.connect(comp);
+  const rev = c.createConvolver(); rev.buffer = irBuf(3.4, 2.6); const rg = c.createGain(); rg.gain.value = .8; rev.connect(rg); rg.connect(AU.M);
+  [["mus", .5], ["sfx", .45], ["amb", .12]].forEach(([k, send]) => { const g = c.createGain(); g.gain.value = 0; g.connect(AU.M); const s = c.createGain(); s.gain.value = send; g.connect(s); s.connect(rev); AU.bus[k] = g; });
+  AU.ready = true;
+  if (c.state !== "running") c.resume().then(auSync).catch(() => {});
+  auApply(); auSync();
+  return true;
+}
+function irBuf(sec, decay) {
+  const c = AU.ctx, n = Math.floor(c.sampleRate * sec), b = c.createBuffer(2, n, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, decay) * (i < 400 ? i / 400 : 1); }
+  return b;
+}
+/* --- volumi: il generale ha la precedenza su tutto --- */
+function auApply() {
+  if (!AU.ctx) return;
+  const s = P.snd, f = .25;
+  ramp(AU.M.gain, s.on ? s.vol : 0, s.on ? .6 : .06);
+  ramp(AU.bus.mus.gain, s.mus ? s.musV * .7 : 0, f);
+  ramp(AU.bus.sfx.gain, s.sfx ? s.sfxV * .9 : 0, f);
+  ramp(AU.bus.amb.gain, s.amb ? s.ambV * .7 : 0, f);
+  if (!s.sfx || !s.on) auStopSfx();
+  if (!s.on) { auStopAll(.06); setTimeout(() => { if (!P.snd.on && AU.ctx && AU.ctx.state === "running") AU.ctx.suspend(); }, 160); }
+}
+function auStopAll(f) { if (AU.mus) { AU.mus.stop(f); AU.mus = null; } if (AU.amb) { AU.amb.stop(f); AU.amb = null; } auStopSfx(); auClearLater(); }
+
+/* --- scene sonore: cosa suona dove ---
+   view = la pagina; over = un'introduzione o una cinematica che si apre sopra la pagina */
+function auView(v) { AU.view = v; auSync(); }
+function auOver(o) { AU.over = o; auSync(); }
+function auSync() {
+  if (!AU.ctx || !P.snd.on) return;
+  if (AU.ctx.state !== "running") { AU.ctx.resume().then(() => { if (AU.ctx.state === "running") auSync(); }).catch(() => {}); return; }
+  const sc = AU.over || AU.view || { m: null };
+  const mid = P.snd.mus ? sc.m : null, aid = P.snd.amb ? (sc.a === undefined ? sc.m : sc.a) : null;
+  if (!mid) { if (AU.mus) { AU.mus.stop(1.6); AU.mus = null; } }
+  else if (!AU.mus || AU.mus.id !== mid) { if (AU.mus) AU.mus.stop(2.4); AU.mus = musStart(mid, sc.i || 0); }
+  else AU.mus.level(sc.i || 0);
+  const ak = aid && AMB[aid] && AMB[aid].length ? aid : null;
+  if (!ak) { if (AU.amb) { AU.amb.stop(2); AU.amb = null; } }
+  else if (!AU.amb || AU.amb.id !== ak) { if (AU.amb) AU.amb.stop(2.6); AU.amb = ambStart(ak); }
+}
+function auPage(cur, c, arg) {
+  if (cur !== "home") homeP = -1;
+  const st = cur === "storia" ? (CASI.find(x => x.id === arg) || c) : c;
+  if (cur === "home") return auView({ m: "home", i: 1, a: "home" });
+  if (cur === "storia") return auView({ m: st.id, i: 1 });
+  if (cur === "serata") { const s = st.steps[Math.min(S.step, st.steps.length - 1)]; return auView({ m: st.id, i: s && s.k === "soluzione" && S.revealed ? 1 : 0 }); }
+  return auView({ m: "lobby", i: 0, a: null });
+}
+
+/* --- materiali: rumori e timbri calcolati una volta e riusati --- */
+function nzBuf(kind) {
+  const key = "nz" + kind; if (AU.cache.has(key)) return AU.cache.get(key);
+  const c = AU.ctx, n = c.sampleRate * 4, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  let b0 = 0, b1 = 0, b2 = 0, last = 0;
+  for (let i = 0; i < n; i++) {
+    const w = Math.random() * 2 - 1;
+    if (kind === "pink") { b0 = .99765 * b0 + w * .099046; b1 = .963 * b1 + w * .2965164; b2 = .57 * b2 + w * 1.0526913; d[i] = (b0 + b1 + b2 + w * .1848) * .2; }
+    else if (kind === "brown") { last = (last + .02 * w) / 1.02; d[i] = last * 3.2; }
+    else d[i] = w * .6;
+  }
+  AU.cache.set(key, b); return b;
+}
+function toneBuf(kind, f) {
+  const key = kind + Math.round(f * 4); if (AU.cache.has(key)) return AU.cache.get(key);
+  const c = AU.ctx, sr = c.sampleRate, L = { pluck: 2, harp: 3, lute: 2.2, harpsi: 1.6, piano: 3.2, bell: 3.6, celesta: 2.2, marimba: 1.4 }[kind] || 2, n = Math.floor(sr * L), b = c.createBuffer(1, n, sr), d = b.getChannelData(0);
+  if (kind === "pluck" || kind === "harp" || kind === "lute" || kind === "harpsi") {
+    const N = Math.max(2, Math.round(sr / f)), ring = new Float32Array(N), damp = { pluck: .994, harp: .998, lute: .992, harpsi: .997 }[kind], bright = kind === "harpsi" ? .9 : kind === "lute" ? .35 : .5;
+    let prev = 0; for (let i = 0; i < N; i++) { const w = Math.random() * 2 - 1; prev = prev + (w - prev) * bright; ring[i] = prev; }
+    for (let i = 0; i < n; i++) { const j = i % N, nx = ring[(j + 1) % N]; d[i] = ring[j]; ring[j] = damp * .5 * (ring[j] + nx); }
+  } else {
+    const P_ = kind === "piano" ? [[1, 1, .9], [2, .45, 1.4], [3, .26, 2], [4, .14, 2.6], [5, .08, 3.2], [6, .05, 4]] :
+      kind === "marimba" ? [[1, 1, 3], [3.9, .3, 9], [9.2, .08, 16]] :
+      [[1, 1, 1.1], [2.01, .42, 1.7], [2.76, .3, 2.3], [4.07, .16, 3], [5.43, .09, 4]].map(([r, a, dk]) => kind === "celesta" ? [r, a, dk * 2.2] : [r, a, dk]);
+    const B = kind === "piano" ? .0003 : 0;
+    P_.forEach(([r, a, dk]) => { const fr = f * r * Math.sqrt(1 + B * r * r), w = 2 * Math.PI * fr / sr; if (fr > sr / 2.2) return; for (let i = 0; i < n; i++) d[i] += a * Math.sin(w * i) * Math.exp(-dk * i / sr); });
+    if (kind === "piano") for (let i = 0; i < 400; i++) d[i] += (Math.random() * 2 - 1) * .3 * (1 - i / 400);
+    const at = Math.floor(sr * (kind === "piano" ? .003 : .006)); for (let i = 0; i < at; i++) d[i] *= i / at;
+  }
+  let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(d[i])); if (pk) for (let i = 0; i < n; i++) d[i] *= .8 / pk;
+  AU.cache.set(key, b); return b;
+}
+const nGain = (v, dest) => { const g = AU.ctx.createGain(); g.gain.value = v; if (dest) g.connect(dest); return g; };
+const nFilt = (type, f, q, dest) => { const x = AU.ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q === undefined ? .7 : q; if (dest) x.connect(dest); return x; };
+const nPan = (p, dest) => { const x = AU.ctx.createStereoPanner ? AU.ctx.createStereoPanner() : AU.ctx.createGain(); if (x.pan) x.pan.value = p; if (dest) x.connect(dest); return x; };
+function nNoise(t, dur, kind, dest) { const s = AU.ctx.createBufferSource(); s.buffer = nzBuf(kind || "white"); s.loop = true; s.connect(dest); s.start(t, Math.random() * 3); if (dur) s.stop(t + dur); return s; }
+function nOsc(type, f, t, dur, dest) { const o = AU.ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.connect(dest); o.start(t); if (dur) o.stop(t + dur); return o; }
+function envAD(g, t, a, peak, d) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); }
+function envASR(g, t, a, peak, hold, r) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.setValueAtTime(peak, t + a + hold); g.gain.linearRampToValueAtTime(0, t + a + hold + r); }
+
+/* --- strumenti --- */
+function play(kind, t, f, v, dest, dur, pan) {
+  const c = AU.ctx, out = pan ? nPan(pan, dest) : dest;
+  if (["pluck", "harp", "lute", "harpsi", "piano", "bell", "celesta", "marimba"].includes(kind)) {
+    const s = c.createBufferSource(); s.buffer = toneBuf(kind, f); const g = nGain(v, out); s.connect(g); s.start(t); if (dur) { g.gain.setValueAtTime(v, t + dur); g.gain.linearRampToValueAtTime(0, t + dur + .5); s.stop(t + dur + .6); }
+    return;
+  }
+  if (kind === "flute" || kind === "reed") {
+    const g = nGain(0, out), lp = nFilt("lowpass", kind === "reed" ? 1800 : 3200, .6, g), o = nOsc(kind === "reed" ? "sawtooth" : "sine", f, t, dur + .6, lp), o2 = nOsc("triangle", f * 2, t, dur + .6, nGain(.12, lp));
+    const lfo = nOsc("sine", 5.2, t, dur + .6, nGain(f * .006, o.frequency)); lfo.connect(nGain(f * .012, o2.frequency));
+    const br = nFilt("bandpass", f * 2, 2, nGain(.06, g)); nNoise(t, dur + .6, "white", br);
+    envASR(g, t, .09, v, Math.max(.05, dur - .1), .45); return;
+  }
+  if (kind === "horn") {
+    const g = nGain(0, out), lp = nFilt("lowpass", 500, 1, g); [-6, 6].forEach(dt => { const o = nOsc("sawtooth", f, t, dur + .8, lp); o.detune.value = dt; });
+    lp.frequency.setValueAtTime(380, t); lp.frequency.linearRampToValueAtTime(1300, t + .25); lp.frequency.linearRampToValueAtTime(800, t + dur);
+    envASR(g, t, .18, v, Math.max(.1, dur - .2), .6); return;
+  }
+  if (kind === "bass") {
+    const g = nGain(0, out), lp = nFilt("lowpass", 320, .8, g); nOsc("triangle", f, t, dur + .5, lp); nOsc("sine", f / 2, t, dur + .5, nGain(.5, lp));
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(v * .45, t + .4); g.gain.linearRampToValueAtTime(0, t + dur + .3); return;
+  }
+}
+const PADK = { strings: { w: ["sawtooth", "sawtooth"], cut: 1500, a: 1.6, vib: 1 }, warm: { w: ["triangle", "sine"], cut: 1800, a: 1.2 }, glass: { w: ["sine", "triangle"], cut: 4200, a: 1.8, vib: 1 }, organ: { w: ["square", "sine"], cut: 900, a: .9 }, choir: { w: ["sawtooth", "sawtooth"], cut: 0, a: 2 } };
+function padVoice(t, f, dur, v, dest, kind, pan) {
+  const K = PADK[kind] || PADK.warm, c = AU.ctx, g = nGain(0, pan !== undefined ? nPan(pan, dest) : dest);
+  let into;
+  if (kind === "choir") { into = nGain(1); [[720, 9, 1], [1180, 10, .55], [2600, 12, .25]].forEach(([fr, q, a]) => into.connect(nFilt("bandpass", fr, q, nGain(a * 2.4, g)))); }
+  else into = nFilt("lowpass", K.cut, .5, g);
+  K.w.forEach((w, i) => { const o = nOsc(w, f, t, dur + 3.2, into); o.detune.value = i ? 7 : -7; if (K.vib) nOsc("sine", 4.6 + i * .7, t, dur + 3.2, nGain(4, o.detune)); });
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + K.a); g.gain.setValueAtTime(v, t + Math.max(K.a, dur)); g.gain.linearRampToValueAtTime(0, t + Math.max(K.a, dur) + 2.6);
+}
+function drum(kind, t, v, dest) {
+  const c = AU.ctx;
+  if (kind === "taiko") { const g = nGain(0, dest), o = nOsc("sine", 92, t, .9, g); o.frequency.exponentialRampToValueAtTime(42, t + .35); envAD(g, t, .006, v, .8); const ng = nGain(0, dest); nNoise(t, .2, "brown", nFilt("lowpass", 300, .7, ng)); envAD(ng, t, .004, v * .8, .18); return; }
+  if (kind === "kick") { const g = nGain(0, dest), o = nOsc("sine", 120, t, .4, g); o.frequency.exponentialRampToValueAtTime(48, t + .18); envAD(g, t, .004, v, .3); return; }
+  if (kind === "brush") { const g = nGain(0, dest); nNoise(t, .3, "white", nFilt("bandpass", 2600, .8, g)); envAD(g, t, .02, v * .5, .22); return; }
+  if (kind === "hat") { const g = nGain(0, dest); nNoise(t, .1, "white", nFilt("highpass", 7200, .7, g)); envAD(g, t, .002, v * .35, .05); return; }
+  if (kind === "tamb") { const g = nGain(0, dest); nNoise(t, .2, "white", nFilt("highpass", 5200, 1, g)); envAD(g, t, .004, v * .35, .14); return; }
+  if (kind === "frame") { const g = nGain(0, dest), o = nOsc("sine", 150, t, .5, g); o.frequency.exponentialRampToValueAtTime(90, t + .2); envAD(g, t, .004, v * .7, .35); const ng = nGain(0, dest); nNoise(t, .1, "pink", nFilt("bandpass", 900, 1.2, ng)); envAD(ng, t, .002, v * .3, .06); return; }
+}
+
+/* --- temi musicali: ogni storia ha il suo ---
+   root (nota MIDI), mode (scala), prog (gradi degli accordi), pad/lead (timbri), arp (arpeggio),
+   perc (percussioni per ottavo), meter (ottavi per battuta), motif (frase ricorrente) */
+const MD = { ion: [0, 2, 4, 5, 7, 9, 11], dor: [0, 2, 3, 5, 7, 9, 10], phr: [0, 1, 3, 5, 7, 8, 10], lyd: [0, 2, 4, 6, 7, 9, 11], mix: [0, 2, 4, 5, 7, 9, 10], aeo: [0, 2, 3, 5, 7, 8, 10], hmin: [0, 2, 3, 5, 7, 8, 11], hij: [0, 1, 4, 5, 7, 8, 10] };
+const TH = {
+  home: { root: 62, mode: "lyd", bpm: 62, prog: [0, 4, 5, 3], bars: 2, pad: "strings", choir: 1, lead: "celesta", arp: [0, 1, 2, 4, 2, 1, 3, 2], dens: .7, bass: 1 },
+  lobby: { root: 62, mode: "lyd", bpm: 54, prog: [0, 3, 5, 4], bars: 4, pad: "warm", cap: 0 },
+  canto: { root: 57, mode: "hmin", bpm: 56, prog: [0, 5, 3, 4], bars: 2, pad: "strings", choir: 1, lead: "piano", dens: .55, bass: 1, motif: [4, 3, 2, 1, 2] },
+  giuramento: { root: 50, mode: "dor", bpm: 70, prog: [0, 6, 5, 6], bars: 2, pad: "strings", choir: 1, lead: "horn", dens: .35, bass: 1, perc: { 0: "taiko", 4: "taiko", 6: "frame" }, motif: [0, 2, 4, 3, 2] },
+  inverno: { root: 64, mode: "lyd", bpm: 60, prog: [0, 3, 5, 4], bars: 2, pad: "glass", choir: 1, lead: "celesta", arp: [0, 2, 4, 2, 5, 4, 2, 1], dens: .8, bass: 0, motif: [4, 5, 6, 4] },
+  incantesimo: { root: 55, mode: "hmin", bpm: 64, prog: [0, 5, 3, 4], bars: 2, pad: "strings", choir: 1, lead: "celesta", arp: [0, 2, 4, 6, 4, 2, 1, 2], dens: .8, bass: 1, motif: [0, 4, 5, 4, 1] },
+  nando: { root: 60, mode: "ion", bpm: 92, prog: [0, 3, 4, 0], bars: 1, pad: "warm", lead: "pluck", dens: .55, bass: 1, perc: { 2: "brush", 6: "brush" } },
+  villa: { root: 60, mode: "dor", bpm: 82, prog: [1, 4, 0, 5], bars: 1, sev: 1, pad: "warm", lead: "piano", dens: .45, bass: 1, perc: { 2: "brush", 6: "brush" }, swing: 1 },
+  porto: { root: 65, mode: "ion", bpm: 88, prog: [0, 5, 1, 4], bars: 1, sev: 1, pad: "warm", lead: "flute", dens: .4, bass: 1, perc: { 2: "brush", 6: "brush" } },
+  rifugio: { root: 67, mode: "ion", bpm: 66, prog: [0, 3, 0, 4], bars: 2, pad: "warm", lead: "celesta", arp: [0, 1, 2, 1, 3, 2, 1, 2], dens: .6, bass: 1, perc: { 0: "tamb" } },
+  lune: { root: 62, mode: "dor", bpm: 60, prog: [0, 3, 6, 4], bars: 2, pad: "choir", lead: "harp", arp: [0, 1, 2, 3, 4, 3, 2, 1], dens: .7, bass: 1 },
+  nozze: { root: 57, mode: "hmin", bpm: 100, prog: [0, 3, 4, 0], bars: 1, pad: "warm", lead: "lute", arp: [0, 2, 1, 2, 0, 2, 1, 2], dens: .6, bass: 1, perc: { 0: "frame", 3: "tamb", 6: "tamb" }, meter: 6 },
+  titano: { root: 48, mode: "lyd", bpm: 58, prog: [0, 1, 0, 4], bars: 4, pad: "glass", lead: "bell", dens: .25, bass: 1, pulse: 1 },
+  west: { root: 52, mode: "aeo", mel: [0, 3, 5, 7, 10], bpm: 74, prog: [0, 6, 5, 4], bars: 2, pad: "warm", lead: "lute", dens: .45, bass: 1, perc: { 0: "frame" } },
+  pompei: { root: 50, mode: "phr", bpm: 62, prog: [0, 1, 0, 6], bars: 2, pad: "warm", lead: "reed", dens: .4, bass: 1, perc: { 0: "frame", 5: "frame" } },
+  tortuga: { root: 50, mode: "aeo", bpm: 108, prog: [0, 6, 5, 4], bars: 1, pad: "strings", lead: "flute", dens: .5, bass: 1, perc: { 0: "taiko", 3: "frame" }, meter: 6 },
+  venezia: { root: 62, mode: "aeo", bpm: 86, prog: [0, 3, 6, 2, 5, 1, 4, 0], bars: 1, pad: "strings", lead: "harpsi", arp: [0, 1, 2, 1, 0, 1, 2, 1], dens: .9, bass: 1 },
+  rimini: { root: 57, mode: "aeo", bpm: 112, prog: [0, 5, 2, 6], bars: 1, pad: "glass", lead: "bell", dens: .3, bass: 1, pulse: 1, perc: { 0: "kick", 2: "hat", 4: "kick", 6: "hat" } },
+  castello: { root: 50, mode: "hmin", bpm: 52, prog: [0, 5, 3, 4], bars: 2, pad: "organ", choir: 1, lead: "piano", dens: .3, bass: 1, motif: [0, 1, 0, -1, 0] },
+  berlino: { root: 52, mode: "aeo", bpm: 70, prog: [0, 3, 0, 4], bars: 2, sev: 1, pad: "strings", lead: "piano", dens: .3, bass: 1, walk: 1, perc: { 2: "brush", 6: "brush" } },
+  dolcevita: { root: 60, mode: "dor", bpm: 78, prog: [0, 3, 1, 4], bars: 1, sev: 1, pad: "warm", lead: "reed", dens: .4, bass: 1, walk: 1, perc: { 2: "brush", 6: "brush" }, swing: 1 },
+  luxor: { root: 52, mode: "hij", bpm: 64, prog: [0, 1, 0, 6], bars: 2, pad: "warm", lead: "reed", dens: .45, bass: 1, perc: { 0: "frame", 3: "frame", 6: "frame" } },
+  firenze: { root: 55, mode: "dor", bpm: 70, prog: [0, 6, 3, 4], bars: 2, pad: "warm", lead: "lute", arp: [0, 2, 1, 2, 0, 3, 2, 1], dens: .6, bass: 1 },
+  olimpo: { root: 60, mode: "lyd", bpm: 58, prog: [0, 1, 4, 0], bars: 2, pad: "choir", lead: "harp", arp: [0, 2, 4, 6, 4, 2, 1, 2], dens: .7, bass: 1 },
+  circo: { root: 58, mode: "hmin", bpm: 132, prog: [0, 3, 4, 0], bars: 2, pad: "warm", lead: "celesta", dens: .55, bass: 1, meter: 6, waltz: 1 },
+  vigilanti: { root: 50, mode: "aeo", bpm: 92, prog: [0, 5, 2, 6], bars: 2, pad: "glass", lead: "horn", dens: .3, bass: 1, pulse: 1, perc: { 0: "taiko", 4: "kick", 6: "hat" } },
+  arcanta: { root: 59, mode: "hmin", bpm: 64, prog: [0, 5, 3, 4], bars: 2, pad: "strings", choir: 1, lead: "celesta", arp: [0, 2, 4, 2, 6, 4, 2, 1], dens: .75, bass: 1 }
+};
+function degM(T, d) { const m = MD[T.mode], o = Math.floor(d / 7); return T.root + m[((d % 7) + 7) % 7] + 12 * o; }
+function musStart(id, int) {
+  const T = TH[id] || TH.home, c = AU.ctx, out = nGain(0, AU.bus.mus); ramp(out.gain, 1, 3);
+  const lay = {}; ["pad", "lead", "bass", "perc"].forEach(k => lay[k] = nGain(0, out));
+  const inst = { id, int: -1, stopped: false };
+  inst.level = n => { n = T.cap !== undefined ? Math.min(n, T.cap) : n; if (n === inst.int) return; inst.int = n; ramp(lay.pad.gain, n >= 2 ? .9 : .75, 2.5); ramp(lay.lead.gain, n >= 2 ? .85 : n === 1 ? .55 : 0, 3); ramp(lay.bass.gain, n >= 1 ? .7 : .3, 3); ramp(lay.perc.gain, n >= 2 ? .7 : n === 1 ? .22 : 0, 3); };
+  inst.level(int);
+  const meter = T.meter || 8, stepD = 60 / T.bpm / 2, chordSteps = meter * (T.bars || 2);
+  let next = c.currentTime + .2, step = 0, ci = 0, chord = null, last = degM(T, 7 + 4);
+  const doStep = (t, s) => {
+    const inBar = s % meter, inChord = s % chordSteps, phrase = Math.floor(s / (meter * 4)) % 4;
+    if (inChord === 0) {
+      const d = T.prog[ci % T.prog.length]; ci++;
+      chord = [0, 2, 4].concat(T.sev ? [6] : []).map(k => d + k);
+      chord.forEach((dg, j) => padVoice(t, mtof(degM(T, dg) + 12), chordSteps * stepD, .05, lay.pad, T.pad, (j - 1) * .35));
+      if (T.choir && T.pad !== "choir") padVoice(t, mtof(degM(T, chord[2]) + 12), chordSteps * stepD, .035, lay.pad, "choir", .2);
+      if (T.motif && ci % 4 === 1 && inst.int >= 1) T.motif.forEach((dg, j) => play(T.lead === "horn" ? "horn" : T.lead, t + j * stepD * 2, mtof(degM(T, 7 + dg) + (T.lead === "celesta" ? 12 : 0)), .22, lay.lead, stepD * 1.8));
+    }
+    const r = degM(T, chord[0]) - 12;
+    if (T.bass) {
+      if (T.pulse && inBar % 2 === 0) play("bass", t, mtof(r), .34, lay.bass, stepD * .9);
+      else if (T.walk && inBar % 2 === 0) play("bass", t, mtof(degM(T, chord[(inBar / 2) % chord.length]) - 12), .3, lay.bass, stepD * 1.8);
+      else if (T.waltz && inBar === 0) play("bass", t, mtof(r), .34, lay.bass, stepD * 1.6);
+      else if (T.waltz && (inBar === 2 || inBar === 4)) play("pluck", t, mtof(degM(T, chord[1])), .12, lay.bass);
+      else if (!T.pulse && !T.walk && !T.waltz && inBar === 0) play("bass", t, mtof(r), .32, lay.bass, stepD * meter * .9);
+    }
+    if (T.perc && T.perc[inBar]) drum(T.perc[inBar], t, .5, lay.perc);
+    if (!T.lead || inst.int < 1 || (T.motif && ci % 4 === 1)) return;
+    if (phrase === 3 && inBar >= meter / 2 && Math.random() < .7) return;
+    const L = T.lead, oct = L === "celesta" || L === "bell" ? 24 : L === "horn" || L === "reed" ? 0 : 12;
+    if (T.arp) {
+      const idx = T.arp[s % T.arp.length]; if (Math.random() > T.dens + (inBar === 0 ? .2 : 0)) return;
+      const dg = chord[0] + [0, 2, 4, 6, 7, 9, 11][idx % 7]; play(L, t, mtof(degM(T, dg) + oct), .16 + (inBar === 0 ? .06 : 0), lay.lead, null, (Math.random() - .5) * .5);
+      return;
+    }
+    const strong = inBar === 0 ? .75 : inBar % 2 === 0 ? .42 : .14;
+    if (Math.random() > strong * T.dens * 1.6) return;
+    const sc = T.mel ? T.mel.map(x => T.root + x) : MD[T.mode].map(x => T.root + x), pool = [];
+    for (let o = 0; o < 3; o++) sc.forEach(x => { const n = x + 12 * o + (oct ? 0 : 0); if (n >= T.root + 7 && n <= T.root + 28) pool.push(n); });
+    const near = pool.filter(n => Math.abs(n - last) <= 5 && n !== last), chordT = near.filter(n => chord.some(dg => (degM(T, dg) - n) % 12 === 0));
+    const pick = (inBar === 0 && chordT.length ? chordT : near.length ? near : pool);
+    last = pick[Math.floor(Math.random() * pick.length)];
+    const len = L === "flute" || L === "reed" || L === "horn" ? stepD * (inBar === 0 ? 3 : 1.6) : null;
+    play(L, t, mtof(last + oct), L === "horn" ? .14 : .2, lay.lead, len, (Math.random() - .5) * .4);
+  };
+  const tick = () => { if (inst.stopped || c.state !== "running") return; while (next < c.currentTime + .5) { doStep(next, step); const sw = T.swing ? (step % 2 ? .78 : 1.22) : 1; next += stepD * sw; step++; } };
+  const iv = setInterval(tick, 120); tick();
+  inst.stop = f => { if (inst.stopped) return; inst.stopped = true; clearInterval(iv); ramp(out.gain, 0, f || 1.5); setTimeout(() => { try { out.disconnect(); } catch (e) {} }, ((f || 1.5) + 3.5) * 1000); };
+  return inst;
+}
+
+/* --- atmosfere: strati leggeri e qualche evento raro --- */
+const AMB = { home: ["air", "magic"], lobby: [], canto: ["theatre", "murmur"], giuramento: ["wind", "fire"], inverno: ["winter", "magic"], incantesimo: ["rain", "thunder", "magic"], nando: ["murmur", "clinks", "city"], villa: ["murmur", "clinks", "fire"], porto: ["sea", "murmur"], rifugio: ["winter", "fire"], lune: ["night", "magic"], nozze: ["night", "murmur"], titano: ["hum"], west: ["wind", "night"], pompei: ["fire", "rumble", "night"], tortuga: ["rain", "sea", "thunder"], venezia: ["water", "murmur"], rimini: ["sea", "murmur"], castello: ["wind", "whispers", "fire"], berlino: ["rain", "city", "steps"], dolcevita: ["city", "murmur", "clinks"], luxor: ["water", "night"], firenze: ["fire", "city"], olimpo: ["air", "magic"], circo: ["murmur", "wind"], vigilanti: ["city", "hum"], arcanta: ["sea", "magic", "wind"] };
+function ambStart(id) {
+  const c = AU.ctx, out = nGain(0, AU.bus.amb), inst = { id, stopped: false, src: [], tm: [] }; ramp(out.gain, 1, 3.5);
+  const every = (a, b, fn) => { const go = () => { if (inst.stopped) return; if (c.state === "running") fn(c.currentTime + .05); inst.tm.push(setTimeout(go, a + Math.random() * (b - a))); }; inst.tm.push(setTimeout(go, a * .5 + Math.random() * (b - a))); };
+  const lfo = (f, depth, param) => { const o = nOsc("sine", f, c.currentTime, 0, nGain(depth, param)); inst.src.push(o); };
+  (AMB[id] || []).forEach(k => {
+    const t = c.currentTime + .05, g = nGain(1, out), keep = s => inst.src.push(s);
+    if (k === "air") { const bp = nFilt("bandpass", 520, .5, nGain(.09, g)); keep(nNoise(t, 0, "pink", bp)); lfo(.05, 120, bp.frequency); }
+    if (k === "wind" || k === "winter") { const hi = k === "winter", gg = nGain(hi ? .16 : .24, g), bp = nFilt("bandpass", hi ? 1300 : 520, hi ? 1.2 : .8, gg); keep(nNoise(t, 0, hi ? "pink" : "brown", bp)); lfo(.07, hi ? 600 : 260, bp.frequency); lfo(.11, hi ? .07 : .1, gg.gain); }
+    if (k === "rain") { const lp = nFilt("lowpass", 7000, .5, nGain(.11, g)); keep(nNoise(t, 0, "white", nFilt("highpass", 900, .5, lp))); keep(nNoise(t, 0, "pink", nFilt("lowpass", 420, .6, nGain(.1, g)))); every(60, 260, tt => { const d = nGain(0, nPan((Math.random() - .5) * 1.4, g)); nNoise(tt, .04, "white", nFilt("bandpass", 2200 + Math.random() * 2600, 6, d)); envAD(d, tt, .002, .25 * Math.random(), .03); }); }
+    if (k === "thunder") every(16000, 36000, tt => SFX.thunder(tt, { dest: g, v: .5 }));
+    if (k === "fire") { keep(nNoise(t, 0, "brown", nFilt("lowpass", 480, .6, nGain(.22, g)))); every(50, 420, tt => { const d = nGain(0, nPan((Math.random() - .5) * .6, g)); nNoise(tt, .05, "white", nFilt("highpass", 1800 + Math.random() * 3000, .7, d)); envAD(d, tt, .001, .18 * Math.random() + .04, .015 + Math.random() * .03); }); }
+    if (k === "sea" || k === "water") { const gg = nGain(k === "sea" ? .26 : .14, g), lp = nFilt("lowpass", k === "sea" ? 650 : 900, .5, gg); keep(nNoise(t, 0, "brown", lp)); lfo(k === "sea" ? .13 : .3, k === "sea" ? .16 : .08, gg.gain); lfo(.09, 250, lp.frequency); }
+    if (k === "night") { [4180, 4630].forEach((f, j) => { const am = nGain(0, nPan(j ? .5 : -.5, g)); keep(nOsc("sine", f, t, 0, nGain(.012, am))); const gate = nOsc("square", 24 + j * 3, t, 0, nGain(.5, am.gain)); keep(gate); const slow = nOsc("sine", .6 + j * .2, t, 0, nGain(.5, am.gain)); keep(slow); }); }
+    if (k === "murmur") { for (let j = 0; j < 4; j++) { const gg = nGain(.035, nPan(j / 1.5 - 1, g)), bp = nFilt("bandpass", 350 + j * 260, 3, gg); keep(nNoise(t, 0, "pink", bp)); lfo(3 + j * 1.3, .03, gg.gain); lfo(.2 + j * .07, 120, bp.frequency); } }
+    if (k === "clinks") every(4000, 12000, tt => { play("bell", tt, 2400 + Math.random() * 1600, .05, nPan((Math.random() - .5) * 1.4, g)); play("bell", tt + .09, 2900 + Math.random() * 1400, .035, nPan((Math.random() - .5) * 1.4, g)); });
+    if (k === "theatre") { keep(nNoise(t, 0, "brown", nFilt("lowpass", 180, .6, nGain(.2, g)))); every(7000, 18000, tt => SFX.creak(tt, { dest: g, v: .4 })); }
+    if (k === "whispers") every(9000, 22000, tt => SFX.whisper(tt, { dest: g, v: .5 }));
+    if (k === "steps") every(14000, 28000, tt => SFX.steps(tt, { dest: g, v: .45, n: 5 }));
+    if (k === "city") { keep(nNoise(t, 0, "brown", nFilt("lowpass", 260, .6, nGain(.2, g)))); keep(nNoise(t, 0, "pink", nFilt("bandpass", 1200, .4, nGain(.025, g)))); }
+    if (k === "hum") { keep(nOsc("sine", 55, t, 0, nGain(.05, g))); keep(nOsc("sine", 110.4, t, 0, nGain(.025, g))); keep(nNoise(t, 0, "pink", nFilt("lowpass", 1100, .5, nGain(.06, g)))); every(9000, 20000, tt => { const d = nGain(0, g); nOsc("sine", 1320, tt, .2, d); envAD(d, tt, .005, .05, .12); nOsc("sine", 1760, tt + .16, .2, d); }); }
+    if (k === "rumble") { const gg = nGain(.18, g); keep(nNoise(t, 0, "brown", nFilt("lowpass", 95, .6, gg))); lfo(.05, .12, gg.gain); }
+    if (k === "magic") every(1600, 5200, tt => play(Math.random() < .5 ? "celesta" : "bell", tt, mtof(84 + [0, 2, 4, 7, 9, 12][Math.floor(Math.random() * 6)]), .035, nPan((Math.random() - .5) * 1.6, g)));
+  });
+  inst.stop = f => { if (inst.stopped) return; inst.stopped = true; inst.tm.forEach(clearTimeout); ramp(out.gain, 0, f || 2); setTimeout(() => { inst.src.forEach(s => { try { s.stop(); } catch (e) {} }); try { out.disconnect(); } catch (e) {} }, ((f || 2) + .3) * 1000); };
+  return inst;
+}
+
+/* --- effetti: ognuno con un compito preciso --- */
+function sfxOut(v, dest, life) { const g = nGain(v, dest || AU.bus.sfx); if (!dest) { AU.live.add(g); setTimeout(() => AU.live.delete(g), (life || 6) * 1000); } return g; }
+function auStopSfx() { if (!AU.ctx) return; AU.live.forEach(g => { ramp(g.gain, 0, .08); setTimeout(() => { try { g.disconnect(); } catch (e) {} }, 140); }); AU.live.clear(); auClearLater(); }
+const SFX = {
+  page(t, o) { const g = sfxOut(o.v || .7, o.dest, 2); [[0, 3200], [.09, 1900]].forEach(([dt, f]) => { const d = nGain(0, g); nNoise(t + dt, .3, "white", nFilt("bandpass", f, .9, d)); d.gain.setValueAtTime(0, t + dt); d.gain.linearRampToValueAtTime(.35, t + dt + .05); d.gain.exponentialRampToValueAtTime(.001, t + dt + .24); }); const th = nGain(0, g); nNoise(t + .16, .12, "brown", nFilt("lowpass", 380, .7, th)); envAD(th, t + .16, .004, .35, .1); },
+  pages(t, o) { for (let i = 0; i < (o.n || 3); i++) SFX.page(t + i * (o.gap || .26), { v: (o.v || .7) * (1 - i * .12), dest: o.dest }); },
+  magic(t, o) { const g = sfxOut(o.v || .55, o.dest, 6), b = o.root || 79; [0, 2, 4, 7, 9, 12, 14].forEach((s, i) => play(i % 2 ? "celesta" : "bell", t + i * .06, mtof(b + s), .14 - i * .012, g, null, (i / 3 - 1) * .5)); const sh = nGain(0, g); nNoise(t, 1.6, "white", nFilt("highpass", 6500, .7, sh)); envAD(sh, t, .5, .05, 1); },
+  title(t, o) { const g = sfxOut(o.v || .6, o.dest, 6); play("bell", t, mtof(81), .2, g, null, -.2); play("bell", t + .14, mtof(88), .16, g, null, .2); padVoice(t, mtof(57), .6, .03, g, "glass"); padVoice(t, mtof(64), .6, .025, g, "glass"); },
+  sparkle(t, o) { const g = sfxOut(o.v || .35, o.dest, 4); for (let i = 0; i < 3; i++) play("celesta", t + i * .11 + Math.random() * .05, mtof(91 + [0, 3, 5, 7, 10][Math.floor(Math.random() * 5)]), .07, g, null, (Math.random() - .5)); },
+  portal(t, o) { const g = sfxOut(o.v || .8, o.dest, 5), s = nGain(0, g), oo = nOsc("sine", 96, t, 2.4, s); oo.frequency.exponentialRampToValueAtTime(34, t + 1.8); envAD(s, t, .3, .5, 1.9); const n = nGain(0, g), bp = nFilt("bandpass", 220, 3.5, n); nNoise(t, 2.2, "pink", bp); bp.frequency.exponentialRampToValueAtTime(3200, t + 1.4); envAD(n, t, .9, .35, 1.1); padVoice(t + .3, mtof(50), .8, .03, g, "choir"); },
+  trans(t, o) { const g = sfxOut(o.v || .6, o.dest, 4), n = nGain(0, g), lp = nFilt("lowpass", 300, 1.2, n); nNoise(t, 1.8, "pink", lp); lp.frequency.exponentialRampToValueAtTime(5200, t + 1.1); n.gain.setValueAtTime(0, t); n.gain.linearRampToValueAtTime(.32, t + 1.05); n.gain.linearRampToValueAtTime(0, t + 1.35); const k = nGain(0, g); nOsc("sine", 70, t + 1.05, .6, k).frequency.exponentialRampToValueAtTime(40, t + 1.5); envAD(k, t + 1.05, .01, .35, .5); },
+  swell(t, o) { const g = sfxOut(o.v || .45, o.dest, 5); padVoice(t, mtof(o.root || 62), .9, .04, g, "glass"); padVoice(t, mtof((o.root || 62) + 7), .9, .03, g, "glass"); },
+  ethereal(t, o) { const g = sfxOut(o.v || .5, o.dest, 6), b = o.root || 74; padVoice(t, mtof(b), 1, .035, g, "choir", -.3); padVoice(t, mtof(b + 7), 1, .03, g, "choir", .3); play("bell", t + .3, mtof(b + 12), .08, g); },
+  low(t, o) { const g = sfxOut(o.v || .6, o.dest, 4), s = nGain(0, g); nOsc("sine", 62, t, 1.6, s).frequency.exponentialRampToValueAtTime(36, t + 1.2); envAD(s, t, .02, .55, 1.3); const n = nGain(0, g); nNoise(t, .8, "brown", nFilt("lowpass", 240, .6, n)); envAD(n, t, .02, .3, .7); },
+  char(t, o) { const g = sfxOut(o.v || .4, o.dest, 3), sc = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21], f = mtof((o.root || 57) + sc[(o.i || 0) % sc.length]); play(o.kind || "marimba", t, f, .2, g, null, ((o.i || 0) % 5 - 2) * .2); const n = nGain(0, g); nNoise(t, .3, "pink", nFilt("bandpass", 900, .8, n)); envAD(n, t, .05, .04, .2); },
+  clue(t, o) { const g = sfxOut(o.v || .6, o.dest, 5); SFX.page(t, { v: .45, dest: g }); play("bell", t + .12, mtof(76), .2, g); play("bell", t + .3, mtof(83), .17, g); },
+  end(t, o) { const g = sfxOut(o.v || .55, o.dest, 7), r = o.root || 50; padVoice(t, mtof(r), 1.4, .04, g, "strings"); padVoice(t, mtof(r + 7), 1.4, .035, g, "strings"); padVoice(t, mtof(r + 12), 1.4, .03, g, "choir"); play("bell", t + .2, mtof(r + 24), .08, g); },
+  thunder(t, o) { const g = sfxOut(o.v || .8, o.dest, 7), n = nGain(0, g), lp = nFilt("lowpass", 900, .6, n); nNoise(t, 4.5, "brown", lp); lp.frequency.exponentialRampToValueAtTime(110, t + 3.5); n.gain.setValueAtTime(0, t); n.gain.linearRampToValueAtTime(.9, t + .06); n.gain.exponentialRampToValueAtTime(.4, t + .5); n.gain.exponentialRampToValueAtTime(.001, t + 4.2); const cr = nGain(0, g); nNoise(t, .3, "white", nFilt("highpass", 1500, .6, cr)); envAD(cr, t, .002, .25, .25); },
+  blackout(t, o) { const g = sfxOut(o.v || .75, o.dest, 4); SFX.low(t, { v: .9, dest: g }); const pf = nGain(0, g); nNoise(t, .3, "white", nFilt("bandpass", 1200, .8, pf)); envAD(pf, t, .01, .2, .22); },
+  door(t, o) { const g = sfxOut(o.v || .55, o.dest, 4), cr = nGain(0, g), bp = nFilt("bandpass", 700, 14, cr), s = nOsc("sawtooth", 90, t, 1.5, bp); s.frequency.linearRampToValueAtTime(140, t + .6); s.frequency.linearRampToValueAtTime(105, t + 1.3); bp.frequency.linearRampToValueAtTime(950, t + 1.2); nOsc("sine", 7, t, 1.5, nGain(18, s.frequency)); envASR(cr, t, .15, .22, 1, .3); const th = nGain(0, g); nOsc("sine", 68, t + 1.3, .5, th); envAD(th, t + 1.3, .005, .5, .4); },
+  creak(t, o) { const g = sfxOut(o.v || .4, o.dest, 3), cr = nGain(0, g), bp = nFilt("bandpass", 520 + Math.random() * 300, 16, cr), s = nOsc("sawtooth", 70 + Math.random() * 30, t, 1, bp); s.frequency.linearRampToValueAtTime(110, t + .7); envASR(cr, t, .1, .15, .5, .25); },
+  clock(t, o) { const g = sfxOut(o.v || .5, o.dest, 5); for (let i = 0; i < 4; i++) { const d = nGain(0, g); nNoise(t + i * .5, .05, "white", nFilt("bandpass", i % 2 ? 1700 : 2500, 4, d)); envAD(d, t + i * .5, .001, .4, .04); } play("bell", t + 2.1, mtof(55), .2, g); },
+  flame(t, o) { const g = sfxOut(o.v || .45, o.dest, 3), n = nGain(0, g), lp = nFilt("lowpass", 200, .7, n); nNoise(t, 1, "brown", lp); lp.frequency.exponentialRampToValueAtTime(1500, t + .35); envAD(n, t, .25, .45, .6); for (let i = 0; i < 6; i++) { const c = nGain(0, g); nNoise(t + .2 + Math.random() * .7, .04, "white", nFilt("highpass", 2500, .7, c)); envAD(c, t + .2 + Math.random() * .7, .001, .1, .02); } },
+  glass(t, o) { const g = sfxOut(o.v || .5, o.dest, 3); play("bell", t, 2350, .18, g, null, -.3); play("bell", t + .07, 3120, .14, g, null, .3); },
+  spot(t, o) { const g = sfxOut(o.v || .45, o.dest, 3), k = nGain(0, g); nNoise(t, .08, "brown", nFilt("lowpass", 600, .7, k)); envAD(k, t, .002, .6, .07); const h = nGain(0, g); nOsc("sine", 100, t, 1.6, h); nOsc("sine", 200, t, 1.6, nGain(.3, h)); envASR(h, t, .05, .05, 1, .4); },
+  sting(t, o) { const g = sfxOut(o.v || .6, o.dest, 5); padVoice(t, mtof(50), .9, .04, g, "strings", -.3); padVoice(t, mtof(51), .9, .035, g, "strings", .3); SFX.low(t, { v: .5, dest: g }); },
+  mystery(t, o) { const g = sfxOut(o.v || .5, o.dest, 5); padVoice(t, mtof(57), 1, .035, g, "choir"); play("piano", t + .2, mtof(69), .14, g); play("piano", t + .6, mtof(70), .12, g); },
+  fireworks(t, o) { const g = sfxOut(o.v || .5, o.dest, 4); for (let i = 0; i < 3; i++) { const tt = t + i * .45, p = nGain(0, nPan(i - 1, g)); nNoise(tt, .5, "white", nFilt("lowpass", 2500, .6, p)); envAD(p, tt, .003, .4, .35); for (let j = 0; j < 5; j++) { const c = nGain(0, g); nNoise(tt + .1 + j * .05, .03, "white", nFilt("highpass", 3000, .7, c)); envAD(c, tt + .1 + j * .05, .001, .08, .02); } } },
+  liquid(t, o) { const g = sfxOut(o.v || .4, o.dest, 3); for (let i = 0; i < 6; i++) { const tt = t + i * .1 + Math.random() * .05, b = nGain(0, g), s = nOsc("sine", 500 + Math.random() * 400, tt, .1, b); s.frequency.exponentialRampToValueAtTime(1200 + Math.random() * 600, tt + .06); envAD(b, tt, .003, .12, .06); } },
+  key(t, o) { const g = sfxOut(o.v || .45, o.dest, 3); play("bell", t, 3300, .1, g); play("bell", t + .12, 2700, .09, g); const k = nGain(0, g); nNoise(t + .3, .05, "white", nFilt("bandpass", 3000, 3, k)); envAD(k, t + .3, .001, .3, .04); },
+  crystal(t, o) { const g = sfxOut(o.v || .5, o.dest, 5); [96, 100, 103, 107].forEach((m, i) => play("bell", t + i * .08 + Math.random() * .03, mtof(m), .07, g, null, (Math.random() - .5))); padVoice(t, mtof(79), .8, .02, g, "glass"); },
+  steps(t, o) { const g = sfxOut(o.v || .45, o.dest, 5); for (let i = 0; i < (o.n || 4); i++) { const tt = t + i * .48, s = nGain(0, nPan(i % 2 ? .15 : -.15, g)); nOsc("sine", 70, tt, .15, s); envAD(s, tt, .003, .4, .1); const c = nGain(0, g); nNoise(tt, .06, "brown", nFilt("lowpass", 900, .8, c)); envAD(c, tt, .002, .3, .05); } },
+  paper(t, o) { const g = sfxOut(o.v || .5, o.dest, 3), n = nGain(0, g), bp = nFilt("bandpass", 1800, .6, n); nNoise(t, 1, "white", bp); bp.frequency.linearRampToValueAtTime(3500, t + .8); envASR(n, t, .1, .18, .5, .3); },
+  whisper(t, o) { const g = sfxOut(o.v || .4, o.dest, 4), p = nPan(Math.random() < .5 ? -.7 : .7, g), am = nGain(0, p); [900, 1700, 2900].forEach(f => nNoise(t, 1.8, "white", nFilt("bandpass", f, 7, nGain(.5, am)))); envASR(am, t, .3, .14, 1, .4); nOsc("sine", 5, t, 1.8, nGain(.07, am.gain)); },
+  gust(t, o) { const g = sfxOut(o.v || .5, o.dest, 4), n = nGain(0, g), bp = nFilt("bandpass", 400, 1, n); nNoise(t, 2.4, "pink", bp); bp.frequency.linearRampToValueAtTime(950, t + 1); bp.frequency.linearRampToValueAtTime(380, t + 2.2); envASR(n, t, .8, .35, .5, .9); },
+  rumble(t, o) { const g = sfxOut(o.v || .6, o.dest, 5), n = nGain(0, g); nNoise(t, 3, "brown", nFilt("lowpass", 120, .7, n)); envASR(n, t, .6, .7, 1, 1.2); },
+  radio(t, o) { const g = sfxOut(o.v || .35, o.dest, 3), n = nGain(0, g); nNoise(t, 1.2, "white", nFilt("bandpass", 1600, 1.2, n)); envASR(n, t, .05, .2, .8, .2); nOsc("square", 13, t, 1.2, nGain(.1, n.gain)); },
+  alarm(t, o) { const g = sfxOut(o.v || .3, o.dest, 3), lp = nFilt("lowpass", 1800, .7, g); for (let i = 0; i < 4; i++) { const a = nGain(0, lp); nOsc("square", i % 2 ? 660 : 880, t + i * .32, .3, a); envASR(a, t + i * .32, .02, .12, .24, .04); } },
+  shutter(t, o) { const g = sfxOut(o.v || .45, o.dest, 2); [0, .07].forEach(dt => { const c = nGain(0, g); nNoise(t + dt, .04, "white", nFilt("bandpass", 2400, 2, c)); envAD(c, t + dt, .001, .5, .03); }); },
+  phone(t, o) { const g = sfxOut(o.v || .3, o.dest, 3); for (let i = 0; i < 2; i++) { const a = nGain(0, g); nOsc("sine", 940, t + i * .5, .35, a); nOsc("sine", 1200, t + i * .5, .35, nGain(.6, a)); envASR(a, t + i * .5, .01, .1, .3, .04); nOsc("square", 22, t + i * .5, .35, nGain(.08, a.gain)); } },
+  drum(t, o) { drum("taiko", t, o.v || .6, sfxOut(1, o.dest, 2)); },
+  seal(t, o) { const g = sfxOut(o.v || .55, o.dest, 3), c = nGain(0, g); nNoise(t, .08, "white", nFilt("highpass", 1800, .8, c)); envAD(c, t, .001, .5, .06); const th = nGain(0, g); nOsc("sine", 120, t + .02, .2, th); envAD(th, t + .02, .003, .3, .12); SFX.paper(t + .15, { v: .35, dest: g }); },
+  pulse(t, o) { const g = sfxOut(o.v || .5, o.dest, 3); for (let i = 0; i < 4; i++) drum("kick", t + i * .27, .5, g); },
+  space(t, o) { const g = sfxOut(o.v || .45, o.dest, 5); padVoice(t, mtof(36), 1.4, .05, g, "glass"); padVoice(t, mtof(55), 1.4, .025, g, "glass"); SFX.sparkle(t + .5, { v: .5, dest: g }); },
+  flutter(t, o) { const g = sfxOut(o.v || .4, o.dest, 3); for (let i = 0; i < 8; i++) { const c = nGain(0, g); nNoise(t + i * .07, .05, "pink", nFilt("bandpass", 900, 1, c)); envAD(c, t + i * .07, .005, .25, .04); } },
+  stone(t, o) { const g = sfxOut(o.v || .5, o.dest, 3), n = nGain(0, g); nNoise(t, 1.4, "brown", nFilt("bandpass", 260, 2, n)); envASR(n, t, .2, .5, .7, .4); },
+  dark(t, o) { const g = sfxOut(o.v || .5, o.dest, 5); padVoice(t, mtof(38), 1.6, .06, g, "organ"); padVoice(t, mtof(39), 1.6, .04, g, "strings"); SFX.whisper(t + .4, { v: .7, dest: g }); },
+  chord(t, o) { const g = sfxOut(o.v || .45, o.dest, 6), r = o.root || 57; [0, 4, 7].forEach((s, i) => padVoice(t, mtof(r + s + (o.minor && s === 4 ? -1 : 0)), 1, .035, g, o.kind || "strings", (i - 1) * .4)); },
+  frost(t, o) { const g = sfxOut(o.v || .5, o.dest, 5); for (let i = 0; i < 26; i++) { const tt = t + Math.random() * 1.8, c = nGain(0, nPan((Math.random() - .5) * 1.6, g)); nNoise(tt, .03, "white", nFilt("highpass", 4200 + Math.random() * 3000, .7, c)); envAD(c, tt, .001, .1 * Math.random() + .03, .02); } SFX.crystal(t + .4, { v: .6, dest: g }); },
+  reveal(t, o) { const g = sfxOut(o.v || .7, o.dest, 8); SFX.low(t, { v: .6, dest: g }); SFX.end(t + .1, { v: .9, dest: g, root: 50 }); SFX.magic(t + .5, { v: .6, dest: g, root: 74 }); },
+  deflect(t, o) { const g = sfxOut(o.v || .55, o.dest, 3); play("bell", t, 1560, .2, g); play("bell", t + .03, 2340, .12, g); SFX.low(t, { v: .3, dest: g }); },
+  echo(t, o) { const g = sfxOut(o.v || .55, o.dest, 6), dl = AU.ctx.createDelay(1); dl.delayTime.value = .32; const fb = nGain(.45, dl); dl.connect(fb); dl.connect(nFilt("lowpass", 2400, .5, g)); const src = nGain(1, g); src.connect(dl); play("bell", t, mtof(o.root || 81), .16, src); play("celesta", t + .2, mtof((o.root || 81) + 7), .1, src); }
+};
+function auSfx(name, o, delay) {
+  if (!auOn() || !P.snd.sfx) return;
+  const fn = SFX[name]; if (!fn) return;
+  const run = () => { if (auOn() && P.snd.sfx) try { fn(AU.ctx.currentTime + .02, o || {}); } catch (e) {} };
+  if (delay) auLater(delay, run); else run();
+}
+/* motivi delle cinematiche di portata → effetto */
+const MSFX = { clock: "clock", candles: "flame", blackout: "blackout", lightning: "thunder", body: "sting", question: "mystery", door: "door", toast: "glass", fireworks: "fireworks", book: "pages", scroll: "paper", vial: "liquid", key: "key", crystal: "crystal", moon: "ethereal", footprints: "steps", letter: "paper", cloche: "glass", spotlight: "spot", searchlight: "spot", wall: "rumble", radio: "radio", alarm: "alarm", volcano: "rumble", ship: "creak", mask: "ethereal", disco: "pulse", planet: "space", camera: "shutter", phone: "phone", cake: "sparkle", coffee: "liquid", vote: "drum", seal: "seal", fire: "flame", rings: "glass", bird: "flutter", eyes: "whisper", magnifier: "clue", mountain: "gust", umbrella: "gust", cassette: "shutter", saloon: "creak", bottle: "glass", stars: "sparkle", castle: "gust", column: "gust", map: "paper" };
+/* poteri: un suono per famiglia, più l'accento del mondo della storia */
+const PWSND = { vision: ["echo", { root: 81 }], oracle: ["ethereal", { root: 69 }], luck: ["sparkle", { v: .6 }], hint: ["echo", { root: 76 }], redeem: ["magic", { root: 74 }], mind: ["dark", {}], dual: ["whisper", { v: .7 }], link: ["key", {}], risk: ["flame", { v: .7 }], truth: ["end", { root: 45 }], silence: ["low", { v: .5 }], freeze: ["frost", {}], heal: ["magic", { root: 84 }], shield: ["crystal", {}], boost: ["liquid", { v: .6 }], event: ["portal", {}], bonus: ["clue", {}], reveal: ["clue", {}], double: ["drum", {}], free: ["magic", {}] };
+const PFXSND = { dante: ["chord", { kind: "choir", root: 57, minor: 1, v: .4 }], rune: ["chord", { kind: "strings", root: 50, v: .35 }], frost: ["crystal", { v: .35 }], spell: ["sparkle", { v: .45 }] };
+function auPower(t, pfx) { const a = PWSND[t] || PWSND.free; auSfx(a[0], a[1]); if (t === "dual") auSfx("whisper", { v: .6 }, 500); if (t === "risk") auSfx("dark", { v: .4 }, 200); const b = PFXSND[pfx]; if (b) auSfx(b[0], b[1], 350); }
+
+/* --- sincronia con le scene ---
+   introduzione: ogni scena dichiara oggetti, luci, personaggi; i suoni seguono gli stessi tempi del CSS */
+const TRSND = { fade: ["swell", {}], dark: ["low", { v: .45 }], iris: ["portal", { v: .6 }], sweep: ["trans", {}], blur: ["ethereal", {}], page: ["page", {}], flash: null };
+const OBJSND = { book: [["pages", { n: 3, gap: .9 }, 450], ["magic", { root: 76 }, 3400]], codex: [["page", {}, 700], ["magic", { root: 79 }, 1500], ["sparkle", {}, 2300]], doors: [["door", {}, 500]], ring: [["crystal", {}, 600], ["ethereal", { root: 74 }, 900]], gem: [["crystal", {}, 500]], lantern: [["flame", { v: .35 }, 400]], stairs: [["stone", {}, 300]], books: [["flutter", {}, 300], ["flutter", { v: .3 }, 2300]], shadows: [["whisper", {}, 800], ["whisper", { v: .3 }, 2600]], tendrils: [["dark", {}, 300]], cantiche: [["chord", { root: 45, minor: 1, kind: "organ" }, 0], ["chord", { root: 52, kind: "strings" }, 1200], ["chord", { root: 64, kind: "choir" }, 2400]], figure: [["steps", { n: 3, v: .35 }, 1000]] };
+function auScene(sc, durMs, c) {
+  if (!auOn()) return;
+  auStopSfx();
+  const tr = sc.tr || "fade", lights = (sc.light || "").split(" ");
+  if (lights.includes("flash") || tr === "flash") auSfx("thunder", { v: .7 }, 300);
+  else if (TRSND[tr]) auSfx(TRSND[tr][0], TRSND[tr][1]);
+  (OBJSND[sc.obj] || []).concat(OBJSND[sc.extra] || []).forEach(([n, o, d]) => auSfx(n, o, d));
+  if (sc.motif) auSfx(MSFX[sc.motif] || "mystery", {}, 300);
+  if (lights.includes("blackout")) auSfx("blackout", {}, Math.round(.41 * durMs));
+  if (lights.includes("frost")) auSfx("frost", {}, Math.round(.22 * durMs));
+  if (lights.includes("spot")) auSfx("spot", { v: .3 }, 150);
+  if (sc.cast) { const n = Math.min(10, c.chars.filter(x => x.core).length), em = (SETS[c.id] || {}).emblem; for (let j = 0; j < n; j++) auSfx("char", { i: j, kind: em ? "celesta" : "marimba", root: (TH[c.id] || TH.home).root, v: .32 }, 300 + j * 260); }
+  if (sc.title) { auSfx("title", {}, 200); auSfx("sparkle", { v: .3 }, 1500); }
+  else if (["sparkle", "stars"].includes(sc.fx) && !sc.cast) auSfx("sparkle", { v: .25 }, 900);
+}
+/* homepage: gli effetti scattano quando lo scorrimento attraversa un momento preciso, solo in avanti */
+const HOMESND = [[.06, "swell", { root: 62 }], [.1, "pages", { n: 2 }], [.125, "sparkle", {}], [.2, "paper", { v: .4 }], [.215, "magic", { root: 74, v: .4 }], [.29, "trans", {}], [.42, "page", {}], [.525, "trans", { v: .5 }], [.63, "portal", { v: .6 }], [.73, "paper", {}], [.893, "magic", { root: 79, v: .45 }], [.95, "title", {}]];
+let homeP = -1, homeT = 0;
+function auHome(p) {
+  if (homeP < 0) { homeP = p; return; }
+  const a = homeP, now = performance.now(); homeP = p;
+  if (!auOn() || !P.snd.sfx || p <= a || p - a > .04) return;
+  for (const [x, n, o] of HOMESND) if (a < x && p >= x && now - homeT > 350) { homeT = now; auSfx(n, o); }
+  for (let j = 0; j < 7; j++) { const x = .846 + j * .006; if (a < x && p >= x) auSfx("char", { i: j, root: 62, kind: "celesta", v: .25 }); }
+}
+
+/* --- interruttore discreto nell'intestazione --- */
+function sndIcon(on) { return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4Z"/>${on ? `<path class="sw1" d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path class="sw2" d="M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/>` : `<path d="M16 9.5l5 5M21 9.5l-5 5"/>`}</svg>`; }
+function sndSync() {
+  const b = document.getElementById("sndb"); if (!b) return;
+  const on = !!P.snd.on; b.innerHTML = sndIcon(on) + (P.sndSeen ? "" : `<span class="sndl">Attiva il suono</span>`);
+  b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? "Disattiva tutti i suoni" : "Attiva il suono"); b.title = on ? "Suono attivo" : "Suono spento";
+  b.classList.toggle("on", on); b.classList.toggle("ask", !P.sndSeen);
+}
+function sndToggle() { P.sndSeen = 1; P.snd.on = !P.snd.on; saveP(); if (P.snd.on) { auInit(); auApply(); auSync(); auSfx("magic", { root: 74, v: .35 }, 250); } else auApply(); sndSync(); setSync(); }
+/* il primo gesto sblocca l'audio, se l'utente lo aveva già acceso in passato */
+["pointerdown", "keydown"].forEach(ev => addEventListener(ev, e => { if (P.snd && P.snd.on && !e.target.closest?.("#sndb")) { if (!AU.ctx) auInit(); else if (AU.ctx.state !== "running") AU.ctx.resume().then(auSync).catch(() => {}); } }, { capture: true, passive: true }));
+document.addEventListener("visibilitychange", () => { if (!AU.ctx) return; if (document.hidden) { if (AU.ctx.state === "running") AU.ctx.suspend(); } else if (P.snd.on && AU.ready) AU.ctx.resume().then(auSync).catch(() => {}); });
+
+/* ---------- impostazioni: il grimorio delle preferenze ----------
+   Tutte le scelte vivono in P (cenaDelitto.prefs), condivise da ogni pagina e ogni storia. */
+const SETICON = `<svg class="seti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="ring"><circle cx="12" cy="12" r="8.2"/>${Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4, c = Math.cos(a), s = Math.sin(a); return `<path d="M${(12 + c * 8.2).toFixed(2)} ${(12 + s * 8.2).toFixed(2)}L${(12 + c * 10.6).toFixed(2)} ${(12 + s * 10.6).toFixed(2)}"/>`; }).join("")}</g><path d="M12 6.6 14.6 12 12 17.4 9.4 12Z"/><circle class="core" cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>`;
+let SETO = null;
+const VIS0 = { cine: true, fx: true, trans: true, rmode: false };
+function visApply(rerender) {
+  RMF = !!P.rmode;
+  document.body.classList.toggle("nofx", !P.fx);
+  document.body.classList.toggle("notrans", !P.trans);
+  document.body.classList.toggle("rmode", !!P.rmode);
+  if (rerender) render();
+}
+const SROWS = [
+  ["snd.mus", "Musica", "Un tema per ogni storia, più leggero durante il gioco.", "musV", "Volume della musica"],
+  ["snd.sfx", "Effetti sonori", "Pagine, sigilli, indizi, poteri e momenti delle scene.", "sfxV", "Volume degli effetti"],
+  ["snd.amb", "Atmosfere", "Vento, pioggia, fuoco, sale piene: sempre a volume basso.", "ambV", "Volume delle atmosfere"]
+];
+const VROWS = [
+  ["cine", "Animazioni cinematiche", "Introduzioni e scene di portata animate. Spente, le introduzioni restano disponibili in versione statica."],
+  ["fx", "Particelle ed effetti decorativi", "Polvere d'oro, neve, scintille, grana della pellicola."],
+  ["trans", "Transizioni elaborate", "Iris, pagine che girano, dissolvenze sfocate. Spente, solo dissolvenze semplici."],
+  ["rmode", "Animazioni ridotte", "Tutto più fermo e leggero: niente movimenti di camera né animazioni continue."]
+];
+const sw = (k, lab) => `<button class="sw" role="switch" aria-checked="false" data-a="set-sw" data-k="${k}" aria-labelledby="sl-${k.replace(".", "-")}"><i></i></button>`;
+const vol = (vk, lab) => `<div class="svol"><input type="range" min="0" max="100" step="5" data-vk="${vk}" aria-label="${lab}"><output>0%</output></div>`;
+function setHTML() {
+  return `<div class="setbg" data-a="set-close"></div>
+  <aside class="setd" role="dialog" aria-modal="true" aria-labelledby="set-h" tabindex="-1">
+    <header class="seth"><span class="setsig" aria-hidden="true">${SETICON}</span><div><p class="setk">Il grimorio</p><h2 id="set-h">Impostazioni</h2></div><button class="setx" data-a="set-close" aria-label="Chiudi le impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <section class="sgrp" aria-labelledby="sh-snd"><h3 id="sh-snd">Suono</h3>
+      <div class="srow main"><div class="stx"><b id="sl-snd-on">Tutti i suoni</b><span>Ha la precedenza su tutto: spento, il sito tace.</span></div>${sw("snd.on")}</div>
+      ${vol("vol", "Volume generale")}
+      <div class="ssub">${SROWS.map(([k, l, d, vk, vl]) => `<div class="srow"><div class="stx"><b id="sl-${k.replace(".", "-")}">${l}</b><span>${d}</span></div>${sw(k)}</div>${vol(vk, vl)}`).join("")}</div>
+      <p class="snote" id="snote"></p>
+    </section>
+    <section class="sgrp" aria-labelledby="sh-vis"><h3 id="sh-vis">Esperienza visiva</h3>
+      ${VROWS.map(([k, l, d]) => `<div class="srow"><div class="stx"><b id="sl-${k}">${l}</b><span>${d}</span></div>${sw(k)}</div>`).join("")}
+    </section>
+    <footer class="setf"><button class="btn setr" data-a="set-reset">Ripristina impostazioni predefinite</button><p class="setok" id="setok" role="status" aria-live="polite"></p></footer>
+  </aside>`;
+}
+const getK = k => k.startsWith("snd.") ? P.snd[k.slice(4)] : P[k];
+function setSync() {
+  sndSync();
+  const el = document.getElementById("setp"); if (!el || el.hidden) return;
+  el.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-checked", !!getK(b.dataset.k)));
+  el.querySelectorAll("[data-vk]").forEach(r => { r.value = Math.round(P.snd[r.dataset.vk] * 100); r.nextElementSibling.textContent = r.value + "%"; r.style.setProperty("--v", r.value + "%"); });
+  const on = P.snd.on;
+  el.querySelector(".ssub").classList.toggle("muted", !on);
+  el.querySelector('[data-vk="vol"]').disabled = !on;
+  SROWS.forEach(([k, , , vk]) => { el.querySelector(`[data-vk="${vk}"]`).disabled = !P.snd[k.slice(4)] || !on; });
+  const n = document.getElementById("snote");
+  n.textContent = !on ? "Il suono è spento. Le preferenze qui sotto restano salvate e torneranno valide quando lo riaccendi." : !AU.ctx || AU.ctx.state !== "running" ? "Il suono partirà al tuo prossimo tocco sulla pagina." : "Il suono parte sempre dopo un tuo gesto: niente musica a sorpresa.";
+}
+let setMsgT = 0;
+function setMsg(t) { const o = document.getElementById("setok"); if (!o) return; o.innerHTML = `<span aria-hidden="true">✓</span> ${esc(t)}`; o.classList.remove("on"); void o.offsetWidth; o.classList.add("on"); clearTimeout(setMsgT); setMsgT = setTimeout(() => o.classList.remove("on"), 2200); }
+function setOpen() {
+  const el = document.getElementById("setp"); if (!el) return;
+  menuClose && menu.classList.contains("open") && menuClose();
+  SETO = document.activeElement; el.innerHTML = setHTML(); el.hidden = false; document.body.classList.add("set-on");
+  requestAnimationFrame(() => el.classList.add("on"));
+  setSync();
+  const f = el.querySelector(".setx"); try { f.focus({ preventScroll: true }); } catch (e) {}
+}
+function setClose() {
+  const el = document.getElementById("setp"); if (!el || el.hidden) return;
+  el.classList.remove("on"); document.body.classList.remove("set-on");
+  setTimeout(() => { el.hidden = true; el.innerHTML = ""; }, RM() ? 0 : 320);
+  const b = SETO && document.contains(SETO) ? SETO : document.getElementById("setb"); SETO = null; try { b.focus({ preventScroll: true }); } catch (e) {}
+}
+function setToggle(k) {
+  if (k === "snd.on") { sndToggle(); setMsg(P.snd.on ? "Suono attivato" : "Tutti i suoni spenti"); return; }
+  if (k.startsWith("snd.")) {
+    const q = k.slice(4); P.snd[q] = !P.snd[q]; saveP(); auApply(); auSync();
+    setMsg({ mus: ["Musica disattivata", "Musica attivata"], sfx: ["Effetti sonori disattivati", "Effetti sonori attivati"], amb: ["Atmosfere disattivate", "Atmosfere attivate"] }[q][+P.snd[q]]);
+    if (q === "sfx" && P.snd.sfx) auSfx("title", { v: .45 }, 60);
+  } else {
+    P[k] = !P[k]; saveP(); visApply(k !== "trans" && cur !== "home" || k === "fx" || k === "rmode");
+    setMsg({ cine: "Animazioni cinematiche", fx: "Particelle ed effetti", trans: "Transizioni elaborate", rmode: "Animazioni ridotte" }[k] + (P[k] ? ": attive" : ": spente"));
+  }
+  setSync();
+}
+function setVol(r, final) {
+  const v = Math.max(0, Math.min(1, r.value / 100)); P.snd[r.dataset.vk] = v; r.nextElementSibling.textContent = r.value + "%"; r.style.setProperty("--v", r.value + "%");
+  auApply();
+  if (final) { saveP(); setMsg(r.getAttribute("aria-label") + ": " + r.value + "%"); if (r.dataset.vk === "sfxV" || r.dataset.vk === "vol") auSfx("title", { v: .4 }); }
+}
+function setReset() {
+  P.snd = Object.assign({}, SND0); Object.assign(P, VIS0); saveP(); auApply(); auSync(); visApply(true); setSync(); setMsg("Impostazioni predefinite ripristinate");
+}
+document.addEventListener("input", ev => { const r = ev.target.closest && ev.target.closest("#setp [data-vk]"); if (r) setVol(r, false); });
+document.addEventListener("change", ev => { const r = ev.target.closest && ev.target.closest("#setp [data-vk]"); if (r) setVol(r, true); });
 
 
 /* ---------- buste ---------- */
@@ -2413,8 +2986,9 @@ function pwUse(p, q) {
   if (Tp.tg && tgt === null) { hideOv(); render(); return; }
   const log = txt => { S.pwLog.push({ st: i, txt }); };
   S.pw[p] = (S.pw[p] || 0) + 1; S.pwLast[p] = i;
-  if (Tp.tg && !Tp.ally && S.shield[tgt]) { delete S.shield[tgt]; const txt = `${me} ha usato «${w.n}» su ${tn}, ma una protezione l'ha respinto.`; log(txt); save(); return pwAnnounce("Potere respinto", txt, ""); }
+  if (Tp.tg && !Tp.ally && S.shield[tgt]) { auSfx("deflect"); delete S.shield[tgt]; const txt = `${me} ha usato «${w.n}» su ${tn}, ma una protezione l'ha respinto.`; log(txt); save(); return pwAnnounce("Potere respinto", txt, ""); }
   const fe = tgt === null ? null : entry(c, S.perm[tgt], S.seed);
+  auPower(w.t, pfxOf(c));
   switch (w.t) {
     case "vision": case "redeem": {
       const x = pickClue(c, i + 1, p) || pickClue(c, i, p);
@@ -2546,18 +3120,21 @@ function playCine(c, i) {
   const show = () => {
     dots.forEach((d, j) => d.classList.toggle("on", j <= k));
     const sh = shots[k];
-    if (!sh) { stg.innerHTML = `<div class="ctitle"><span class="ck">${esc(s.course)}, portata ${i + 1} di ${c.steps.length}</span><h2>${esc(s.title)}</h2>${s.read ? `<span class="cn">Legge ad alta voce <b>${esc(pname(narrator(i)))}</b></span>` : ""}</div>`; cap.innerHTML = ""; tm = setTimeout(next, 2700); return; }
-    stg.innerHTML = `<div class="shot">${SVC((MOT[sh[0]] || MOT.question)())}</div>`;
+    if (!sh) { auSfx("title", { v: .45 }); stg.innerHTML = `<div class="ctitle"><span class="ck">${esc(s.course)}, portata ${i + 1} di ${c.steps.length}</span><h2>${esc(s.title)}</h2>${s.read ? `<span class="cn">Legge ad alta voce <b>${esc(pname(narrator(i)))}</b></span>` : ""}</div>`; cap.innerHTML = ""; tm = setTimeout(next, 2700); return; }
+    stg.innerHTML = `<div class="shot">${SVC((MOT[sh[0]] || MOT.question)())}</div>`; auStopSfx(); auSfx(MSFX[sh[0]] || "swell", {}, 250);
     drawPrep(stg.querySelector("svg"));
     const t = sh[1] || ""; cap.innerHTML = typed(t); cap.setAttribute("aria-label", t);
     tm = setTimeout(next, 2400 + Math.min(80, t.length) * 30);
   };
-  const next = () => { clearTimeout(tm); k++; if (k >= shots.length) end(); else show(); };
-  const end = () => {
+  const next = () => { clearTimeout(tm); k++; if (k >= shots.length) end(true); else show(); };
+  const end = nat => {
     if (!CN) return; clearTimeout(tm); CN = null; el.classList.add("out");
+    if (nat === true) auSfx("end", { root: (TH[c.id] || TH.home).root - 12, v: .4 }); else auStopSfx();
+    auOver(null);
     setTimeout(() => { el.hidden = true; el.classList.remove("out"); el.innerHTML = ""; document.body.classList.remove("cine-on"); fxStart(); if (prev && prev.focus && document.contains(prev)) try { prev.focus({ preventScroll: true }); } catch (e) {} }, 420);
   };
   CN = { next, end };
+  auOver({ m: c.id, i: 2 });
   next();
   try { el.focus({ preventScroll: true }); } catch (e) {}
 }
@@ -2625,7 +3202,7 @@ function fxLoop(now) {
   requestAnimationFrame(fxLoop);
 }
 function fxBurst() {
-  if (RM()) return;
+  if (RM() || !P.fx) return;
   fxSize();
   const cols = [fxCol, WAX, GOLD, INK, "#e9d3a4"];
   for (let k = 0; k < 140; k++) { const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 9; fxB.push({ x: W / 2, y: H * .38, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, s: 3 + Math.random() * 4, rot: Math.random() * 6, vr: (Math.random() - .5) * .3, life: 1 + Math.random() * .5, col: cols[k % cols.length] }); }
@@ -2687,7 +3264,7 @@ function render() {
   const c = C(), sx = cur === "storia" ? (CASI.find(x => x.id === arg) || c) : c;
   document.body.dataset.view = cur; document.body.classList.toggle("home", cur === "home");
   document.body.style.setProperty("--acc", cur === "home" ? "#e2bd6e" : cur === "storie" || cur === "regole" ? "#c9a76b" : accOf(sx));
-  if (cur === "serata" || cur === "storia") fxSet(sx.fx || "dust", accOf(sx)); else fxSet("none");
+  if (P.fx && (cur === "serata" || cur === "storia")) fxSet(sx.fx || "dust", accOf(sx)); else fxSet("none");
   const key = cur + "|" + arg + "|" + c.id + "|" + (cur === "serata" ? S.step : ""), anim = key !== lastKey && !RM(); lastKey = key;
   const v = document.getElementById("view");
   v.innerHTML = (FLOW.includes(cur) ? flowHTML(cur) : "") + (cur === "storia" ? vStoria(arg) : VIEWS[cur]());
@@ -2703,6 +3280,7 @@ function render() {
   onScroll();
   autoCine();
   if (cur === "storia") introAuto(CASI.find(x => x.id === arg));
+  auPage(cur, c, arg);
 }
 /* dove sono e cosa viene dopo: storia › prepara › buste › serata */
 const FLOW = ["prepara", "buste", "serata"];
@@ -2711,6 +3289,8 @@ function flowHTML(v) {
   return `<nav class="wrap flow" aria-label="Passi della serata"><ol>${st.map(([h, l], k) => `<li class="${k - 1 < i ? "done" : k - 1 === i ? "now" : ""}"><a href="#${h}" ${k - 1 === i ? 'aria-current="step"' : ""}><span class="fn">${k - 1 < i ? "✓" : k + 1}</span>${esc(l)}</a></li>`).join("")}</ol><p class="fsub">«${esc(c.title)}» · ${S.n} giocatori</p></nav>`;
 }
 function route() {
+  if (IN) IN.end(false);
+  if (CN) CN.end();
   const h = decodeURIComponent(location.hash.slice(1)); let nv = "home", a = "";
   if (h.startsWith("storia-") && CASI.some(c => c.id === h.slice(7))) { nv = "storia"; a = h.slice(7); } else if (VIEWS[h]) nv = h;
   if (nv !== cur || a !== arg) scrollTo(0, 0);
@@ -2722,7 +3302,7 @@ setInterval(() => {
   const tv = document.getElementById("tv"); if (tv) tv.textContent = Math.floor(T.left / 60) + ":" + String(T.left % 60).padStart(2, "0");
   if (T.left === 0) { T.run = false; if (cur === "serata") render(); }
 }, 1000);
-function openFinal() { S.revealed = true; freshReveal = true; markPlayed(S.cid); save(); }
+function openFinal() { S.revealed = true; freshReveal = true; markPlayed(S.cid); save(); auSfx("reveal"); }
 function bindHold() {
   const b = document.getElementById("hold"); if (!b) return;
   const ring = document.getElementById("ringc"); let t0 = 0, raf = 0;
@@ -2787,16 +3367,21 @@ document.addEventListener("click", ev => {
   else if (a === "goto") { const el = document.getElementById(b.dataset.t); if (el) el.scrollIntoView({ behavior: RM() ? "auto" : "smooth", block: "start" }); }
   else if (a === "open") gate(+b.dataset.p);
   else if (a === "show") showCard(+b.dataset.p);
-  else if (a === "seal") { S.opened[b.dataset.p] = 1; save(); hideOv(); render(); }
+  else if (a === "seal") { auSfx("seal"); S.opened[b.dataset.p] = 1; save(); hideOv(); render(); }
   else if (a === "close") { pending = null; hideOv(); }
   else if (a === "yes") { const f = pending; pending = null; hideOv(); if (f) f(); save(); render(); }
   else if (a === "copy") copy(b.dataset.t, b);
   else if (a === "copyall") { const map = pmap(); copy(S.perm.map((ri, p) => cardText(c, entry(c, ri, S.seed), pname(p), map)).join("\n\n------------------------------\n\n"), b); }
   else if (a === "step") { const i = +b.dataset.i; if (i >= 0 && i <= S.reached) { S.step = i; save(); render(); scrollTo({ top: 0, behavior: RM() ? "auto" : "smooth" }); } }
   else if (a === "next") { S.step = Math.min(c.steps.length - 1, S.step + 1); S.reached = Math.max(S.reached, S.step); save(); render(); scrollTo({ top: 0, behavior: RM() ? "auto" : "smooth" }); }
-  else if (a === "clue") { if (b.classList.contains("breaking")) return; const k = b.dataset.k, go = () => { S.clues[k] = 1; freshClue = k; save(); render(); }; if (RM()) go(); else { b.classList.add("breaking"); setTimeout(go, 480); } }
+  else if (a === "clue") { if (b.classList.contains("breaking")) return; auSfx("clue"); const k = b.dataset.k, go = () => { S.clues[k] = 1; freshClue = k; save(); render(); }; if (RM()) go(); else { b.classList.add("breaking"); setTimeout(go, 480); } }
   else if (a === "cine-play") playCine(c, Math.min(S.step, c.steps.length - 1));
-  else if (a === "cine-tog") { P.cine = !P.cine; saveP(); render(); toast(P.cine ? "Cinematiche attive" : "Cinematiche spente"); }
+  else if (a === "cine-tog") { P.cine = !P.cine; saveP(); render(); setSync(); toast(P.cine ? "Cinematiche attive" : "Cinematiche spente"); }
+  else if (a === "snd-tog") sndToggle();
+  else if (a === "set-open") setOpen();
+  else if (a === "set-close") setClose();
+  else if (a === "set-sw") setToggle(b.dataset.k);
+  else if (a === "set-reset") setReset();
   else if (a === "intro") playIntro(CASI.find(x => x.id === b.dataset.id) || C());
   else if (a === "pw-start") pwWho();
   else if (a === "pw-who") pwCard(+b.dataset.p);
@@ -2806,7 +3391,7 @@ document.addEventListener("click", ev => {
   else if (a === "vstart") voteWho();
   else if (a === "vwho") votePick(+b.dataset.p);
   else if (a === "vpick") { const p = +b.dataset.p, k = b.dataset.k; showOv(`<div class="dlg tile"><h2>Confermi?</h2><p>${esc(pname(p))}, voti <b style="color:var(--ink)">${esc(nameOf(c, k))}</b>.</p><div class="row"><button class="btn" data-a="vwho" data-p="${p}">Cambia</button><button class="btn main" data-a="vok" data-p="${p}" data-k="${k}" data-focus>Conferma il voto</button></div></div>`); }
-  else if (a === "vok") { S.ballots[b.dataset.p] = b.dataset.k; save(); const left = S.n - Object.keys(S.ballots).length; showOv(`<div class="dlg tile"><span class="seal" style="width:60px;height:60px;font-size:28px;margin:0 auto">✓</span><h2>Voto registrato</h2><p>${left ? "Passa il telefono a chi deve ancora votare. Mancano " + left + "." : "Hanno votato tutti. Potete chiudere la votazione."}</p><div class="row">${left ? '<button class="btn main" data-a="vstart" data-focus>Prossimo voto</button>' : '<button class="btn main" data-a="close" data-focus>Fatto</button>'}</div></div>`); render(); }
+  else if (a === "vok") { S.ballots[b.dataset.p] = b.dataset.k; save(); auSfx("seal", { v: .35 }); const left = S.n - Object.keys(S.ballots).length; showOv(`<div class="dlg tile"><span class="seal" style="width:60px;height:60px;font-size:28px;margin:0 auto">✓</span><h2>Voto registrato</h2><p>${left ? "Passa il telefono a chi deve ancora votare. Mancano " + left + "." : "Hanno votato tutti. Potete chiudere la votazione."}</p><div class="row">${left ? '<button class="btn main" data-a="vstart" data-focus>Prossimo voto</button>' : '<button class="btn main" data-a="close" data-focus>Fatto</button>'}</div></div>`); render(); }
   else if (a === "vclose") { const left = S.n - Object.keys(S.ballots).length; if (left) confirmOv("Chiudere la votazione?", `Mancano ancora ${left} ${left === 1 ? "voto" : "voti"}. Chi non ha votato non prenderà i 3 punti del voto giusto.`, () => { S.closed = true; }, "Chiudi"); else { S.closed = true; save(); render(); } }
   else if (a === "vreopen") { S.closed = false; save(); render(); }
   else if (a === "goal") { const p = +b.dataset.p, e = entry(c, S.perm[p], S.seed); S.goals[p] = Math.max(0, Math.min(e.obj.length, (S.goals[p] || 0) + +b.dataset.d)); save(); render(); }
@@ -2838,6 +3423,12 @@ document.addEventListener("submit", ev => {
   pc.scrollIntoView({ behavior: RM() ? "auto" : "smooth", block: "start" });
 });
 document.addEventListener("keydown", ev => {
+  const sp = document.getElementById("setp");
+  if (sp && !sp.hidden) {
+    if (ev.key === "Escape") { ev.preventDefault(); setClose(); }
+    else if (ev.key === "Tab") { const f = [...sp.querySelectorAll("button,input:not([disabled])")]; const i = f.indexOf(document.activeElement); ev.preventDefault(); f[(i + (ev.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    return;
+  }
   if (IN) { if (ev.key === "Escape") { ev.preventDefault(); IN.end(false); } else if (ev.key === "ArrowRight" || ((ev.key === " " || ev.key === "Enter") && !(ev.target.closest && ev.target.closest("button")))) { ev.preventDefault(); IN.next(); } else if (ev.key === "ArrowLeft") { ev.preventDefault(); IN.back(); } else if (ev.key === "Tab") { const f = [...document.querySelectorAll("#intro button")]; if (f.length) { const i = f.indexOf(document.activeElement); ev.preventDefault(); f[(i + (ev.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } } return; }
   if (CN) { if (ev.key === "Escape") { ev.preventDefault(); CN.end(); } else if (ev.key === " " || ev.key === "Enter" || ev.key === "ArrowRight") { if (ev.target.closest && ev.target.closest(".cskip") && ev.key !== "ArrowRight") return; ev.preventDefault(); CN.next(); } return; }
   if (ev.key === "Escape" && menu.classList.contains("open")) { menuClose(true); return; }
@@ -2845,7 +3436,7 @@ document.addEventListener("keydown", ev => {
 });
 window.addEventListener("hashchange", route);
 
-function start(d) { if (d && d.cid && Array.isArray(d.perm) && "reached" in d) S = fix(d); if (!CASI.some(c => c.id === S.cid)) S = fresh(); menu.inert = true; route(); }
+function start(d) { if (d && d.cid && Array.isArray(d.perm) && "reached" in d) S = fix(d); if (!CASI.some(c => c.id === S.cid)) S = fresh(); menu.inert = true; visApply(); sndSync(); route(); }
 try { window.claude?.hot?.snapshot?.(() => S); } catch (e) {}
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? null);
 
