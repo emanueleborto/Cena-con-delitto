@@ -1167,15 +1167,15 @@ body.intro-on{overflow:hidden}
 .stx b{display:block;font-size:15.5px}
 .stx span{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--mute)}
 .srow.main .stx b{font-size:17px}
-.ssub{border-left:1px solid rgba(226,189,110,.25);padding-left:14px;margin:4px 0 0 2px;transition:opacity .3s}
-.ssub.muted{opacity:.45}
+.sset{border-left:1px solid rgba(226,189,110,.25);padding-left:14px;margin:4px 0 0 2px;transition:opacity .3s}
+.sset.muted{opacity:.45}
 /* interruttore */
-.sw{position:relative;width:52px;height:30px;border-radius:999px;border:1px solid var(--line2);background:#0b1024;cursor:pointer;padding:0;flex:none;transition:background .25s,border-color .25s}
-.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#7c84a6;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
-.sw[aria-checked=true]{background:color-mix(in srgb,var(--brass) 26%,#0b1024);border-color:var(--brass)}
-.sw[aria-checked=true] i{transform:translateX(22px);background:var(--brass);box-shadow:0 0 12px color-mix(in srgb,var(--brass) 70%,transparent)}
-.sw::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.sw:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.stog{position:relative;width:52px;height:30px;border-radius:999px;border:1px solid var(--line2);background:#0b1024;cursor:pointer;padding:0;flex:none;transition:background .25s,border-color .25s}
+.stog i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#7c84a6;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.stog[aria-checked=true]{background:color-mix(in srgb,var(--brass) 26%,#0b1024);border-color:var(--brass)}
+.stog[aria-checked=true] i{transform:translateX(22px);background:var(--brass);box-shadow:0 0 12px color-mix(in srgb,var(--brass) 70%,transparent)}
+.stog::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.stog:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 /* volume */
 .svol{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:12px;align-items:center;padding:0 0 8px}
 .svol output{font-size:13px;font-weight:700;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
@@ -1311,7 +1311,8 @@ const SAMPLE = ["Giulia","Marco","Chiara","Luca","Sara","Andrea","Francesca","Da
 const NAMES = ["Aldo Ferri","Bruna Valli","Carlo Neri","Dora Bassi","Elio Conti","Fiamma Riva","Guido Sala","Ida Marchi","Lino Greco","Maria Testa","Nino Rizzo","Olga Serra","Piero Gatti","Rina Costa","Sergio Villa","Tina Bruno","Ugo Fabbri","Vera Leone","Walter Pace","Zita Monti"];
 const MINUTES = { aperitivo: 15, delitto: 5, atto: 25, accuse: 15, soluzione: 10 };
 const NUM = ["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","tredici","quattordici","quindici","sedici","diciassette","diciotto","diciannove","venti"];
-const numIt = n => NUM[n] || String(n);
+const DEC = ["", "", "venti", "trenta", "quaranta", "cinquanta", "sessanta", "settanta", "ottanta", "novanta"];
+const numIt = n => NUM[n] || (n > 20 && n < 100 ? (n % 10 === 1 || n % 10 === 8 ? DEC[Math.floor(n / 10)].slice(0, -1) : DEC[Math.floor(n / 10)]) + (n % 10 === 3 ? "tré" : n % 10 ? NUM[n % 10] : "") : String(n));
 const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 const rseed = () => 100 + Math.floor(Math.random() * 900);
@@ -1745,10 +1746,10 @@ const COVER = `<svg viewBox="0 0 300 420" aria-hidden="true"><g fill="none" stro
 <path d="M26 60a34 34 0 0 0 34-34M274 60a34 34 0 0 1-34-34M26 360a34 34 0 0 1 34 34M274 360a34 34 0 0 0-34 34"/><circle cx="150" cy="176" r="62"/><circle cx="150" cy="176" r="52" stroke-opacity=".5"/>
 <path d="M150 106v-16M150 262v-16M80 176H64M236 176h-16M101 127l-11-11M210 236l-11-11M101 225l-11 11M210 116l-11 11" stroke-opacity=".7"/></g>
 <path d="M150 138a38 38 0 1 0 26 66 30 30 0 1 1-26-66Z" fill="#e2c276"/><path d="M128 170c0 9-6 16-13 16 4-4 6-10 6-16" fill="#e2c276"/>
-<g fill="#e2c276" font-family="Cormorant Garamond,Georgia,serif" text-anchor="middle"><text x="150" y="300" font-size="30" font-style="italic">Il libro</text><text x="150" y="332" font-size="30" font-style="italic">dei misteri</text><text x="150" y="362" font-size="13" opacity=".8">ventuno storie da giocare a tavola</text></g></svg>`;
+<g fill="#e2c276" font-family="Cormorant Garamond,Georgia,serif" text-anchor="middle"><text x="150" y="300" font-size="30" font-style="italic">Il libro</text><text x="150" y="332" font-size="30" font-style="italic">dei misteri</text><text x="150" y="362" font-size="13" opacity=".8">${numIt(CASI.length)} storie da giocare a tavola</text></g></svg>`;
 function endpaper() { const r = rng(8); let s = "", l = ""; const pts = Array.from({ length: 26 }, () => [20 + r() * 260, 30 + r() * 300]); pts.forEach(([x, y], i) => { s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1 + r() * 2.2).toFixed(1)}" fill="#e2c276"/>`; if (i % 3 && i > 0) l += `M${pts[i - 1][0].toFixed(0)} ${pts[i - 1][1].toFixed(0)}L${x.toFixed(0)} ${y.toFixed(0)}`; });
   return `<svg viewBox="0 0 300 420" aria-hidden="true"><path d="${l}" stroke="#e2c276" stroke-opacity=".35" fill="none"/>${s}<g fill="#e2c276" font-family="Cormorant Garamond,Georgia,serif" text-anchor="middle"><text x="150" y="372" font-size="24" font-style="italic">Ex libris</text><text x="150" y="394" font-size="11" opacity=".8">di chi stasera apparecchia la tavola</text></g></svg>`; }
-const PAGE_TXT = "Chi apre questo libro accetta un invito. C'è una tavola apparecchiata, un ospite che non arriverà al dolce e una busta per ciascuno, con un nome, un segreto e qualcosa da nascondere. Ventuno storie aspettano tra queste pagine: scegliete la vostra.";
+const PAGE_TXT = "Chi apre questo libro accetta un invito. C'è una tavola apparecchiata, un ospite che non arriverà al dolce e una busta per ciascuno, con un nome, un segreto e qualcosa da nascondere. " + numIt(CASI.length).replace(/^./, ch => ch.toUpperCase()) + " storie aspettano tra queste pagine: scegliete la vostra.";
 function pageText() { let n = 0; return PAGE_TXT.split(" ").map((w, i) => i % 3 === 1 ? `<span class="wdn">${Array.from(w).map(ch => `<span class="flt" data-i="${n++}">${esc(ch)}</span>`).join("")}</span>` : `<span class="wdn fd">${esc(w)}</span>`).join(" "); }
 const POPS = [
   [.42, .4, `<svg viewBox="0 0 480 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170V120L60 96 110 118 170 70 230 110 300 60 360 104 420 84 480 118V170Z" fill="#e9dcbb"/><path d="M190 170V98h100v72ZM176 76h28v94h-28ZM276 70h28v100h-28ZM228 60h24v38h-24Z" fill="#efe3c4"/><path d="M172 78l18-40 18 40ZM272 72l18-42 18 42ZM224 62l16-44 16 44Z" fill="#e3d3ad"/><path d="M0 120L60 96 110 118 170 70 230 110 300 60 360 104 420 84 480 118" fill="none" stroke="#b59456" stroke-width="1.5"/><g fill="#e3b85d"><rect x="210" y="110" width="8" height="12" rx="4"/><rect x="262" y="110" width="8" height="12" rx="4"/><rect x="186" y="96" width="7" height="11" rx="3"/><rect x="286" y="90" width="7" height="11" rx="3"/><rect x="236" y="74" width="7" height="11" rx="3"/></g></svg>`],
@@ -2807,7 +2808,7 @@ const VROWS = [
   ["trans", "Transizioni elaborate", "Iris, pagine che girano, dissolvenze sfocate. Spente, solo dissolvenze semplici."],
   ["rmode", "Animazioni ridotte", "Tutto più fermo e leggero: niente movimenti di camera né animazioni continue."]
 ];
-const sw = (k, lab) => `<button class="sw" role="switch" aria-checked="false" data-a="set-sw" data-k="${k}" aria-labelledby="sl-${k.replace(".", "-")}"><i></i></button>`;
+const sw = (k, lab) => `<button class="stog" role="switch" aria-checked="false" data-a="set-sw" data-k="${k}" aria-labelledby="sl-${k.replace(".", "-")}"><i></i></button>`;
 const vol = (vk, lab) => `<div class="svol"><input type="range" min="0" max="100" step="5" data-vk="${vk}" aria-label="${lab}"><output>0%</output></div>`;
 function setHTML() {
   return `<div class="setbg" data-a="set-close"></div>
@@ -2816,7 +2817,7 @@ function setHTML() {
     <section class="sgrp" aria-labelledby="sh-snd"><h3 id="sh-snd">Suono</h3>
       <div class="srow main"><div class="stx"><b id="sl-snd-on">Tutti i suoni</b><span>Ha la precedenza su tutto: spento, il sito tace.</span></div>${sw("snd.on")}</div>
       ${vol("vol", "Volume generale")}
-      <div class="ssub">${SROWS.map(([k, l, d, vk, vl]) => `<div class="srow"><div class="stx"><b id="sl-${k.replace(".", "-")}">${l}</b><span>${d}</span></div>${sw(k)}</div>${vol(vk, vl)}`).join("")}</div>
+      <div class="sset">${SROWS.map(([k, l, d, vk, vl]) => `<div class="srow"><div class="stx"><b id="sl-${k.replace(".", "-")}">${l}</b><span>${d}</span></div>${sw(k)}</div>${vol(vk, vl)}`).join("")}</div>
       <p class="snote" id="snote"></p>
       <div class="hmus" role="radiogroup" aria-labelledby="hm-h"><h4 id="hm-h">Musica della homepage</h4>
         ${HMUS.map(([k, , n, d]) => `<div class="hmo" data-hm="${k}"><button class="hmsel" role="radio" aria-checked="false" data-a="hm-pick" data-k="${k}"><span class="hmg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${HMG[k]}</svg></span><span class="hmt"><b>${n}<em class="hmon">In uso</em></b><span>${d}</span></span></button><button class="hmpv" data-a="hm-prev" data-k="${k}" aria-pressed="false" aria-label="Ascolta un'anteprima: ${n}">${PLAYG}</button></div>`).join("")}
@@ -2836,7 +2837,7 @@ function setSync() {
   el.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-checked", !!getK(b.dataset.k)));
   el.querySelectorAll("[data-vk]").forEach(r => { r.value = Math.round(P.snd[r.dataset.vk] * 100); r.nextElementSibling.textContent = r.value + "%"; r.style.setProperty("--v", r.value + "%"); });
   const on = P.snd.on;
-  el.querySelector(".ssub").classList.toggle("muted", !on);
+  el.querySelector(".sset").classList.toggle("muted", !on);
   el.querySelector('[data-vk="vol"]').disabled = !on;
   SROWS.forEach(([k, , , vk]) => { el.querySelector(`[data-vk="${vk}"]`).disabled = !P.snd[k.slice(4)] || !on; });
   const canPv = auOn() && P.snd.mus, sel = P.homeMus || "magic";
