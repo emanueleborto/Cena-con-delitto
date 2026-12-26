@@ -1167,7 +1167,7 @@ body.intro-on{overflow:hidden}
 @media(max-width:480px){.hicons{margin-left:6px;gap:4px}.hib{width:36px;height:36px}.hib svg{width:19px;height:19px}.mbtn{padding:6px 10px 6px 12px;margin-left:auto}}
 @media(max-width:430px){.top .brand b{font-size:18px}.top .brand svg{width:30px;height:30px}.mbtn{gap:5px;font-size:13px;padding:5px 9px 5px 11px}.hib{width:34px;height:34px}}
 @media(max-width:389px){.top .brand{gap:7px}.top .brand b{font-size:16px}.top .brand svg{width:28px;height:28px}.hicons{margin-left:4px;gap:2px}.hib{width:32px;height:32px}.hib svg{width:18px;height:18px}.mbtn{margin-left:6px}}
-@media(max-width:340px){.top .brand b{display:none}}
+@media(max-width:430px){.top .brand b{display:none}.hib{width:40px;height:40px}.mbtn{margin-left:auto}}
 /* ---------- il pannello ---------- */
 .setp{position:fixed;inset:0;z-index:95}
 .setp[hidden]{display:none}
@@ -1228,29 +1228,8 @@ body.notrans .shot{animation:iFade .6s ease both!important}
 body.notrans .pfx-svg{animation-duration:.01s!important}
 
 /* musica della homepage */
-.hmus{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(226,189,110,.22)}
-.hmus h4{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
-.hmo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin:0 -8px;padding:2px 8px 2px 0;border-radius:12px;border:1px solid transparent;transition:border-color .25s,background .25s}
-.hmo.sel{border-color:rgba(226,189,110,.45);background:rgba(226,189,110,.07)}
-.hmsel{all:unset;box-sizing:border-box;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;padding:7px 8px;border-radius:10px;cursor:pointer}
-.hmsel:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
-.hmg{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--mute);transition:border-color .25s,color .25s}
-.hmg svg{width:18px;height:18px}
-.hmo.sel .hmg{border-color:var(--brass);color:var(--brass);box-shadow:0 0 12px rgba(226,189,110,.25)}
-.hmt b{display:flex;align-items:center;gap:8px;font-size:14.5px}
-.hmt>span{display:block;font-size:12.5px;line-height:1.35;color:var(--mute)}
-.hmon{display:none;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1a1305;background:var(--brass);border-radius:999px;padding:1px 7px}
-.hmo.sel .hmon{display:inline-block}
-.hmpv{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .2s,color .2s,transform .15s}
-.hmpv svg{width:15px;height:15px}
-.hmpv .st{display:none}.hmpv[aria-pressed=true] .st{display:block}.hmpv[aria-pressed=true] .pl{display:none}
-.hmpv:hover,.hmpv:focus-visible{border-color:var(--brass);color:var(--brass)}
-.hmpv:active{transform:scale(.92)}
-.hmpv[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
-.hmpv[aria-pressed=true]::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--brass) var(--p,0%),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));animation:hmP 16s linear forwards}
 @property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
 @keyframes hmP{to{--p:100%}}
-.hmpv.off{opacity:.4}
 #hmnote{margin-top:6px}
 #sndb.wait{color:var(--brass);border-color:color-mix(in srgb,var(--brass) 55%,transparent)}
 #sndb.wait svg{opacity:.75}
@@ -1279,6 +1258,29 @@ body.rmode .mb{height:auto}
 body.rmode .mstage{position:relative;height:min(100svh,880px)}
 body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 
+
+/* musica: pannello che resta aperto tra una pagina e l'altra */
+.mup{position:fixed;z-index:60;right:max(16px,calc((100vw - 1240px)/2));top:78px;width:min(400px,calc(100vw - 24px));max-height:calc(100svh - 96px);overflow:auto;padding:18px 18px 14px;background:var(--bg2);border:1px solid var(--line2);border-radius:18px;box-shadow:0 30px 80px -20px #000;opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .3s var(--ease)}
+.mup.in{opacity:1;transform:none}
+/* nascosto ma vivo: con display:none alcuni browser fermano il lettore */
+.mup[hidden]{display:block;visibility:hidden;pointer-events:none;opacity:0}
+.mup header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.mup h2{font-size:28px}.mup header p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.mubox{min-height:152px;border-radius:12px;background:var(--tile2);overflow:hidden;margin-top:12px}.mubox[hidden]{display:none}.mubox iframe{display:block;border:0}
+.mup #mu-n{margin:10px 0 0}
+.mulist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.murow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.murow button{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 12px;display:grid;gap:1px;min-height:44px;transition:background .2s}
+.murow button:hover{background:var(--tile2)}.murow button:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+.murow button[aria-pressed=true]{background:color-mix(in srgb,var(--brass) 13%,transparent)}
+.murow small{color:var(--mute);font-size:12.5px}.murow.now small{color:var(--brass)}
+.murow b{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.murow button span{font-size:13.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.murow a{display:grid;place-items:center;padding:8px 12px;border-left:1px solid var(--line2);font-size:13px;font-weight:600;text-align:center;max-width:92px;line-height:1.25;text-decoration:none}
+.murow a:hover{background:var(--tile2);color:var(--bloodt)}
+.mustory .mulist{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}.mutile h3{display:flex;align-items:center;gap:8px}.mutile h3 svg{width:20px;height:20px;color:var(--brass)}
+#musb svg{width:21px;height:21px}#musb.on{color:var(--brass);border-color:var(--brass)}
+#musb.on svg{animation:float 1.6s ease-in-out infinite}
+@media(max-width:560px){.mup{left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:76svh;transform:translateY(14px)}}
 </style>
 </head>
 <body class="home">
@@ -1288,7 +1290,7 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
     <a class="brand" href="#home" aria-label="Cena con delitto, vai alla home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/><path d="M26.6 22.4c0 2.7-1.9 4.6-4.1 4.6s-4.1-1.9-4.1-4.6c0-2.6 4.1-7.8 4.1-7.8s4.1 5.2 4.1 7.8Z" fill="#c8182f"/></svg><b>Cena con delitto</b></a>
     <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><span id="mlab">Menu</span><svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5.5 7 9.5 11 5.5"/></svg></button>
     <div class="tright"><a class="tlink" href="#storie">Le storie</a><a class="tlink" href="#regole">Come si gioca</a><a class="tlink" href="#busta">La mia busta</a><a class="btn main sm" id="tcta" href="#prepara">Prepara la serata</a></div>
-    <div class="hicons"><button class="hib" id="sndb" data-a="snd-tog" aria-pressed="false" aria-label="Attiva il suono" title="Suono spento"></button><button class="hib" id="setb" data-a="set-open" aria-haspopup="dialog" aria-label="Impostazioni" title="Impostazioni"><svg class="seti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="ring"><circle cx="12" cy="12" r="8.2"/><path d="M20.2 12H22.6M17.8 17.8l1.7 1.7M12 20.2v2.4M6.2 17.8l-1.7 1.7M3.8 12H1.4M6.2 6.2 4.5 4.5M12 3.8V1.4M17.8 6.2l1.7-1.7"/></g><path d="M12 6.6 14.6 12 12 17.4 9.4 12Z"/><circle class="core" cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></button></div>
+    <div class="hicons"><button class="hib" id="musb" data-a="mu-tog" aria-expanded="false" aria-controls="mup" aria-label="Musica" title="Musica"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l10-2v11.5"/><ellipse cx="6.6" cy="17.5" rx="2.4" ry="2"/><ellipse cx="16.6" cy="15.5" rx="2.4" ry="2"/></svg></button><button class="hib" id="sndb" data-a="snd-tog" aria-pressed="false" aria-label="Attiva il suono" title="Suono spento"></button><button class="hib" id="setb" data-a="set-open" aria-haspopup="dialog" aria-label="Impostazioni" title="Impostazioni"><svg class="seti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="ring"><circle cx="12" cy="12" r="8.2"/><path d="M20.2 12H22.6M17.8 17.8l1.7 1.7M12 20.2v2.4M6.2 17.8l-1.7 1.7M3.8 12H1.4M6.2 6.2 4.5 4.5M12 3.8V1.4M17.8 6.2l1.7-1.7"/></g><path d="M12 6.6 14.6 12 12 17.4 9.4 12Z"/><circle class="core" cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></button></div>
   </div>
   <nav class="menu" id="menu" aria-label="Menu principale"></nav>
   <div class="ptop" id="ptop"></div>
@@ -1301,6 +1303,10 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 <div class="cine" id="cine" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
 <div class="intro" id="intro" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<aside class="mup" id="mup" aria-labelledby="mu-h" hidden>
+  <header><div><h2 id="mu-h">Musica</h2><p id="mu-t"></p></div><button class="setx" data-a="mu-close" aria-label="Chiudi il pannello della musica, senza fermarla"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div id="mu-l"></div><div class="mubox" id="mu-box"><div id="mu-em"></div></div><p class="small" id="mu-n" role="status"></p>
+</aside>
 <div class="setp" id="setp" hidden></div>
 <script src="caso-nando.js"></script>
 <script src="caso-villa.js"></script>
@@ -1505,7 +1511,7 @@ function fresh() { const n = 16, seed = rseed(); return fix({ cid: CASI[0].id, n
 function load() { const s = lget(KEY, null); if (s && s.cid && Array.isArray(s.perm) && s.perm.length === s.n) return fix(s); return null; }
 let S = load() || fresh();
 function save() { lset(KEY, S); }
-const SND0 = { on: false, vol: .8, mus: true, musV: .6, sfx: true, sfxV: .8, amb: true, ambV: .5 };
+const SND0 = { on: false, vol: .8, sfx: true, sfxV: .8, amb: true, ambV: .5 };
 let P = Object.assign({ cine: true, fx: true, trans: true, rmode: false, filt: "all", gen: "all", kind: "all", world: "all" }, lget(PREF, {}));
 P.snd = Object.assign({}, SND0, P.snd || {});
 RMF = !!P.rmode;
@@ -1724,6 +1730,7 @@ function vStoria(id) {
     <div class="people">${core.map(person).join("")}</div>
     ${opt.length ? `<h3 class="optt">Con più di ${x.min} giocatori entrano anche</h3><div class="people opt">${opt.map(person).join("")}</div>` : ""}
     <p class="small" style="margin-top:14px">Oltre ${x.chars.length} giocatori l'app crea ruoli aggiuntivi in tema, con segreto, obiettivi e azioni.</p></section>
+  <section class="sec"><h2>La colonna sonora</h2><p class="lead">Un brano per apparecchiare e uno per quando la serata prende un'altra piega.</p><div class="mustory">${muList(muCtx())}</div></section>
   <section class="sec"><h2>Per l'invito</h2><div class="inv"><div class="tile"><h3>Dress code</h3><p>${esc(x.dress)}</p></div><div class="tile"><h3>Menù consigliato</h3><p>${esc(x.menu)}</p></div></div></section>
   <nav class="pn" aria-label="Altre storie"><a href="#storia-${prev.id}"><small>Storia precedente</small><b>${esc(prev.title)}</b></a><a href="#storia-${next.id}"><small>Storia successiva</small><b>${esc(next.title)}</b></a></nav></div>`;
 }
@@ -2405,7 +2412,7 @@ function playIntro(c, from) {
   const back = () => { if (k > 0) { k--; show(); } };
   const end = enter => {
     if (!IN) return; clearTimeout(tm); IN = null; P.intro = P.intro || {}; P.intro[c.id] = 1; saveP();
-    if (enter) { auStopSfx(); auSfx("end", { root: (TH[c.id] || TH.home).root - 12 }); } else auStopSfx();
+    if (enter) { auStopSfx(); auSfx("end", { root: rootOf(c) - 12 }); } else auStopSfx();
     auOver(null);
     el.classList.add("out");
     setTimeout(() => {
@@ -2418,7 +2425,7 @@ function playIntro(c, from) {
   const vis = () => { if (document.hidden) { paused = true; clearTimeout(tm); } else if (paused) { paused = false; const sc = scenes[k]; if (!rm && sc && !sc.title) tm = setTimeout(next, 2400); } };
   document.addEventListener("visibilitychange", vis);
   IN = { next, back, end: e => { document.removeEventListener("visibilitychange", vis); end(e); }, again: () => { auStopSfx(); k = -1; next(); }, title: () => !!(scenes[k] || {}).title };
-  auOver({ m: c.id, i: 2 });
+  auOver({ a: c.id });
   next();
   try { el.focus({ preventScroll: true }); } catch (e) {}
 }
@@ -2428,12 +2435,100 @@ function introAuto(c) {
   setTimeout(() => { if (cur === "storia" && location.hash === "#storia-" + c.id) playIntro(c); }, 450);
 }
 
+/* ---------- musica: brani veri, da Spotify ----------
+   Due brani per storia: il primo per la tavola, il secondo da quando c'è il delitto. [id Spotify, titolo, artista].
+   Il lettore ufficiale di Spotify si carica solo quando qualcuno apre il pannello, e resta aperto mentre si cambia pagina.
+   Da telefono, o senza accesso a Spotify, il lettore suona solo un'anteprima: per questo c'è sempre il collegamento al brano. */
+const BRANI = {
+  home: [["05NLRiGcweSt2eyBv4GewA", "Danse macabre", "Camille Saint-Saëns"]],
+  nando: [["3ZqL7rtfHLxWk7PQnZv7hH", "Tanto pè cantà", "Nino Manfredi"], ["2SJgH9uzf0Vw2vMCE3q2fr", "Roma nun fa' la stupida stasera", "Claudio Villa"]],
+  villa: [["6b6sqkbnGmGWUyZzXWNc8X", "Charleston", "Paul Whiteman & His Orchestra"], ["7oB0QBEnGRIJjvlDc8YnM6", "Rhapsody in Blue", "George Gershwin, Leonard Bernstein"]],
+  porto: [["5BXZJKU4KE7wfqJX4RhnP2", "Love in Portofino", "Fred Buscaglione"], ["3nERuMKRfJdcZesKieyKV4", "Una lacrima sul viso", "Bobby Solo"]],
+  rifugio: [["1dQPM6NTmRjDHFiXQpwEOi", "Let It Snow! Let It Snow! Let It Snow!", "Dean Martin"], ["6z9EQn5z88DUccoYkCpzkz", "Carol of the Bells", "The Tabernacle Choir at Temple Square"]],
+  lune: [["1NIRpJYocv3SgoRdJmMeAz", "IV. Nell'Antro del Re della Montagna", "Edvard Grieg"], ["6xez71zpAqQ6N5i8E1jHlD", "Carmina Burana: O Fortuna", "Carl Orff, The Cleveland Orchestra"]],
+  nozze: [["7tnAPaxZIPEvBbyLAKXWOn", "Pizzica Di Cosimino", "Canzoniere Grecanico Salentino"], ["1KZ9A1eEny6ACg6zvpg0x9", "Marcia nuziale", "Felix Mendelssohn"]],
+  titano: [["0PdPirK6TlgnZ8jhmMlCCc", "Blue Danube Waltz", "Johann Strauss II"], ["6pWgRkpqVfxnj3WuIcJ7WP", "Cornfield Chase", "Hans Zimmer"]],
+  west: [["2IJJszwGK4NWmh3bNK6CPD", "The Good, The Bad and The Ugly - Il Buono, Il Brutto, Il Cattivo (Titles)", "Ennio Morricone"], ["2MzaSLi8iFWQQ7fBE3rvDe", "The Ecstasy of Gold", "Ennio Morricone"]],
+  pompei: [["0DENhwLXDNvKf9g1oe85Ue", "Now We Are Free (From \"Gladiator\")", "Hans Zimmer, Lisa Gerrard"], ["2NavulFzepEmVF1yJfKPW5", "Pini di Roma, P. 141: IV. I pini della Via Appia", "Ottorino Respighi"]],
+  tortuga: [["5Su5ILFp6U83cnIXwfmlC5", "Drunken Sailor", "The Irish Rovers"], ["78Qu79hn1TFAO3unnh4oHw", "He's a Pirate - Epic Version", "Samuel Kim"]],
+  venezia: [["0VdVbXAH9HOTWfnuJGhSlV", "Le quattro stagioni, “L’inverno”: I. Allegro non molto", "Antonio Vivaldi, La Serenissima"], ["31phRRDd6MwLhE88ZXt8hn", "Sonata \"La Follia\" Op. 1 n. 12 RV 63", "Antonio Vivaldi, Jordi Savall"]],
+  rimini: [["3oQhgsBwOGaxr5dWKAim7Y", "Vamos a la Playa", "Righeira"], ["2tHiQoEBpbwpoPJQ435LJ8", "Easy Lady", "Ivana Spagna"]],
+  castello: [["4yaMIPhBkF1w6o9nnHiz0W", "Vampire Hunters (From \"Bram Stoker's Dracula\" Soundtrack)", "Wojciech Kilar"], ["4mR9V5yN1hwrrPOw24yrqC", "Toccata and Fugue in D Minor, BWV 565", "Johann Sebastian Bach, Marie-Claire Alain"]],
+  berlino: [["1YQWosTIljIvxAgHWTp7KP", "Take Five", "The Dave Brubeck Quartet"], ["6ioSGQa5gdiNnxBvGQfdeK", "Générique", "Miles Davis"]],
+  dolcevita: [["400Jj2qUoBiLTg6yqj3NPw", "La Dolce Vita (Theme) / In Via Veneto", "Nino Rota"], ["78S6eDInqq09P7PvNjZg3f", "Guarda che luna", "Fred Buscaglione"]],
+  luxor: [["4LMlQgr9SZ6BqFDk2xFp7b", "Verdi: Aida, Act 2: Marcia Trionfale", "Giuseppe Verdi, Zubin Mehta"], ["1vgInU9qUZYSW0VT9TJuT6", "Samson et Dalila, Op. 47: Bacchanale", "Camille Saint-Saëns, Leonard Bernstein"]],
+  firenze: [["0pxfnSwsHVEmX92nSiXOUN", "Quant' è bella giovinezza", "Armando Trovajoli"], ["63OhqTl2anX4pkEf9jRTS5", "Lamento di Tristano e Rotta", "Ensemble Renaissance"]],
+  olimpo: [["7sDR8ZqnDovR5xtsjSdV1u", "Jupiter - The Bringer of Jollity", "Gustav Holst, London Symphony Orchestra"], ["0omO1LzRyp0eFZyoghbvbY", "La Walchiria: La Cavalcata delle Walchirie, WWV 86b, IRW 52", "Richard Wagner"]],
+  circo: [["0xRfmtjliz9HxgAq9szxkA", "Entrance of the Gladiators", "Julius Fučík, Cincinnati Pops Orchestra"], ["5WZe8HcgthPo4zUHB1Z5ZC", "Masquerade-Suite: Waltz", "Aram Khachaturian"]],
+  vigilanti: [["7o9BBuyw5HYk871cOJBgem", "The Avengers", "Alan Silvestri"], ["1wdoaja3ueHHvzobn2jE2n", "Why so Serious?", "Hans Zimmer, James Newton Howard"]],
+  arcanta: [["1nqRcEQRT5eXKHqkgmtSOR", "L’apprendista stregone - Prima parte", "Paul Dukas, Sir Georg Solti"], ["0vHM2nOMZPT7JalqYEzOzK", "Una notte sul Monte Calvo", "Modest Mussorgsky"]],
+  canto: [["78k57V2uo6Sm72j1H7Ih14", "Puccini: Gianni Schicchi: \"O mio babbino caro\" (Lauretta)", "Giacomo Puccini, Maria Callas"], ["6eGeorTcjri43QnoDoAJ4U", "Liszt: Dante Symphony, S. 109: I. Inferno", "Franz Liszt, Kurt Masur"]],
+  giuramento: [["644es5aYPJghtZLjM1rmSP", "Concerning Hobbits", "Howard Shore"], ["6HYCOHzY2xR4W2dOokH3ed", "The Bridge of Khazad Dum", "Howard Shore"]],
+  inverno: [["6QfYhZpQNnnUlTurdUN6bn", "A Narnian Lullaby & Coronation (From \"The Chronicles of Narnia\")", "Harry Gregson-Williams"], ["7iHKfYLLT1bjZUXO4IC61S", "The Nutcracker, Op. 71: Dance of the Sugar-Plum Fairy", "Pyotr Ilyich Tchaikovsky"]],
+  incantesimo: [["1n8NKQRg8LVHy7oUhUgbFF", "Hedwig's Theme", "John Williams"], ["1woL1W9wp2tKz9cFyc4NUm", "Double Trouble", "John Williams"]]
+};
+const MU = { on: false, ctl: null, id: "", want: "", api: null, bad: false, prev: false };
+const muUrl = t => "https://open.spotify.com/track/" + t[0];
+const muLab = (k, n) => n < 2 ? "Prima di iniziare" : k ? "Dopo il delitto" : "A tavola";
+/* i brani giusti per la pagina in cui siamo */
+function muCtx() {
+  if (cur === "home") return { k: "home", t: "Prima di scegliere una storia", l: BRANI.home, now: 0 };
+  const c = cur === "storia" ? CASI.find(x => x.id === arg) || C() : C(), l = BRANI[c.id] || BRANI.home;
+  let now = 0;
+  if (cur === "serata") { const d = c.steps.findIndex(s => s.k === "delitto"); if (d >= 0 && S.step >= d) now = 1; }
+  return { k: c.id, t: "«" + c.title + "»", l, now: Math.min(now, l.length - 1) };
+}
+const NOTE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l10-2v11.5"/><ellipse cx="6.6" cy="17.5" rx="2.4" ry="2"/><ellipse cx="16.6" cy="15.5" rx="2.4" ry="2"/></svg>';
+function muRow(t, k, n, now) {
+  return `<li class="murow ${now ? "now" : ""}"><button data-a="mu-pick" data-id="${t[0]}" aria-pressed="${MU.want === t[0]}"><small>${muLab(k, n)}${now && n > 1 && cur === "serata" ? ", adesso" : ""}</small><b>${esc(t[1])}</b><span>${esc(t[2])}</span></button><a href="${muUrl(t)}" target="_blank" rel="noopener" aria-label="Apri «${esc(t[1])}» in Spotify">Apri in Spotify</a></li>`;
+}
+const muList = x => `<ul class="mulist">${x.l.map((t, k) => muRow(t, k, x.l.length, k === x.now)).join("")}</ul>`;
+/* riquadro dentro la scheda di una storia e nella serata */
+const muTile = () => `<div class="tile mutile"><h3>${NOTE}Musica</h3>${muList(muCtx())}</div>`;
+function muSync() {
+  const p = document.getElementById("mup"), b = document.getElementById("musb"); if (!p || !b) return;
+  b.classList.toggle("on", MU.on); b.setAttribute("aria-expanded", !p.hidden);
+  document.querySelectorAll('[data-a="mu-pick"]').forEach(x => x.setAttribute("aria-pressed", x.dataset.id === MU.want));
+  if (p.hidden) return;
+  const x = muCtx(); if (p.dataset.k !== x.k + x.now) { p.dataset.k = x.k + x.now; p.querySelector("#mu-t").textContent = x.t; p.querySelector("#mu-l").innerHTML = muList(x); }
+  p.querySelector("#mu-n").textContent = MU.bad ? "Qui il lettore di Spotify non si carica: aprite il brano con «Apri in Spotify»."
+    : MU.prev ? "State ascoltando l'anteprima di 30 secondi. Per il brano intero toccate «Apri in Spotify»."
+    : "Premete ▶ nel lettore. Dal telefono si sente un'anteprima: il brano intero parte con «Apri in Spotify».";
+}
+function muOpen(id) {
+  const p = document.getElementById("mup"), x = muCtx();
+  p.hidden = false; delete p.dataset.k;
+  MU.want = id || MU.want || x.l[x.now][0];
+  muLoad(); muSync();
+  requestAnimationFrame(() => p.classList.add("in"));
+}
+/* chiudere il pannello non ferma la musica: il lettore resta nella pagina */
+function muClose() { const p = document.getElementById("mup"); if (p.hidden) return; const f = p.contains(document.activeElement); p.classList.remove("in"); p.hidden = true; muSync(); if (f) document.getElementById("musb").focus({ preventScroll: true }); }
+function muLoad() {
+  if (MU.id === MU.want || MU.bad) return;
+  if (MU.ctl) { MU.id = MU.want; MU.prev = MU.on = false; MU.ctl.loadEntity("spotify:track:" + MU.want); return; }
+  if (MU.api) return;
+  MU.api = document.createElement("script"); MU.api.src = "https://open.spotify.com/embed/iframe-api/v1"; MU.api.async = true;
+  const fail = () => { if (!MU.ctl) { MU.bad = true; document.getElementById("mu-box").hidden = true; muSync(); } };
+  MU.api.onerror = fail; setTimeout(fail, 9000);
+  window.onSpotifyIframeApiReady = A => {
+    const el = document.getElementById("mu-em"); if (!el) return;
+    MU.id = MU.want;
+    A.createController(el, { uri: "spotify:track:" + MU.want, width: "100%", height: 152 }, ctl => {
+      MU.ctl = ctl; MU.bad = false; document.getElementById("mu-box").hidden = false;
+      ctl.addListener("playback_update", e => { const d = e.data || {}, on = !d.isPaused, pv = d.duration > 0 && d.duration < 31000; if (on !== MU.on || pv !== MU.prev) { MU.on = on; MU.prev = pv; if (AU.ctx) auApply(); muSync(); } });
+      if (MU.id !== MU.want) muLoad(); muSync();
+    });
+  };
+  document.head.append(MU.api);
+}
+
 /* ---------- suono: un solo motore per tutto il sito ----------
-   Tutto è sintetizzato dal vivo con la Web Audio API: musiche, atmosfere ed effetti sono originali,
-   non c'è nessun file da scaricare. Tre canali indipendenti (musica, effetti, atmosfere) confluiscono
-   in un volume generale che ha sempre l'ultima parola. Nuove tracce: una voce in TH; nuove atmosfere:
+   Atmosfere ed effetti sono sintetizzati dal vivo con la Web Audio API,
+   non c'è nessun file da scaricare. Due canali indipendenti (effetti, atmosfere) confluiscono
+   in un volume generale che ha sempre l'ultima parola. La musica è a parte, vedi BRANI. Nuove atmosfere:
    una voce in AMBL e AMB; nuovi effetti: una funzione in SFX. */
-const AU = { ctx: null, M: null, bus: {}, mus: null, amb: null, live: new Set(), timers: new Set(), cache: new Map(), over: null, view: null, ready: false };
+const AU = { ctx: null, M: null, bus: {}, amb: null, live: new Set(), timers: new Set(), cache: new Map(), over: null, view: null, ready: false };
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 const auOn = () => !!(P.snd && P.snd.on && AU.ctx && AU.ctx.state === "running");
 function ramp(p, v, sec, at) { const t = at || AU.ctx.currentTime; try { p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + Math.max(.01, sec)); } catch (e) {} }
@@ -2461,7 +2556,7 @@ function auInit() {
   const comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 12; comp.ratio.value = 3.5; comp.attack.value = .01; comp.release.value = .3; comp.connect(c.destination);
   AU.M = c.createGain(); AU.M.gain.value = 0; AU.M.connect(comp);
   const rev = c.createConvolver(); rev.buffer = irBuf(3.4, 2.6); const rg = c.createGain(); rg.gain.value = .8; rev.connect(rg); rg.connect(AU.M);
-  [["mus", .5], ["sfx", .45], ["amb", .12]].forEach(([k, send]) => { const g = c.createGain(); g.gain.value = 0; g.connect(AU.M); const s = c.createGain(); s.gain.value = send; g.connect(s); s.connect(rev); AU.bus[k] = g; });
+  [["sfx", .45], ["amb", .12]].forEach(([k, send]) => { const g = c.createGain(); g.gain.value = 0; g.connect(AU.M); const s = c.createGain(); s.gain.value = send; g.connect(s); s.connect(rev); AU.bus[k] = g; });
   AU.ready = true;
   if (c.state !== "running") c.resume().then(auSync).catch(() => {});
   auApply(); auSync();
@@ -2477,13 +2572,12 @@ function auApply() {
   if (!AU.ctx) return;
   const s = P.snd, f = .25;
   ramp(AU.M.gain, s.on ? s.vol : 0, s.on ? .6 : .06);
-  ramp(AU.bus.mus.gain, s.mus ? s.musV * .7 : 0, f);
   ramp(AU.bus.sfx.gain, s.sfx ? s.sfxV * .9 : 0, f);
-  ramp(AU.bus.amb.gain, s.amb ? s.ambV * .7 : 0, f);
+  ramp(AU.bus.amb.gain, s.amb ? s.ambV * (MU.on ? .3 : .7) : 0, f);
   if (!s.sfx || !s.on) auStopSfx();
   if (!s.on) { auStopAll(.06); if (SIL) SIL.pause(); setTimeout(() => { if (!P.snd.on && AU.ctx && AU.ctx.state === "running") AU.ctx.suspend(); }, 160); }
 }
-function auStopAll(f) { if (AU.pend) { clearTimeout(AU.pend.tm); AU.pend = null; } if (AU.prev) { clearTimeout(AU.prevT); AU.prev = null; } if (AU.mus) { AU.mus.stop(f); AU.mus = null; } if (AU.amb) { AU.amb.stop(f); AU.amb = null; } auStopSfx(); auClearLater(); }
+function auStopAll(f) { if (AU.amb) { AU.amb.stop(f); AU.amb = null; } auStopSfx(); auClearLater(); }
 
 /* --- scene sonore: cosa suona dove ---
    view = la pagina; over = un'introduzione o una cinematica che si apre sopra la pagina */
@@ -2492,41 +2586,18 @@ function auOver(o) { AU.over = o; auSync(); }
 function auSync() {
   if (!AU.ctx || !P.snd.on) return;
   if (AU.ctx.state !== "running") { AU.ctx.resume().then(() => { if (AU.ctx.state === "running") auSync(); }).catch(() => {}); return; }
-  const sc = AU.over || AU.view || { m: null }, pv = AU.prev;
-  const mid = P.snd.mus ? (pv ? pv.m : sc.m) : null, aid = P.snd.amb ? (sc.a === undefined ? sc.m : sc.a) : null;
-  musTo(mid, pv ? 1 : sc.i || 0);
+  const sc = AU.over || AU.view || {};
+  const aid = P.snd.amb ? sc.a : null;
   const ak = aid && AMB[aid] && AMB[aid].length ? aid : null;
   if (!ak) { if (AU.amb) { AU.amb.stop(2); AU.amb = null; } }
   else if (!AU.amb || AU.amb.id !== ak) { if (AU.amb) AU.amb.stop(2.6); AU.amb = ambStart(ak); }
 }
-/* mai due musiche insieme: la traccia in corso sfuma, poi entra la nuova */
-function musTo(id, i) {
-  if (AU.pend && AU.pend.id !== id) { clearTimeout(AU.pend.tm); AU.pend = null; }
-  if (!id) { if (AU.mus) { AU.mus.stop(1.2); AU.mus = null; } return; }
-  if (AU.mus && AU.mus.id === id) { AU.mus.level(i); return; }
-  if (AU.pend) { AU.pend.i = i; return; }
-  if (!AU.mus) { AU.mus = musStart(id, i); return; }
-  AU.mus.stop(.85); AU.mus = null;
-  AU.pend = { id, i, tm: setTimeout(() => { const p = AU.pend; AU.pend = null; if (!p || !auOn() || !P.snd.mus || AU.mus) return; AU.mus = musStart(p.id, p.i, 1.8); }, 900) };
-}
-/* musica della homepage: cinque atmosfere a scelta, salvate nelle preferenze */
-const HMUS = [["greg", "h_greg", "Gregoriano", "Cori monastici e voci lontane: mistero e ritualità."], ["epic", "h_epic", "Epica", "Archi, corni e tamburi: grandezza fantasy."], ["magic", "home", "Magica", "Celesta, arpe e cori leggeri: l'incanto del libro."], ["lofi", "h_lofi", "Lo-fi", "Accordi morbidi e ritmo leggero: relax."], ["class", "h_class", "Classica", "Pianoforte e archi: eleganza senza tempo."]];
-const homeTrack = () => (HMUS.find(h => h[0] === P.homeMus) || HMUS[2])[1];
-function auPrev(k) {
-  clearTimeout(AU.prevT);
-  if (!k || (AU.prev && AU.prev.k === k)) { AU.prev = null; auSync(); setSync(); return true; }
-  if (!auOn() || !P.snd.mus) return false;
-  AU.prev = { k, m: (HMUS.find(h => h[0] === k) || HMUS[2])[1] };
-  AU.prevT = setTimeout(() => { AU.prev = null; auSync(); setSync(); }, 16000);
-  auSync(); setSync(); return true;
-}
 function auPage(cur, c, arg) {
   if (cur !== "home") homeP = -1;
-  const st = cur === "storia" ? (CASI.find(x => x.id === arg) || c) : c;
-  if (cur === "home") return auView({ m: homeTrack(), i: 1, a: "home" });
-  if (cur === "storia") return auView({ m: st.id, i: 1 });
-  if (cur === "serata") { const s = st.steps[Math.min(S.step, st.steps.length - 1)]; return auView({ m: st.id, i: s && s.k === "soluzione" && S.revealed ? 1 : 0 }); }
-  return auView({ m: "lobby", i: 0, a: null });
+  if (cur === "home") return auView({ a: "home" });
+  if (cur === "storia") return auView({ a: (CASI.find(x => x.id === arg) || c).id });
+  if (cur === "serata") return auView({ a: c.id });
+  return auView({ a: null });
 }
 
 /* --- materiali: rumori e timbri calcolati una volta e riusati --- */
@@ -2620,139 +2691,9 @@ function drum(kind, t, v, dest) {
   if (kind === "frame") { const g = nGain(0, dest), o = nOsc("sine", 150, t, .5, g); o.frequency.exponentialRampToValueAtTime(90, t + .2); envAD(g, t, .004, v * .7, .35); const ng = nGain(0, dest); nNoise(t, .1, "pink", nFilt("bandpass", 900, 1.2, ng)); envAD(ng, t, .002, v * .3, .06); return; }
 }
 
-/* --- temi musicali: ogni storia ha il suo ---
-   root (nota MIDI), mode (scala), prog (gradi degli accordi), pad/lead (timbri), arp (arpeggio),
-   perc (percussioni per ottavo), meter (ottavi per battuta), motif (frase ricorrente) */
-const MD = { ion: [0, 2, 4, 5, 7, 9, 11], dor: [0, 2, 3, 5, 7, 9, 10], phr: [0, 1, 3, 5, 7, 8, 10], lyd: [0, 2, 4, 6, 7, 9, 11], mix: [0, 2, 4, 5, 7, 9, 10], aeo: [0, 2, 3, 5, 7, 8, 10], hmin: [0, 2, 3, 5, 7, 8, 11], hij: [0, 1, 4, 5, 7, 8, 10] };
-const TH = {
-  home: { root: 62, mode: "lyd", bpm: 62, prog: [0, 4, 5, 3], bars: 2, pad: "strings", choir: 1, lead: "celesta", arp: [0, 1, 2, 4, 2, 1, 3, 2], dens: .7, bass: 1 },
-  h_greg: { root: 50, mode: "dor", bpm: 76, chant: 1 },
-  h_epic: { root: 50, mode: "aeo", bpm: 84, prog: [0, 5, 2, 6], bars: 2, pad: "strings", choir: 1, lead: "horn", dens: .32, bass: 1, ost: [0, 0, 7, 0, 0, 7, 0, 12], perc: { 0: "taiko", 4: "taiko", 6: "frame" }, cym: 1, pl: .45, motif: [0, 2, 4, 3, 4, 2] },
-  h_lofi: { root: 53, mode: "dor", bpm: 74, prog: [0, 3, 1, 4], bars: 1, sev: 1, pad: null, epc: 1, lead: "rhodes", dens: .3, bass: 1, swing: 1, vinyl: 1, lp: 3600, pl: .6, perc: { 0: ["kick", "hat"], 1: "hat", 2: ["snare", "hat"], 3: "hat", 4: "hat", 5: ["kick", "hat"], 6: ["snare", "hat"], 7: "hat" } },
-  h_class: { root: 60, mode: "ion", bpm: 74, prog: [0, 5, 3, 4, 0, 3, 4, 0], bars: 1, pad: "strings", padV: .025, lead: "piano", dens: .55, alb: 1, motif: [4, 3, 2, 3, 4, 4, 4] },
-  lobby: { root: 62, mode: "lyd", bpm: 54, prog: [0, 3, 5, 4], bars: 4, pad: "warm", cap: 0 },
-  canto: { root: 57, mode: "hmin", bpm: 56, prog: [0, 5, 3, 4], bars: 2, pad: "strings", choir: 1, lead: "piano", dens: .55, bass: 1, motif: [4, 3, 2, 1, 2] },
-  giuramento: { root: 50, mode: "dor", bpm: 70, prog: [0, 6, 5, 6], bars: 2, pad: "strings", choir: 1, lead: "horn", dens: .35, bass: 1, perc: { 0: "taiko", 4: "taiko", 6: "frame" }, motif: [0, 2, 4, 3, 2] },
-  inverno: { root: 64, mode: "lyd", bpm: 60, prog: [0, 3, 5, 4], bars: 2, pad: "glass", choir: 1, lead: "celesta", arp: [0, 2, 4, 2, 5, 4, 2, 1], dens: .8, bass: 0, motif: [4, 5, 6, 4] },
-  incantesimo: { root: 55, mode: "hmin", bpm: 64, prog: [0, 5, 3, 4], bars: 2, pad: "strings", choir: 1, lead: "celesta", arp: [0, 2, 4, 6, 4, 2, 1, 2], dens: .8, bass: 1, motif: [0, 4, 5, 4, 1] },
-  nando: { root: 60, mode: "ion", bpm: 92, prog: [0, 3, 4, 0], bars: 1, pad: "warm", lead: "pluck", dens: .55, bass: 1, perc: { 2: "brush", 6: "brush" } },
-  villa: { root: 60, mode: "dor", bpm: 82, prog: [1, 4, 0, 5], bars: 1, sev: 1, pad: "warm", lead: "piano", dens: .45, bass: 1, perc: { 2: "brush", 6: "brush" }, swing: 1 },
-  porto: { root: 65, mode: "ion", bpm: 88, prog: [0, 5, 1, 4], bars: 1, sev: 1, pad: "warm", lead: "flute", dens: .4, bass: 1, perc: { 2: "brush", 6: "brush" } },
-  rifugio: { root: 67, mode: "ion", bpm: 66, prog: [0, 3, 0, 4], bars: 2, pad: "warm", lead: "celesta", arp: [0, 1, 2, 1, 3, 2, 1, 2], dens: .6, bass: 1, perc: { 0: "tamb" } },
-  lune: { root: 62, mode: "dor", bpm: 60, prog: [0, 3, 6, 4], bars: 2, pad: "choir", lead: "harp", arp: [0, 1, 2, 3, 4, 3, 2, 1], dens: .7, bass: 1 },
-  nozze: { root: 57, mode: "hmin", bpm: 100, prog: [0, 3, 4, 0], bars: 1, pad: "warm", lead: "lute", arp: [0, 2, 1, 2, 0, 2, 1, 2], dens: .6, bass: 1, perc: { 0: "frame", 3: "tamb", 6: "tamb" }, meter: 6 },
-  titano: { root: 48, mode: "lyd", bpm: 58, prog: [0, 1, 0, 4], bars: 4, pad: "glass", lead: "bell", dens: .25, bass: 1, pulse: 1 },
-  west: { root: 52, mode: "aeo", mel: [0, 3, 5, 7, 10], bpm: 74, prog: [0, 6, 5, 4], bars: 2, pad: "warm", lead: "lute", dens: .45, bass: 1, perc: { 0: "frame" } },
-  pompei: { root: 50, mode: "phr", bpm: 62, prog: [0, 1, 0, 6], bars: 2, pad: "warm", lead: "reed", dens: .4, bass: 1, perc: { 0: "frame", 5: "frame" } },
-  tortuga: { root: 50, mode: "aeo", bpm: 108, prog: [0, 6, 5, 4], bars: 1, pad: "strings", lead: "flute", dens: .5, bass: 1, perc: { 0: "taiko", 3: "frame" }, meter: 6 },
-  venezia: { root: 62, mode: "aeo", bpm: 86, prog: [0, 3, 6, 2, 5, 1, 4, 0], bars: 1, pad: "strings", lead: "harpsi", arp: [0, 1, 2, 1, 0, 1, 2, 1], dens: .9, bass: 1 },
-  rimini: { root: 57, mode: "aeo", bpm: 112, prog: [0, 5, 2, 6], bars: 1, pad: "glass", lead: "bell", dens: .3, bass: 1, pulse: 1, perc: { 0: "kick", 2: "hat", 4: "kick", 6: "hat" } },
-  castello: { root: 50, mode: "hmin", bpm: 52, prog: [0, 5, 3, 4], bars: 2, pad: "organ", choir: 1, lead: "piano", dens: .3, bass: 1, motif: [0, 1, 0, -1, 0] },
-  berlino: { root: 52, mode: "aeo", bpm: 70, prog: [0, 3, 0, 4], bars: 2, sev: 1, pad: "strings", lead: "piano", dens: .3, bass: 1, walk: 1, perc: { 2: "brush", 6: "brush" } },
-  dolcevita: { root: 60, mode: "dor", bpm: 78, prog: [0, 3, 1, 4], bars: 1, sev: 1, pad: "warm", lead: "reed", dens: .4, bass: 1, walk: 1, perc: { 2: "brush", 6: "brush" }, swing: 1 },
-  luxor: { root: 52, mode: "hij", bpm: 64, prog: [0, 1, 0, 6], bars: 2, pad: "warm", lead: "reed", dens: .45, bass: 1, perc: { 0: "frame", 3: "frame", 6: "frame" } },
-  firenze: { root: 55, mode: "dor", bpm: 70, prog: [0, 6, 3, 4], bars: 2, pad: "warm", lead: "lute", arp: [0, 2, 1, 2, 0, 3, 2, 1], dens: .6, bass: 1 },
-  olimpo: { root: 60, mode: "lyd", bpm: 58, prog: [0, 1, 4, 0], bars: 2, pad: "choir", lead: "harp", arp: [0, 2, 4, 6, 4, 2, 1, 2], dens: .7, bass: 1 },
-  circo: { root: 58, mode: "hmin", bpm: 132, prog: [0, 3, 4, 0], bars: 2, pad: "warm", lead: "celesta", dens: .55, bass: 1, meter: 6, waltz: 1 },
-  vigilanti: { root: 50, mode: "aeo", bpm: 92, prog: [0, 5, 2, 6], bars: 2, pad: "glass", lead: "horn", dens: .3, bass: 1, pulse: 1, perc: { 0: "taiko", 4: "kick", 6: "hat" } },
-  arcanta: { root: 59, mode: "hmin", bpm: 64, prog: [0, 5, 3, 4], bars: 2, pad: "strings", choir: 1, lead: "celesta", arp: [0, 2, 4, 2, 6, 4, 2, 1], dens: .75, bass: 1 }
-};
-function degM(T, d) { const m = MD[T.mode], o = Math.floor(d / 7); return T.root + m[((d % 7) + 7) % 7] + 12 * o; }
-function musStart(id, int, fin) {
-  const T = TH[id] || TH.home, c = AU.ctx, out = nGain(0, AU.bus.mus); ramp(out.gain, 1, fin || 3);
-  const into = T.lp ? nFilt("lowpass", T.lp, .5, out) : out;
-  const lay = {}; ["pad", "lead", "bass", "perc"].forEach(k => lay[k] = nGain(0, into));
-  const inst = { id, int: -1, stopped: false, tm: [] };
-  inst.level = n => { n = T.cap !== undefined ? Math.min(n, T.cap) : n; if (n === inst.int) return; inst.int = n; ramp(lay.pad.gain, n >= 2 ? .9 : .75, 2.5); ramp(lay.lead.gain, n >= 2 ? .85 : n === 1 ? .55 : 0, 3); ramp(lay.bass.gain, n >= 1 ? .7 : .3, 3); ramp(lay.perc.gain, n >= 2 ? .7 : n === 1 ? (T.pl || .22) : 0, 3); };
-  if (T.vinyl) { inst.vin = nNoise(c.currentTime, 0, "pink", nFilt("highpass", 3200, .5, nGain(.018, into))); const crack = () => { if (inst.stopped) return; if (c.state === "running") { const tt = c.currentTime + .02, g = nGain(0, into); nNoise(tt, .02, "white", nFilt("highpass", 2500, .7, g)); envAD(g, tt, .001, .03 + Math.random() * .05, .008); } inst.tm.push(setTimeout(crack, 70 + Math.random() * 380)); }; crack(); }
-  if (T.chant) return chantStart(T, inst, lay, out);
-  inst.level(int);
-  const meter = T.meter || 8, stepD = 60 / T.bpm / 2, chordSteps = meter * (T.bars || 2);
-  let next = c.currentTime + .2, step = 0, ci = 0, chord = null, last = degM(T, 7 + 4);
-  const doStep = (t, s) => {
-    const inBar = s % meter, inChord = s % chordSteps, phrase = Math.floor(s / (meter * 4)) % 4;
-    if (inChord === 0) {
-      const d = T.prog[ci % T.prog.length]; ci++;
-      chord = [0, 2, 4].concat(T.sev ? [6] : []).map(k => d + k);
-      if (T.pad) chord.forEach((dg, j) => padVoice(t, mtof(degM(T, dg) + 12), chordSteps * stepD, T.padV || .05, lay.pad, T.pad, (j - 1) * .35));
-      if (T.epc) chord.forEach((dg, j) => play("rhodes", t + j * .012, mtof(degM(T, dg) + 12), .13, lay.pad, chordSteps * stepD * .9, (j - 1.5) * .25));
-      if (T.cym && ci % 4 === 1 && inst.int >= 1) drum("cym", t, .6, lay.perc);
-      if (T.choir && T.pad !== "choir") padVoice(t, mtof(degM(T, chord[2]) + 12), chordSteps * stepD, .035, lay.pad, "choir", .2);
-      if (T.motif && ci % 4 === 1 && inst.int >= 1) T.motif.forEach((dg, j) => play(T.lead === "horn" ? "horn" : T.lead, t + j * stepD * 2, mtof(degM(T, 7 + dg) + (T.lead === "celesta" ? 12 : 0)), .22, lay.lead, stepD * 1.8));
-    }
-    const r = degM(T, chord[0]) - 12;
-    if (T.epc && inBar === 5) chord.slice(1).forEach((dg, j) => play("rhodes", t + j * .01, mtof(degM(T, dg) + 12), .07, lay.pad, stepD * 1.5));
-    if (T.ost) { const o = T.ost[s % T.ost.length]; play("stac", t, mtof(r + o), inBar === 0 ? .16 : .11, lay.bass); }
-    if (T.alb) { const k = [0, 2, 1, 2][inBar % 4]; play("piano", t, mtof(degM(T, chord[k]) - 12), inBar % 4 === 0 ? .17 : .12, lay.bass); }
-    if (T.bass) {
-      if (T.pulse && inBar % 2 === 0) play("bass", t, mtof(r), .34, lay.bass, stepD * .9);
-      else if (T.walk && inBar % 2 === 0) play("bass", t, mtof(degM(T, chord[(inBar / 2) % chord.length]) - 12), .3, lay.bass, stepD * 1.8);
-      else if (T.waltz && inBar === 0) play("bass", t, mtof(r), .34, lay.bass, stepD * 1.6);
-      else if (T.waltz && (inBar === 2 || inBar === 4)) play("pluck", t, mtof(degM(T, chord[1])), .12, lay.bass);
-      else if (!T.pulse && !T.walk && !T.waltz && inBar === 0) play("bass", t, mtof(r), .32, lay.bass, stepD * meter * .9);
-    }
-    if (T.perc && T.perc[inBar]) [].concat(T.perc[inBar]).forEach(k => drum(k, t, .5, lay.perc));
-    if (!T.lead || inst.int < 1 || (T.motif && ci % 4 === 1)) return;
-    if (phrase === 3 && inBar >= meter / 2 && Math.random() < .7) return;
-    const L = T.lead, oct = L === "celesta" || L === "bell" ? 24 : L === "horn" || L === "reed" ? 0 : 12;
-    if (T.arp) {
-      const idx = T.arp[s % T.arp.length]; if (Math.random() > T.dens + (inBar === 0 ? .2 : 0)) return;
-      const dg = chord[0] + [0, 2, 4, 6, 7, 9, 11][idx % 7]; play(L, t, mtof(degM(T, dg) + oct), .16 + (inBar === 0 ? .06 : 0), lay.lead, null, (Math.random() - .5) * .5);
-      return;
-    }
-    const strong = inBar === 0 ? .75 : inBar % 2 === 0 ? .42 : .14;
-    if (Math.random() > strong * T.dens * 1.6) return;
-    const sc = T.mel ? T.mel.map(x => T.root + x) : MD[T.mode].map(x => T.root + x), pool = [];
-    for (let o = 0; o < 3; o++) sc.forEach(x => { const n = x + 12 * o + (oct ? 0 : 0); if (n >= T.root + 7 && n <= T.root + 28) pool.push(n); });
-    const near = pool.filter(n => Math.abs(n - last) <= 5 && n !== last), chordT = near.filter(n => chord.some(dg => (degM(T, dg) - n) % 12 === 0));
-    const pick = (inBar === 0 && chordT.length ? chordT : near.length ? near : pool);
-    last = pick[Math.floor(Math.random() * pick.length)];
-    const len = L === "flute" || L === "reed" || L === "horn" ? stepD * (inBar === 0 ? 3 : 1.6) : null;
-    play(L, t, mtof(last + oct), L === "horn" ? .14 : .2, lay.lead, len, (Math.random() - .5) * .4);
-  };
-  const tick = () => { if (inst.stopped || c.state !== "running") return; while (next < c.currentTime + .5) { doStep(next, step); const sw = T.swing ? (step % 2 ? .78 : 1.22) : 1; next += stepD * sw; step++; } };
-  const iv = setInterval(tick, 120); tick();
-  inst.stop = f => { if (inst.stopped) return; inst.stopped = true; clearInterval(iv); musEnd(inst, out, f); };
-  return inst;
-}
-function musEnd(inst, out, f) { inst.tm.forEach(clearTimeout); ramp(out.gain, 0, f || 1.5); setTimeout(() => { try { if (inst.vin) inst.vin.stop(); out.disconnect(); } catch (e) {} }, ((f || 1.5) + 3.5) * 1000); }
-/* canto gregoriano: frasi originali in modo dorico, voce maschile all'unisono, a volte in organum alla quinta */
-const CHANT = [
-  [[0, 2], [1, 1], [2, 2], [3, 1], [4, 3], [3, 1], [4, 1], [5, 2], [4, 2], [3, 1], [2, 1], [1, 2], [0, 4]],
-  [[4, 2], [4, 1], [5, 1], [6, 2], [5, 1], [4, 2], [3, 1], [4, 1], [2, 2], [1, 1], [0, 1], [1, 2], [0, 4]],
-  [[2, 1], [3, 1], [4, 2], [4, 1], [3, 1], [5, 2], [4, 1], [3, 1], [2, 2], [3, 1], [2, 1], [1, 2], [0, 4]],
-  [[0, 1], [2, 1], [3, 2], [4, 2], [5, 1], [4, 1], [6, 2], [5, 1], [4, 1], [3, 2], [2, 1], [1, 1], [0, 4]]
-];
-function chantLine(T, t, notes, stepD, v, dest, shift, pan) {
-  const c = AU.ctx, g = nGain(0, nPan(pan || 0, dest)), form = nGain(1);
-  [[620, 8, 1], [1050, 9, .5], [2550, 11, .2]].forEach(([fr, q, a]) => form.connect(nFilt("bandpass", fr, q, nGain(a * 2.6, g))));
-  form.connect(nFilt("lowpass", 700, .7, nGain(.3, g)));
-  const total = notes.reduce((a, n) => a + n[1], 0) * stepD;
-  const os = [-9, 0, 8].map((dt, i) => { const o = c.createOscillator(); o.type = "sawtooth"; o.detune.value = dt; o.connect(form); o.start(t); o.stop(t + total + 1.4); nOsc("sine", 4.6 + i * .45, t, total + 1.4, nGain(6, o.detune)); return o; });
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .3);
-  let tt = t;
-  notes.forEach(([dg, len], j) => { const f = mtof(degM(T, dg) + shift); os.forEach(o => { if (j === 0) o.frequency.setValueAtTime(f, t); else o.frequency.setTargetAtTime(f, tt, .04); }); if (j > 0) { g.gain.setTargetAtTime(v * .7, tt - .05, .025); g.gain.setTargetAtTime(v, tt + .04, .06); } tt += len * stepD; });
-  g.gain.setTargetAtTime(0, t + total - .15, .3);
-  return total;
-}
-function chantStart(T, inst, lay, out) {
-  const c = AU.ctx, stepD = 60 / T.bpm / 2; let next = c.currentTime + .4, n = 0;
-  const tick = () => {
-    if (inst.stopped || c.state !== "running" || next > c.currentTime + 1.2) return;
-    const ph = CHANT[n % CHANT.length], dur = ph.reduce((a, x) => a + x[1], 0) * stepD;
-    chantLine(T, next, ph, stepD, .2, lay.pad, 0, -.1);
-    chantLine(T, next + .02, ph, stepD, .12, lay.pad, 0, .15);
-    if (n % 2 === 1) chantLine(T, next, ph, stepD, .1, lay.pad, -7, 0);
-    padVoice(next, mtof(T.root - 12), dur + 1, .03, lay.bass, "choir", 0);
-    if (n % 3 === 2) padVoice(next + 1.5, mtof(T.root + 24), dur - 1, .012, lay.lead, "choir", .3);
-    next += dur + stepD * 4; n++;
-  };
-  const iv = setInterval(tick, 200); tick();
-  inst.level = k => { if (k === inst.int) return; inst.int = k; ramp(lay.pad.gain, .85, 2); ramp(lay.bass.gain, .7, 2); ramp(lay.lead.gain, k >= 1 ? .8 : .3, 2); };
-  inst.level(1);
-  inst.stop = f => { if (inst.stopped) return; inst.stopped = true; clearInterval(iv); musEnd(inst, out, f); };
-  return inst;
-}
+/* nota di partenza degli effetti di ogni storia (MIDI) */
+const ROOT = { home: 62, canto: 57, giuramento: 50, inverno: 64, incantesimo: 55, nando: 60, villa: 60, porto: 65, rifugio: 67, lune: 62, nozze: 57, titano: 48, west: 52, pompei: 50, tortuga: 50, venezia: 62, rimini: 57, castello: 50, berlino: 52, dolcevita: 60, luxor: 52, firenze: 55, olimpo: 60, circo: 58, vigilanti: 50, arcanta: 59 };
+const rootOf = c => ROOT[c.id] || ROOT.home;
 
 /* --- atmosfere: strati leggeri e qualche evento raro --- */
 const AMB = { home: ["air", "magic"], lobby: [], canto: ["theatre", "murmur"], giuramento: ["wind", "fire"], inverno: ["winter", "magic"], incantesimo: ["rain", "thunder", "magic"], nando: ["murmur", "clinks", "city"], villa: ["murmur", "clinks", "fire"], porto: ["sea", "murmur"], rifugio: ["winter", "fire"], lune: ["night", "magic"], nozze: ["night", "murmur"], titano: ["hum"], west: ["wind", "night"], pompei: ["fire", "rumble", "night"], tortuga: ["rain", "sea", "thunder"], venezia: ["water", "murmur"], rimini: ["sea", "murmur"], castello: ["wind", "whispers", "fire"], berlino: ["rain", "city", "steps"], dolcevita: ["city", "murmur", "clinks"], luxor: ["water", "night"], firenze: ["fire", "city"], olimpo: ["air", "magic"], circo: ["murmur", "wind"], vigilanti: ["city", "hum"], arcanta: ["sea", "magic", "wind"] };
@@ -2864,7 +2805,7 @@ function auScene(sc, durMs, c) {
   if (lights.includes("blackout")) auSfx("blackout", {}, Math.round(.41 * durMs));
   if (lights.includes("frost")) auSfx("frost", {}, Math.round(.22 * durMs));
   if (lights.includes("spot")) auSfx("spot", { v: .3 }, 150);
-  if (sc.cast) { const n = Math.min(10, c.chars.filter(x => x.core).length), em = !!SEQ[c.id] && c.id !== "canto"; for (let j = 0; j < n; j++) auSfx("char", { i: j, kind: em ? "celesta" : "marimba", root: (TH[c.id] || TH.home).root, v: .32 }, 300 + j * 200); }
+  if (sc.cast) { const n = Math.min(10, c.chars.filter(x => x.core).length), em = !!SEQ[c.id] && c.id !== "canto"; for (let j = 0; j < n; j++) auSfx("char", { i: j, kind: em ? "celesta" : "marimba", root: rootOf(c), v: .32 }, 300 + j * 200); }
   if (sc.title) { auSfx("title", {}, 200); auSfx("sparkle", { v: .3 }, 1500); }
   else if (["sparkle", "stars"].includes(sc.fx) && !sc.cast) auSfx("sparkle", { v: .25 }, 900);
 }
@@ -2907,9 +2848,7 @@ document.addEventListener("visibilitychange", () => { if (!AU.ctx) return; if (d
    Tutte le scelte vivono in P (cenaDelitto.prefs), condivise da ogni pagina e ogni storia. */
 const SETICON = `<svg class="seti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class="ring"><circle cx="12" cy="12" r="8.2"/>${Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4, c = Math.cos(a), s = Math.sin(a); return `<path d="M${(12 + c * 8.2).toFixed(2)} ${(12 + s * 8.2).toFixed(2)}L${(12 + c * 10.6).toFixed(2)} ${(12 + s * 10.6).toFixed(2)}"/>`; }).join("")}</g><path d="M12 6.6 14.6 12 12 17.4 9.4 12Z"/><circle class="core" cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>`;
 let SETO = null;
-const VIS0 = { cine: true, fx: true, trans: true, rmode: false, homeMus: "magic" };
-const HMG = { greg: '<path d="M6 20V10a6 6 0 0 1 12 0v10Z"/><path d="M12 7v6M9.5 9.5h5"/>', epic: '<path d="M3 19 9.5 8l3.5 6 2.5-4L21 19Z"/><path d="M9.5 8V4l3 1.2-3 1.2"/>', magic: '<path d="M12 3c.7 4.2 3.3 6.8 7.5 7.5-4.2.7-6.8 3.3-7.5 7.5-.7-4.2-3.3-6.8-7.5-7.5C8.7 9.8 11.3 7.2 12 3Z"/><path d="M19 17v4M17 19h4"/>', lofi: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/>', class: '<path d="M4 6h16v12H4Z"/><path d="M8 6v8M12 6v8M16 6v8"/><path d="M8 14v4M12 14v4M16 14v4"/>' };
-const PLAYG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="pl" d="M8.5 6.5v11l9-5.5Z"/><path class="st" d="M7.5 7.5h9v9h-9Z"/></svg>';
+const VIS0 = { cine: true, fx: true, trans: true, rmode: false };
 function visApply(rerender) {
   RMF = !!P.rmode;
   document.body.classList.toggle("nofx", !P.fx);
@@ -2918,7 +2857,6 @@ function visApply(rerender) {
   if (rerender) render();
 }
 const SROWS = [
-  ["snd.mus", "Musica", "Un tema per ogni storia, più leggero durante il gioco.", "musV", "Volume della musica"],
   ["snd.sfx", "Effetti sonori", "Pagine, sigilli, indizi, poteri e momenti delle scene.", "sfxV", "Volume degli effetti"],
   ["snd.amb", "Atmosfere", "Vento, pioggia, fuoco, sale piene: sempre a volume basso.", "ambV", "Volume delle atmosfere"]
 ];
@@ -2939,10 +2877,7 @@ function setHTML() {
       ${vol("vol", "Volume generale")}
       <div class="sset">${SROWS.map(([k, l, d, vk, vl]) => `<div class="srow"><div class="stx"><b id="sl-${k.replace(".", "-")}">${l}</b><span>${d}</span></div>${sw(k)}</div>${vol(vk, vl)}`).join("")}</div>
       <p class="snote" id="snote"></p>
-      <div class="hmus" role="radiogroup" aria-labelledby="hm-h"><h4 id="hm-h">Musica della homepage</h4>
-        ${HMUS.map(([k, , n, d]) => `<div class="hmo" data-hm="${k}"><button class="hmsel" role="radio" aria-checked="false" data-a="hm-pick" data-k="${k}"><span class="hmg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${HMG[k]}</svg></span><span class="hmt"><b>${n}<em class="hmon">In uso</em></b><span>${d}</span></span></button><button class="hmpv" data-a="hm-prev" data-k="${k}" aria-pressed="false" aria-label="Ascolta un'anteprima: ${n}">${PLAYG}</button></div>`).join("")}
-        <p class="snote" id="hmnote"></p>
-      </div>
+      <div class="srow"><div class="stx"><b>Musica</b><span>Brani veri da Spotify, due per ogni storia. Si avviano a mano e hanno il volume del lettore o del telefono.</span></div><button class="btn sm" data-a="mu-open">Apri la musica</button></div>
     </section>
     <section class="sgrp" aria-labelledby="sh-vis"><h3 id="sh-vis">Esperienza visiva</h3>
       ${VROWS.map(([k, l, d]) => `<div class="srow"><div class="stx"><b id="sl-${k}">${l}</b><span>${d}</span></div>${sw(k)}</div>`).join("")}
@@ -2960,9 +2895,6 @@ function setSync() {
   el.querySelector(".sset").classList.toggle("muted", !on);
   el.querySelector('[data-vk="vol"]').disabled = !on;
   SROWS.forEach(([k, , , vk]) => { el.querySelector(`[data-vk="${vk}"]`).disabled = !P.snd[k.slice(4)] || !on; });
-  const canPv = auOn() && P.snd.mus, sel = P.homeMus || "magic";
-  el.querySelectorAll(".hmo").forEach(o => { const k = o.dataset.hm, pv = !!(AU.prev && AU.prev.k === k); o.classList.toggle("sel", k === sel); o.classList.toggle("pv", pv); o.querySelector(".hmsel").setAttribute("aria-checked", k === sel); const b = o.querySelector(".hmpv"); b.setAttribute("aria-pressed", pv); b.classList.toggle("off", !canPv); b.setAttribute("aria-label", (pv ? "Ferma l'anteprima: " : "Ascolta un'anteprima: ") + o.querySelector(".hmt b").firstChild.textContent); });
-  document.getElementById("hmnote").textContent = canPv ? "Tocca ▶ per un'anteprima di qualche secondo; tocca il nome per sceglierla." : "Per le anteprime accendi il suono e la musica. La scelta si salva comunque.";
   const n = document.getElementById("snote");
   n.textContent = !on ? "Il suono è spento. Le preferenze qui sotto restano salvate e torneranno valide quando lo riaccendi." : !AU.ctx || AU.ctx.state !== "running" ? "Il suono partirà al tuo prossimo tocco sulla pagina." : "Il suono parte sempre dopo un tuo gesto: niente musica a sorpresa.";
 }
@@ -2978,7 +2910,6 @@ function setOpen() {
 }
 function setClose() {
   const el = document.getElementById("setp"); if (!el || el.hidden) return;
-  if (AU.prev) auPrev(null);
   el.classList.remove("on"); document.body.classList.remove("set-on");
   setTimeout(() => { el.hidden = true; el.innerHTML = ""; }, RM() ? 0 : 320);
   const b = SETO && document.contains(SETO) ? SETO : document.getElementById("setb"); SETO = null; try { b.focus({ preventScroll: true }); } catch (e) {}
@@ -2987,7 +2918,7 @@ function setToggle(k) {
   if (k === "snd.on") { sndSet(!P.snd.on); setMsg(P.snd.on ? "Suono attivato" : "Tutti i suoni spenti"); return; }
   if (k.startsWith("snd.")) {
     const q = k.slice(4); P.snd[q] = !P.snd[q]; saveP(); auApply(); auSync();
-    setMsg({ mus: ["Musica disattivata", "Musica attivata"], sfx: ["Effetti sonori disattivati", "Effetti sonori attivati"], amb: ["Atmosfere disattivate", "Atmosfere attivate"] }[q][+P.snd[q]]);
+    setMsg({ sfx: ["Effetti sonori disattivati", "Effetti sonori attivati"], amb: ["Atmosfere disattivate", "Atmosfere attivate"] }[q][+P.snd[q]]);
     if (q === "sfx" && P.snd.sfx) auSfx("title", { v: .45 }, 60);
   } else {
     P[k] = !P[k]; saveP(); visApply(k !== "trans" && cur !== "home" || k === "fx" || k === "rmode");
@@ -2999,18 +2930,6 @@ function setVol(r, final) {
   const v = Math.max(0, Math.min(1, r.value / 100)); P.snd[r.dataset.vk] = v; r.nextElementSibling.textContent = r.value + "%"; r.style.setProperty("--v", r.value + "%");
   auApply();
   if (final) { saveP(); setMsg(r.getAttribute("aria-label") + ": " + r.value + "%"); if (r.dataset.vk === "sfxV" || r.dataset.vk === "vol") auSfx("title", { v: .4 }); }
-}
-function hmPick(k) {
-  P.homeMus = k; saveP(); if (AU.prev) { clearTimeout(AU.prevT); AU.prev = null; }
-  if (cur === "home") auPage(cur, C(), arg); else auSync();
-  setSync();
-  const n = (HMUS.find(h => h[0] === k) || [])[2];
-  setMsg("Musica della homepage: " + n + (cur === "home" ? "" : ". La sentirai nella homepage"));
-}
-function hmPrev(k) {
-  const was = AU.prev && AU.prev.k === k;
-  if (!auPrev(k)) { setMsg("Accendi il suono e la musica per ascoltare l'anteprima"); return; }
-  if (!was) setMsg("Anteprima: " + (HMUS.find(h => h[0] === k) || [])[2]);
 }
 function setReset() {
   P.snd = Object.assign({}, SND0); Object.assign(P, VIS0); saveP(); auApply(); auSync(); visApply(true); setSync(); setMsg("Impostazioni predefinite ripristinate");
@@ -3087,6 +3006,7 @@ function vSerata() {
     const mm = Math.floor(T.left / 60), ss = T.left % 60;
     side += `<div class="tile timer ${T.left === 0 ? "end" : ""}"><h3>Timer della portata</h3><span class="tv" id="tv">${mm}:${String(ss).padStart(2, "0")}</span><div class="row" style="margin-top:10px"><button data-a="t-run">${T.run ? "Pausa" : "Avvia"}</button><button data-a="t-add" data-d="-60">−1 min</button><button data-a="t-add" data-d="300">+5 min</button></div><p class="small" style="margin:8px 0 0">Solo un aiuto: il ritmo lo decide la cucina.</p></div>`;
   }
+  side += muTile();
   side += `<div class="tile ctl"><h3>Cinematiche</h3><p class="small" style="margin:0 0 10px">Una breve scena animata si apre a ogni cambio di portata. Toccate lo schermo per andare avanti.</p><div class="row"><button data-a="cine-play">Rivedi questa</button><button data-a="cine-tog" aria-pressed="${P.cine}">${P.cine ? "Attive" : "Spente"}</button></div></div>`;
   const next = i < st.length - 1 ? `<button class="btn main" data-a="next">Avanti: ${esc(st[i + 1].course)} <span class="ar">→</span></button>` : `<button class="btn" data-a="newnight">Ricomincia la serata</button>`;
   return `<div class="wrap page"><nav class="courses" aria-label="Portate">${strip}</nav><div class="track" aria-hidden="true"><span style="width:${Math.round(i / (st.length - 1) * 100)}%"></span></div>
@@ -3406,12 +3326,12 @@ function playCine(c, i) {
   const next = () => { clearTimeout(tm); k++; if (k >= shots.length) end(true); else show(); };
   const end = nat => {
     if (!CN) return; clearTimeout(tm); CN = null; el.classList.add("out");
-    if (nat === true) auSfx("end", { root: (TH[c.id] || TH.home).root - 12, v: .4 }); else auStopSfx();
+    if (nat === true) auSfx("end", { root: rootOf(c) - 12, v: .4 }); else auStopSfx();
     auOver(null);
     setTimeout(() => { el.hidden = true; el.classList.remove("out"); el.innerHTML = ""; document.body.classList.remove("cine-on"); fxStart(); if (prev && prev.focus && document.contains(prev)) try { prev.focus({ preventScroll: true }); } catch (e) {} }, 420);
   };
   CN = { next, end };
-  auOver({ m: c.id, i: 2 });
+  auOver({ a: c.id });
   next();
   try { el.focus({ preventScroll: true }); } catch (e) {}
 }
@@ -3570,7 +3490,7 @@ function render() {
   onScroll();
   autoCine();
   if (cur === "storia") introAuto(CASI.find(x => x.id === arg));
-  auPage(cur, c, arg);
+  auPage(cur, c, arg); muSync();
   wakeSync();
 }
 /* dove sono e cosa viene dopo: storia › prepara › buste › serata */
@@ -3669,12 +3589,14 @@ document.addEventListener("click", ev => {
   else if (a === "cine-play") playCine(c, Math.min(S.step, c.steps.length - 1));
   else if (a === "cine-tog") { P.cine = !P.cine; saveP(); render(); setSync(); toast(P.cine ? "Cinematiche attive" : "Cinematiche spente"); }
   else if (a === "snd-tog") sndToggle();
-  else if (a === "set-open") setOpen();
+  else if (a === "set-open") { muClose(); setOpen(); }
+  else if (a === "mu-tog") { if (document.getElementById("mup").hidden) muOpen(); else muClose(); }
+  else if (a === "mu-open") { setClose(); muOpen(); }
+  else if (a === "mu-close") muClose();
+  else if (a === "mu-pick") muOpen(b.dataset.id);
   else if (a === "set-close") setClose();
   else if (a === "set-sw") setToggle(b.dataset.k);
   else if (a === "set-reset") setReset();
-  else if (a === "hm-pick") hmPick(b.dataset.k);
-  else if (a === "hm-prev") hmPrev(b.dataset.k);
   else if (a === "intro") playIntro(CASI.find(x => x.id === b.dataset.id) || C());
   else if (a === "pw-start") pwWho();
   else if (a === "pw-who") pwCard(+b.dataset.p);
@@ -3724,6 +3646,7 @@ document.addEventListener("keydown", ev => {
   }
   if (IN) { if (ev.key === "Escape") { ev.preventDefault(); IN.end(false); } else if (ev.key === "ArrowRight" || ((ev.key === " " || ev.key === "Enter") && !(ev.target.closest && ev.target.closest("button")))) { ev.preventDefault(); IN.next(); } else if (ev.key === "ArrowLeft") { ev.preventDefault(); IN.back(); } else if (ev.key === "Tab") { const f = [...document.querySelectorAll("#intro button")]; if (f.length) { const i = f.indexOf(document.activeElement); ev.preventDefault(); f[(i + (ev.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } } return; }
   if (CN) { if (ev.key === "Escape") { ev.preventDefault(); CN.end(); } else if (ev.key === " " || ev.key === "Enter" || ev.key === "ArrowRight") { if (ev.target.closest && ev.target.closest(".cskip") && ev.key !== "ArrowRight") return; ev.preventDefault(); CN.next(); } return; }
+  if (ev.key === "Escape" && !document.getElementById("mup").hidden && ov.hidden) { muClose(); return; }
   if (ev.key === "Escape" && menu.classList.contains("open")) { menuClose(true); return; }
   if (ev.key === "Escape" && !ov.hidden && !ov.querySelector("[data-a=seal]")) { pending = null; hideOv(); if (ov.dataset) render(); }
 });
