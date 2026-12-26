@@ -1,0 +1,15 @@
+{
+  "name": "Cena con delitto",
+  "short_name": "Delitto",
+  "description": "Venticinque storie per una cena con delitto tra amici, da 8 a 40 persone.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05070f",
+  "theme_color": "#05070f",
+  "icons": [
+    { "src": "icona.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

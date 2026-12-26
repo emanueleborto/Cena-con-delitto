@@ -18,6 +18,7 @@
 <meta name="theme-color" content="#05070f">
 <link rel="icon" type="image/png" href="icona.png">
 <link rel="apple-touch-icon" href="icona.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1303,6 +1304,22 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 .wsv .aur path{opacity:.17;transform-box:view-box;transform-origin:50% 0;animation:aur 11s ease-in-out infinite alternate}.wsv .aur .au1{animation-duration:15s;animation-delay:-6s;opacity:.13}.wsv .aur .au2{animation-duration:19s;animation-delay:-9s;opacity:.12}@keyframes aur{from{transform:translateX(-40px) scaleY(.8)}to{transform:translateX(50px) scaleY(1.2)}}
 .wsv .isle{animation:float 7s ease-in-out infinite}.wsv .fallw{animation:fallw .9s linear infinite}@keyframes fallw{to{stroke-dashoffset:-26}}
 
+/* codici QR, stampa, cambio di telefono */
+.qrb{width:min(280px,72vw);margin:0 auto 14px;padding:12px;background:#fff;border-radius:14px;line-height:0}.qrb svg{width:100%;height:auto;display:block}.qrb.big{width:min(400px,82vw)}
+.dlg .codeb{display:block;margin:2px 0 6px;font:600 26px/1.2 var(--serif);letter-spacing:.06em;color:var(--ink)}
+.pentry .forme{display:none}.pentry.linked .forme{display:block}.pentry.linked .forme+p{display:none}
+#prn{display:none}#prn.mis{display:block;position:absolute;left:-9999px;top:0;width:700px;visibility:hidden}#prn.mis .sheet{max-width:none;margin:0;padding:0;animation:none}
+@media (max-width:560px){.envs{gap:10px}.envt .envb{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;width:100%}.envt .envb>:first-child{grid-row:1/3;width:92px;margin:0}.envt .envb .nm{align-self:end;border:0;padding:0;text-align:left}.envt .envb .st{align-self:start;text-align:left;margin:0}.envt .meta{justify-content:flex-start}}
+@media print{body>*:not(#prn):not(#ov){display:none!important}body.printing #ov{display:none!important}body.printing{background:#fff!important}body.printing #prn{display:block;color:#000}
+  #prn .pseg{display:grid;grid-template-columns:1fr 1fr;gap:0}#prn .pseg>div{border:1px dashed #999;padding:7mm 6mm;height:62mm;box-sizing:border-box;break-inside:avoid;display:grid;grid-template-columns:1fr 32mm;gap:4mm;align-items:center}
+  #prn .pseg b{display:block;font:600 24pt/1.05 var(--serif)}#prn .pseg p{margin:2mm 0 0;font:10pt/1.35 var(--sans,sans-serif)}#prn .pseg svg{width:32mm;height:32mm;display:block}#prn .pseg small{display:block;text-align:center;font:600 9pt/1.4 monospace}
+  #prn .sheet{break-after:page;box-shadow:none;max-width:none;margin:0;padding:0;background:#fff;animation:none!important}#prn .sheet:last-child{break-after:auto}}
+@media (max-width:860px){.sgrid>.col{display:contents}.sgrid .todo{order:-1}
+  body[data-view=serata] .navb{position:sticky;bottom:0;z-index:20;margin:24px calc(50% - 50vw) 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);flex-wrap:nowrap}
+  body[data-view=serata] .navb .btn.main{flex:1;justify-content:center}body[data-view=serata] .navb .prevb span{display:none}body[data-view=serata] .toast{bottom:92px}}
+@media (min-width:861px){.navb .prevb i{display:none}}
+.prevb i{font-style:normal}
+
 /* introduzioni: volo d'apertura, oggetto, ritratto, fili */
 .iwall{position:absolute;inset:0}.iwall svg{width:100%;height:100%;display:block}
 .isc.on .cam-fly .ily{transform-origin:50% 64%;animation:none}
@@ -1369,6 +1386,7 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 <footer class="foot"><div class="wrap fwrap"><a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/><path d="M26.6 22.4c0 2.7-1.9 4.6-4.1 4.6s-4.1-1.9-4.1-4.6c0-2.6 4.1-7.8 4.1-7.8s4.1 5.2 4.1 7.8Z" fill="#c8182f"/></svg><b>Cena con delitto</b></a>
   <nav class="flinks" aria-label="Collegamenti"><a href="#storie">Le storie</a><a href="#regole">Come si gioca</a><a href="#prepara">Prepara la serata</a><a href="#busta">La mia busta</a></nav>
   <p class="small">Un gioco da tavola per amici, da otto a quaranta persone. Storia scelta, giocatori, buste aperte e storie già giocate restano salvati su questo dispositivo.</p></div></footer>
+<div id="prn"></div>
 <div class="ov" id="ov" hidden></div>
 <div class="cine" id="cine" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
 <div class="intro" id="intro" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
@@ -1378,34 +1396,45 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
   <div id="mu-l"></div><div class="mubox" id="mu-box"><div id="mu-em"></div></div><p class="small" id="mu-n" role="status"></p>
 </aside>
 <div class="setp" id="setp" hidden></div>
-<script src="caso-nando.js"></script>
-<script src="caso-villa.js"></script>
-<script src="caso-portofino.js"></script>
-<script src="caso-rifugio.js"></script>
-<script src="caso-lune.js"></script>
-<script src="caso-nozze.js"></script>
-<script src="caso-titano.js"></script>
-<script src="caso-west.js"></script>
-<script src="caso-pompei.js"></script>
-<script src="caso-tortuga.js"></script>
-<script src="caso-venezia.js"></script>
-<script src="caso-rimini.js"></script>
-<script src="caso-castello.js"></script>
-<script src="caso-berlino.js"></script>
-<script src="caso-dolcevita.js"></script>
-<script src="caso-luxor.js"></script>
-<script src="caso-firenze.js"></script>
-<script src="caso-olimpo.js"></script>
-<script src="caso-circo.js"></script>
-<script src="caso-vigilanti.js"></script>
-<script src="caso-arcanta.js"></script>
-<script src="caso-canto.js"></script>
-<script src="caso-giuramento.js"></script>
-<script src="caso-inverno.js"></script>
-<script src="caso-incantesimo.js"></script>
+<script src="storie.js"></script>
 <script>
 {
-const CASI = window.CASI || [];
+/* le storie arrivano codificate in storie.js, così chi curiosa tra i file non trova le soluzioni: qui si riaprono in memoria */
+function sgonfia(b) {
+  let pos = 0, bits = 0, n = 0, out = new Uint8Array(b.length * 4), o = 0;
+  const get = k => { while (n < k) { bits |= b[pos++] << n; n += 8; } const v = bits & ((1 << k) - 1); bits >>>= k; n -= k; return v; };
+  const room = k => { if (o + k > out.length) { const x = new Uint8Array(Math.max(out.length * 2, o + k)); x.set(out); out = x; } };
+  const tree = L => { const cnt = new Uint16Array(16), off = new Uint16Array(16), sym = new Uint16Array(L.length); for (const l of L) cnt[l]++; cnt[0] = 0; for (let i = 1; i < 16; i++) off[i] = off[i - 1] + cnt[i - 1]; L.forEach((l, i) => { if (l) sym[off[l]++] = i; }); return { cnt, sym }; };
+  const read = t => { let code = 0, first = 0, idx = 0; for (let l = 1; l < 16; l++) { code |= get(1); const c = t.cnt[l]; if (code - c < first) return t.sym[idx + code - first]; idx += c; first = (first + c) << 1; code <<= 1; } throw new Error("storie.js illeggibile"); };
+  const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], LX = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  const DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577], ORD = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+  for (let last = 0; !last;) {
+    last = get(1); const type = get(2); let lt, dt;
+    if (type === 0) { bits = 0; n = 0; const len = b[pos] | b[pos + 1] << 8; pos += 4; room(len); out.set(b.subarray(pos, pos + len), o); o += len; pos += len; continue; }
+    if (type === 1) { lt = tree(Array.from({ length: 288 }, (_, i) => i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8)); dt = tree(Array(30).fill(5)); }
+    else {
+      const hl = get(5) + 257, hd = get(5) + 1, hc = get(4) + 4, cl = Array(19).fill(0), L = [];
+      for (let i = 0; i < hc; i++) cl[ORD[i]] = get(3);
+      const ct = tree(cl);
+      while (L.length < hl + hd) { const y = read(ct); if (y < 16) L.push(y); else { const v = y === 16 ? L[L.length - 1] : 0; let k = y === 16 ? 3 + get(2) : y === 17 ? 3 + get(3) : 11 + get(7); while (k--) L.push(v); } }
+      lt = tree(L.slice(0, hl)); dt = tree(L.slice(hl));
+    }
+    for (;;) {
+      const y = read(lt); if (y === 256) break;
+      if (y < 256) { room(1); out[o++] = y; continue; }
+      const len = LB[y - 257] + get(LX[y - 257]), d = read(dt), dist = DB[d] + get(d < 4 ? 0 : (d >> 1) - 1);
+      room(len); for (let i = 0; i < len; i++, o++) out[o] = out[o - dist];
+    }
+  }
+  return out.subarray(0, o);
+}
+function apriStorie(t) {
+  const b = Uint8Array.from(atob(t), x => x.charCodeAt(0)); let s = 20301;
+  for (let i = 0; i < b.length; i++) { s = (s * 16807) % 2147483647; b[i] ^= s & 255; }
+  return JSON.parse(new TextDecoder().decode(sgonfia(b)));
+}
+const CASI = window.STORIE ? apriStorie(window.STORIE) : [];
+delete window.STORIE;
 const KEY = "cenaDelitto.v2", PREF = "cenaDelitto.prefs", PLAYKEY = "cenaDelitto.played", MAX_P = 40;
 /* il minimo dell'app è quello della storia più piccola: sotto non si potrebbe giocare niente */
 const MIN_P = Math.min(...CASI.map(c => c.min));
@@ -3199,22 +3228,23 @@ document.addEventListener("change", ev => { const r = ev.target.closest && ev.ta
 /* ---------- buste ---------- */
 /* indirizzo da mandare agli invitati: quello di questa pagina, o il sito pubblico se la pagina è un'anteprima o un file locale */
 const SITE = "https://emanueleborto.github.io/Cena-con-delitto/";
-const appLink = () => (location.protocol === "https:" && !/claude/i.test(location.hostname) ? location.origin + location.pathname : SITE) + "#busta";
+const appBase = () => (location.protocol === "https:" && !/claude/i.test(location.hostname) ? location.origin + location.pathname : SITE);
+const appLink = code => appBase() + "#busta" + (code ? "-" + code : "");
 function vBuste() {
   const c = C();
   if (S.n < c.min) return `<div class="wrap page"><p class="warn">Servono almeno ${c.min} giocatori per «${esc(c.title)}». <a href="#prepara">Torna a Prepara</a>.</p></div>`;
   const envs = S.perm.map((ri, p) => {
     const e = entry(c, ri, S.seed), code = codeFor(c, ri, S.seed), nm = pname(p), op = !!S.opened[p];
-    const msg = `Cena con delitto «${c.title}». ${nm}, il tuo personaggio è ${e.n} (${e.r}). Apri ${appLink()} e inserisci il tuo codice segreto: ${code}. Non mostrarlo a nessuno!`;
+    const msg = `Cena con delitto «${c.title}». ${nm}, il tuo personaggio è ${e.n} (${e.r}). Apri la tua busta segreta da qui: ${appLink(code)} (se serve, il codice è ${code}). Non mostrarla a nessuno!`;
     return `<div class="envt ${op ? "open" : ""}"><button class="envb" data-a="open" data-p="${p}" aria-label="Busta di ${esc(nm)}">${ILL.env(nm.charAt(0).toUpperCase(), op)}<span class="nm">${esc(nm)}</span><span class="st">${op ? "aperta, tocca per rileggerla" : "sigillata"}</span></button>
-      <div class="meta"><span class="code">${code}</span><button data-a="copy" data-t="${esc(code)}">Copia</button><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`;
+      <div class="meta"><span class="code">${code}</span><button data-a="qr" data-p="${p}" aria-label="Codice QR della busta di ${esc(nm)}">QR</button><button data-a="copy" data-t="${esc(appLink(code))}" aria-label="Copia il link della busta di ${esc(nm)}">Copia link</button><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`;
   }).join("");
   return `<div class="wrap page"><header class="phead"><h1>Le buste</h1><p class="lead">«${esc(c.title)}», ${S.n} giocatori. Ogni busta è per una sola persona: chi la apre deve essere il suo proprietario. Sotto le buste trovate i tre modi per consegnarle.</p></header><div class="envs">${envs}</div>
     <div class="tile finalnote"><span class="seal" style="width:64px;height:64px;font-size:30px">?</span><div><h3 style="margin:0 0 4px">E la busta finale?</h3><p class="mute" style="margin:0">La soluzione non è in nessuna di queste buste. È chiusa nella busta finale, che si apre al caffè dalla scheda «Serata», tenendo premuto il sigillo. Fino ad allora non la vede nessuno, nemmeno chi ha preparato.</p></div></div>
   <section class="sec"><h2>Come consegnarle</h2>
-    <div class="ways"><div class="tile"><h3>Sul telefono di ognuno <span class="tag">consigliato</span></h3><p>Condividete il link dell'app nel gruppo. Mandate a ciascuno, in privato, il codice sotto la sua busta (anche con il tasto WhatsApp). Ognuno lo inserisce in «La mia busta» e può rileggerla quando vuole.</p></div>
+    <div class="ways"><div class="tile"><h3>Sul telefono di ognuno <span class="tag">consigliato</span></h3><p>Sotto ogni busta ci sono un codice QR e un link personale. Chi inquadra il QR, o tocca il link ricevuto su WhatsApp, trova la sua busta già pronta da aprire e la può rileggere quando vuole.</p></div>
     <div class="tile"><h3>Passando questo telefono</h3><p>Toccate una busta e date il telefono al suo proprietario: la apre, legge e la richiude. Per rileggerla durante la cena, la ritocca quando nessuno guarda.</p></div>
-    <div class="tile"><h3>Su carta</h3><p>Copiate il testo di tutte le buste, incollatelo in un documento, stampate e mettete ogni foglio in una busta vera con il nome.</p><button class="btn" data-a="copyall">Copia tutte le buste</button></div></div></section></div>`;
+    <div class="tile"><h3>Su carta</h3><p>I segnaposto hanno nome, personaggio e QR della busta: ritagliateli e metteteli sui piatti. Oppure stampate le buste intere, un foglio a testa, senza guardarle.</p><div class="row"><button class="btn" data-a="prseg">Stampa i segnaposto</button><button class="btn" data-a="prall">Stampa le buste</button><button class="btn" data-a="copyall">Copia il testo</button></div></div></div></section></div>`;
 }
 
 /* ---------- serata ---------- */
@@ -3264,14 +3294,14 @@ function vSerata() {
     const mm = Math.floor(T.left / 60), ss = T.left % 60;
     side += `<div class="tile timer ${T.left === 0 ? "end" : ""}"><h3>Timer della portata</h3><span class="tv" id="tv">${mm}:${String(ss).padStart(2, "0")}</span><div class="row" style="margin-top:10px"><button data-a="t-run">${T.run ? "Pausa" : "Avvia"}</button><button data-a="t-add" data-d="-60">−1 min</button><button data-a="t-add" data-d="300">+5 min</button></div><p class="small" style="margin:8px 0 0">Solo un aiuto: il ritmo lo decide la cucina.</p></div>`;
   }
-  side += muTile();
+  side += muTile() + moveTile();
   side += `<div class="tile ctl"><h3>Cinematiche</h3><p class="small" style="margin:0 0 10px">Una breve scena animata si apre a ogni cambio di portata. Toccate lo schermo per andare avanti.</p><div class="row"><button data-a="cine-play">Rivedi questa</button><button data-a="cine-tog" aria-pressed="${P.cine}">${P.cine ? "Attive" : "Spente"}</button></div></div>`;
   const next = i < st.length - 1 ? `<button class="btn main" data-a="next">Avanti: ${esc(st[i + 1].course)} <span class="ar">→</span></button>` : `<button class="btn" data-a="newnight">Ricomincia la serata</button>`;
   return `<div class="wrap page"><nav class="courses" aria-label="Portate">${strip}</nav><div class="track" aria-hidden="true"><span style="width:${Math.round(i / (st.length - 1) * 100)}%"></span></div>
     <div class="shead"><div class="tile h"><p class="kick">${esc(s.course)}, portata ${i + 1} di ${st.length}</p><h2>${esc(s.title)}</h2>${s.read ? `<span class="narr">Legge ad alta voce <b>${esc(pname(narrator(i)))}</b></span>` : ""}</div><div class="tile art">${posterOf(c, 1)}<button class="replay" data-a="cine-play" aria-label="Rivedi la cinematica di questa portata">▶ Cinematica</button></div></div>
     <div class="sgrid"><div class="col">${main}</div><aside class="col">${side}</aside></div>
     ${s.k === "soluzione" && S.revealed ? solHTML(c, map) : ""}
-    <div class="navb"><button class="btn" data-a="step" data-i="${i - 1}" ${i === 0 ? "disabled" : ""}>Portata precedente</button>${next}</div></div>`;
+    <div class="navb"><button class="btn prevb" data-a="step" data-i="${i - 1}" ${i === 0 ? "disabled" : ""} aria-label="Portata precedente"><i aria-hidden="true">←</i><span>Portata precedente</span></button>${next}</div></div>`;
 }
 function voteHTML(c, map) {
   const n = S.n, v = Object.keys(S.ballots).length;
@@ -3327,10 +3357,83 @@ function vRegole() {
 }
 
 /* ---------- la mia busta ---------- */
+/* codici QR: la libreria si carica solo quando serve */
+let qrP = null;
+const qrLib = () => qrP || (qrP = new Promise((ok, no) => { if (window.qrcode) return ok(); const x = document.createElement("script"); x.src = "qr.js"; x.onload = ok; x.onerror = () => { qrP = null; no(); }; document.head.appendChild(x); }));
+function qrSVG(t) {
+  const q = qrcode(0, t.length > 400 ? "L" : "M"); q.addData(t); q.make();
+  const n = q.getModuleCount(); let d = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) { let w = 1; while (x + w < n && q.isDark(y, x + w)) w++; d += `M${x} ${y}h${w}v1h-${w}z`; x += w; }
+  return `<svg viewBox="-3 -3 ${n + 6} ${n + 6}" shape-rendering="crispEdges" role="img" aria-label="Codice QR"><rect x="-3" y="-3" width="${n + 6}" height="${n + 6}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+const qrFail = () => toast("Non riesco a creare il codice QR: controlla la connessione e riprova");
+function qrBusta(p) {
+  const c = C(), ri = S.perm[p], e = entry(c, ri, S.seed), code = codeFor(c, ri, S.seed), nm = pname(p);
+  qrLib().then(() => showOv(`<div class="dlg tile"><h2>Busta di ${esc(nm)}</h2><div class="qrb">${qrSVG(appLink(code))}</div><span class="codeb">${code}</span><p>${esc(nm)} lo inquadra con la fotocamera del suo telefono e trova la busta di ${esc(e.n)}. Gli altri non devono inquadrarlo.</p><div class="row"><button class="btn main" data-a="close" data-focus>Fatto</button></div></div>`), qrFail);
+}
+function printDoc(html) {
+  document.getElementById("prn").innerHTML = html; document.body.classList.add("printing");
+  /* ogni busta sta in un foglio solo: quella dell'assassino, più lunga, non si deve riconoscere dal numero di pagine */
+  const pr = document.getElementById("prn"); pr.classList.add("mis");
+  pr.querySelectorAll(".sheet").forEach(x => { for (let z = .8; z >= .46; z -= .04) { x.style.zoom = z.toFixed(2); if (x.getBoundingClientRect().height <= 1000) break; } });
+  pr.classList.remove("mis");
+  const end = () => { document.body.classList.remove("printing"); document.getElementById("prn").innerHTML = ""; removeEventListener("afterprint", end); };
+  addEventListener("afterprint", end); setTimeout(() => print(), 60);
+}
+function printSeg() {
+  const c = C();
+  qrLib().then(() => printDoc(`<div class="pseg">${S.perm.map((ri, p) => { const e = entry(c, ri, S.seed), code = codeFor(c, ri, S.seed); return `<div><div><b>${esc(pname(p))}</b><p>stasera è<br><strong>${esc(e.n)}</strong><br>${esc(e.r)}</p><p>Inquadra il codice per aprire la tua busta. Non mostrarla a nessuno.</p></div><div>${qrSVG(appLink(code))}<small>${code}</small></div></div>`; }).join("")}</div>`), qrFail);
+}
+function printAll() { const c = C(), map = pmap(); printDoc(S.perm.map((ri, p) => `<div class="sheet">${cardHTML(c, entry(c, ri, S.seed), pname(p), map)}</div>`).join("")); }
+
+/* cambio di telefono: la serata intera viaggia dentro un link, dopo il #, quindi non passa da nessun server */
+const b64u = t => btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), x => x.charCodeAt(0)));
+function packS() {
+  const o = { cid: S.cid, n: S.n, seed: S.seed, perm: S.perm, names: S.names.slice(0, S.n), opened: S.opened }, d = NIGHT0();
+  for (const k in d) if (k !== "tm" && JSON.stringify(S[k]) !== JSON.stringify(d[k])) o[k] = S[k];
+  return b64u(JSON.stringify(o));
+}
+/* il link può arrivare da chiunque: si tiene solo ciò che ha la forma giusta */
+function unpackS(t) {
+  let o; try { o = JSON.parse(unb64u(t)); } catch (e) { return null; }
+  const c = o && CASI.find(x => x.id === o.cid), int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+  if (!c || !int(o.n, MIN_P, MAX_P) || !int(o.seed, 0, 999) || !Array.isArray(o.perm) || o.perm.length !== o.n || !Array.isArray(o.names)) return null;
+  if (o.perm.slice().sort((a, b) => a - b).some((v, i) => v !== i)) return null;
+  const r = { cid: c.id, n: o.n, seed: o.seed, perm: o.perm.slice(), names: o.names.slice(0, o.n).map(x => String(x || "").slice(0, 60)), sample: false, opened: {} }, d = NIGHT0();
+  const flat = (v, okKey) => { const q = {}; if (v && typeof v === "object" && !Array.isArray(v)) for (const k in v) if (/^[\w.>-]{1,16}$/.test(k) && (!okKey || okKey(k)) && (typeof v[k] === "number" || typeof v[k] === "boolean" || (typeof v[k] === "string" && /^\w{1,20}$/.test(v[k])))) q[k] = v[k]; return q; };
+  const isClue = k => { const [a, b] = k.split(".").map(Number); return !!(c.steps[a] && c.steps[a].clues && c.steps[a].clues[b]); };
+  r.opened = flat(o.opened);
+  for (const k in d) {
+    if (k === "tm" || o[k] === undefined) continue;
+    if (k === "step" || k === "reached") { if (int(o[k], 0, c.steps.length - 1)) r[k] = o[k]; }
+    else if (k === "pwLog") { if (Array.isArray(o.pwLog)) r.pwLog = o.pwLog.slice(-60).filter(x => x && int(x.st, 0, 20)).map(x => ({ st: x.st, txt: String(x.txt || "").replace(/<[^>]*>/g, "").replace(/[<>]/g, "").slice(0, 600) })); }
+    else if (typeof d[k] === "boolean") r[k] = o[k] === true;
+    else if (typeof d[k] === "number") { if (int(o[k], 0, 999)) r[k] = o[k]; }
+    else r[k] = flat(o[k], k === "clues" || k === "early" ? isClue : k === "bon" ? x => !!(c.bonus && c.bonus[x]) : null);
+  }
+  r.reached = Math.max(r.reached || 0, r.step || 0);
+  return fix(r);
+}
+function moveOut() {
+  const url = appBase() + "#riprendi-" + packS(), ok = url.length < 2300;
+  const go = q => showOv(`<div class="dlg tile"><h2>Continua su un altro telefono</h2>${q ? `<div class="qrb big">${qrSVG(url)}</div><p>Inquadratelo con l'altro telefono: ritrova storia, nomi, buste, indizi e voti a questo punto della serata.</p>` : "<p>I giocatori sono tanti e un QR non basta: copiate il link e apritelo sull'altro telefono. Ritrova storia, nomi, buste, indizi e voti a questo punto della serata.</p>"}<p class="small">Da quel momento usate solo l'altro telefono: i due non si aggiornano tra loro. Il link contiene la vostra serata, non mandatelo nel gruppo.</p><div class="row"><button class="btn" data-a="copy" data-t="${esc(url)}">Copia il link</button><button class="btn main" data-a="close" data-focus>Fatto</button></div></div>`);
+  if (ok) qrLib().then(() => go(true), () => go(false)); else go(false);
+}
+let moveT = "";
+function moveIn() {
+  if (!moveT) return; const t = moveT; moveT = ""; history.replaceState(null, "", "#serata");
+  const n = unpackS(t); if (!n) return toast("Questo link non contiene una serata valida: fatevelo rimandare");
+  const c = CASI.find(x => x.id === n.cid);
+  confirmOv("Riprendere la serata qui?", `«${esc(c.title)}», ${n.n} giocatori, arrivata a «${esc(c.steps[n.step].course)}». La serata salvata su questo telefono verrà sostituita.`, () => { S = n; T.step = -1; T.run = false; save(); }, "Riprendi");
+}
+const moveTile = () => `<div class="tile ctl"><h3>Cambia telefono</h3><p class="small" style="margin:0 0 10px">Batteria scarica? Portate la serata su un altro telefono, al punto in cui siete.</p><button class="btn sm" data-a="mv-out">Continua altrove</button></div>`;
+let bcode = "";
 function vBusta() {
-  return `<div class="wrap page"><section class="pentry"><div class="tile"><h1 style="font-size:clamp(38px,5vw,54px)">Apri la tua busta</h1>
+  return `<div class="wrap page"><section class="pentry ${bcode ? "linked" : ""}"><div class="tile"><h1 style="font-size:clamp(38px,5vw,54px)">Apri la tua busta</h1>
+      <p class="forme" style="margin-top:12px"><b>Il codice è già inserito.</b> Controlla che nessuno guardi lo schermo, poi tocca «Apri».</p>
       <p class="mute" style="margin-top:12px">Inserisci il codice segreto che ti ha mandato chi prepara la serata, per esempio V27-418. Il codice apre solo la tua busta: non darlo a nessuno.</p>
-      <form id="cf"><input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Codice" aria-label="Codice segreto"><button class="btn main" type="submit">Apri</button></form>
+      <form id="cf"><input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Codice" aria-label="Codice segreto" value="${esc(bcode)}"><button class="btn main" type="submit">Apri</button></form>
       <p id="cerr" class="warn" hidden>Codice non valido. Controlla lettera, numeri e trattino; se i ruoli sono stati rimescolati, fattelo rimandare.</p></div>
     <div class="tile" style="display:grid;place-items:center">${ILL.env("?", false)}</div></section><div class="pcard" id="pcard"></div></div>`;
 }
@@ -3761,6 +3864,9 @@ function route() {
   if (IN) IN.end(false);
   if (CN) CN.end();
   const h = decodeURIComponent(location.hash.slice(1)); let nv = "home", a = "";
+  bcode = "";
+  if (h.startsWith("busta-")) { nv = "busta"; const m = decode(h.slice(6)); bcode = m ? codeFor(m.c, m.ri, m.seed) : h.slice(6, 20); }
+  else if (h.startsWith("riprendi-")) { nv = "serata"; moveT = h.slice(9); setTimeout(moveIn, 120); } else
   if (h.startsWith("storia-") && CASI.some(c => c.id === h.slice(7))) { nv = "storia"; a = h.slice(7); } else if (VIEWS[h]) nv = h;
   if (nv !== cur || a !== arg) scrollTo(0, 0);
   cur = nv; arg = a; menuClose(); render();
@@ -3837,6 +3943,10 @@ document.addEventListener("click", ev => {
   else if (a === "open") gate(+b.dataset.p);
   else if (a === "show") showCard(+b.dataset.p);
   else if (a === "seal") { auSfx("seal"); S.opened[b.dataset.p] = 1; save(); hideOv(); render(); }
+  else if (a === "qr") qrBusta(+b.dataset.p);
+  else if (a === "prseg") printSeg();
+  else if (a === "prall") confirmOv("Stampare tutte le buste?", "Escono " + S.n + " buste con segreti e colpevole. Chi le ritira dalla stampante le pieghi senza leggerle.", printAll, "Stampa");
+  else if (a === "mv-out") moveOut();
   else if (a === "close") { pending = null; hideOv(); }
   else if (a === "yes") { const f = pending; pending = null; hideOv(); if (f) f(); save(); render(); }
   else if (a === "copy") copy(b.dataset.t, b);
@@ -3910,6 +4020,8 @@ document.addEventListener("keydown", ev => {
   if (ev.key === "Escape" && !ov.hidden && !ov.querySelector("[data-a=seal]")) { pending = null; hideOv(); if (ov.dataset) render(); }
 });
 window.addEventListener("hashchange", route);
+/* dopo la prima visita il sito si apre anche senza connessione (la musica no: arriva da Spotify) */
+if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude/i.test(location.hostname) && window.top === window) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 function start(d) { if (d && d.cid && Array.isArray(d.perm) && "reached" in d) S = fix(d); if (!CASI.some(c => c.id === S.cid)) S = fresh(); menu.inert = true; visApply(); sndSync(); route(); }
 try { window.claude?.hot?.snapshot?.(() => S); } catch (e) {}
