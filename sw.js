@@ -1,5 +1,5 @@
 /* Uso senza connessione: prima si prova la rete, così il sito resta sempre aggiornato; se manca o è lenta si usa l'ultima copia salvata. */
-const CACHE = "cena-1";
+const CACHE = "cena-2";
 const FILES = ["./", "storie.js", "qr.js", "manifest.webmanifest", "icona.png", "icona-512.png"];
 const FONTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
