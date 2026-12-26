@@ -151,21 +151,9 @@ body.home .top:not(.scrolled):not(.mo){background:transparent;-webkit-backdrop-f
 
 /* home: come funziona, due modi, finale */
 .band{padding-block:clamp(48px,7vw,100px)}
-.come{border-top:1px solid var(--line)}
 .hhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:40px}
 .hhead h2{font-size:clamp(38px,4.6vw,60px)}
 .hhead .lead{margin:0}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:40px}
-.figs div{padding:20px 18px 18px 0}
-.figs div+div{padding-left:18px;border-left:1px solid var(--line)}
-.figs b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(38px,4.2vw,58px);line-height:1;white-space:nowrap}
-.figs span{font-size:14px;color:var(--mute)}
-.steps4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.steps4 li{display:grid;gap:10px;align-content:start}
-.steps4 .svg4{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);padding:10px}
-.steps4 .ill{--acc:var(--blood)}
-.steps4 b{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1}
-.steps4 p{margin:0;color:var(--mute);font-size:15px}
 .modes{background:var(--bg2);border-block:1px solid var(--line)}
 .modes h2{font-size:clamp(36px,4.4vw,56px);margin-bottom:30px}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
@@ -189,8 +177,8 @@ body.home .top:not(.scrolled):not(.mo){background:transparent;-webkit-backdrop-f
 .flinks a{text-decoration:none;color:var(--mute);font-weight:600;font-size:14px}
 .flinks a:hover{color:var(--ink)}
 .foot .small{grid-column:1/-1;margin:0}
-@media(max-width:900px){.hhead,.mgrid,.fgrid{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps4{grid-template-columns:minmax(0,1fr)}.fwrap{grid-template-columns:minmax(0,1fr)}.flinks{justify-content:flex-start}}
+@media(max-width:900px){.hhead,.mgrid,.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fwrap{grid-template-columns:minmax(0,1fr)}.flinks{justify-content:flex-start}}
 
 /* le storie: filtri e schede */
 .fbar{display:grid;gap:14px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
@@ -1281,6 +1269,40 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 #musb svg{width:21px;height:21px}#musb.on{color:var(--brass);border-color:var(--brass)}
 #musb.on svg{animation:float 1.6s ease-in-out infinite}
 @media(max-width:560px){.mup{left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:76svh;transform:translateY(14px)}}
+
+/* home: la cena raccontata sulla tavola */
+.cena{position:relative;height:720vh;background:radial-gradient(120% 60% at 70% 50%,#0f1737,var(--bg) 70%);border-block:1px solid var(--line)}
+.cest{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;align-items:center}
+.cew{display:grid;grid-template-columns:minmax(290px,.5fr) minmax(0,1fr);gap:clamp(16px,2.4vw,40px);align-items:center;width:100%;padding-top:60px}
+.cetx{position:relative;z-index:2}.cetx h2{font-size:clamp(32px,3.6vw,50px)}.cetx .lead{margin:12px 0 22px;font-size:16px}
+.celi{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.celi::before,.celi::after{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line2);border-radius:2px}
+.celi::after{background:var(--wax);transform:scaleY(var(--cp,0));transform-origin:top}
+.celi button{all:unset;cursor:pointer;display:flex;align-items:center;min-height:44px;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.1;color:var(--mute);transition:color .3s}
+.celi button:hover,.celi li.on button{color:var(--brass)}.celi li.done button{color:var(--ink)}.celi button:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:6px}
+.ceb{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .35s}.ceb>div{overflow:hidden}
+.celi li.on .ceb{grid-template-rows:1fr;opacity:1}
+.ceb h3{font-size:18px;margin:2px 0 6px}.ceb p{margin:0 0 12px;color:var(--mute);font-size:15.5px;max-width:46ch}
+.cevi{height:min(86svh,820px)}.cesv{display:block;width:100%;height:100%;overflow:visible}
+.cesv .cf,.cesv .cf g{opacity:0;transition:opacity .45s}.cena[data-st="3"] .c3,.cena[data-st="4"] .c4,.cena[data-st="5"] .c5,.cena[data-f="1"] .fa1,.cena[data-f="2"] .fa2,.cena[data-f="3"] .fa3{opacity:1!important}
+.cesv .ha{opacity:0;transition:opacity .4s}.cesv .hot .ha{opacity:1}.cesv .hot .rg{stroke:#ff8b9b}
+.cesv .cb .cbi{transition:filter .5s}.cesv .dead .cbi{filter:grayscale(1) brightness(.5)}.cesv .dead .rg{stroke:#6d7288}
+.cesv .th{stroke-dasharray:1;stroke-dashoffset:1}.cesv .flm{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.7s ease-in-out infinite}
+.cesv .cv,.cesv .vt,.cesv .cc,.cesv .fin,.cesv .blk,.cesv .spt{pointer-events:none}
+.cena.still{height:auto}.cena.still .cest{position:static;height:auto;padding-block:70px}.cena.still .ceb{grid-template-rows:1fr;opacity:1}.cena.still .celi::after{display:none}
+@media(max-height:760px) and (min-width:861px){.cetx .lead{display:none}.celi button{min-height:36px;font-size:19px}.cetx h2{margin-bottom:12px;font-size:32px}}
+@media(max-width:860px){.cew{grid-template-columns:minmax(0,1fr);gap:6px;padding-top:74px;height:100%;grid-template-rows:minmax(0,1fr) auto}.cevi{order:-1;height:100%;min-height:0}.cetx{padding-bottom:22px}
+.cetx h2,.cetx .lead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cena:not(.still) .celi{padding:16px 0 0;display:grid;min-height:204px;align-content:start}.cena:not(.still) .celi::before,.cena:not(.still) .celi::after{left:0;right:0;top:4px;bottom:auto;width:auto;height:2px}.cena:not(.still) .celi::after{transform:scaleX(var(--cp,0));transform-origin:left}
+.cena:not(.still) .celi li{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.cena:not(.still) .celi li.on{opacity:1;visibility:visible;transition:opacity .35s .1s}
+.cena:not(.still) .ceb{grid-template-rows:1fr;opacity:1}.celi button{min-height:36px;font-size:24px}.cena.still .cevi{height:auto}.cena.still .cetx h2,.cena.still .cetx .lead{position:static;width:auto;height:auto;clip:auto}}
+
+.wsv .sway{transform-box:view-box;transform-origin:1440px -60px;animation:wsway 5s ease-in-out infinite alternate}@keyframes wsway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+.wsv .flap{transform-box:fill-box;transform-origin:50% 100%;animation:wflap .5s ease-in-out infinite alternate}@keyframes wflap{to{transform:scaleY(-.7)}}
+.wsv .neon{animation:flk2 5.5s steps(1) infinite}
+.wsv .aur path{opacity:.17;transform-box:view-box;transform-origin:50% 0;animation:aur 11s ease-in-out infinite alternate}.wsv .aur .au1{animation-duration:15s;animation-delay:-6s;opacity:.13}.wsv .aur .au2{animation-duration:19s;animation-delay:-9s;opacity:.12}@keyframes aur{from{transform:translateX(-40px) scaleY(.8)}to{transform:translateX(50px) scaleY(1.2)}}
+.wsv .isle{animation:float 7s ease-in-out infinite}.wsv .fallw{animation:fallw .9s linear infinite}@keyframes fallw{to{stroke-dashoffset:-26}}
+.wsv .rune{transform-box:view-box;transform-origin:1600px 640px;animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body class="home">
@@ -1775,6 +1797,23 @@ function starsS(n, seed, y1, lite) { const r = rng(seed); let o = ""; const N = 
 function pines(seed, y0, x0, x1, hmin, hvar, fill, snow) { const r = rng(seed); let d = "", s = ""; for (let x = x0; x < x1; x += 34 + r() * 34) { const h = hmin + r() * hvar, w = h * .46, b = y0 + r() * 30; for (let t = 0; t < 3; t++) { const top = b - h + t * h * .22, bot = b - h * .55 + t * h * .27, ww = w * (.55 + t * .22); d += `M${(x - ww / 2).toFixed(0)} ${bot.toFixed(0)}L${x.toFixed(0)} ${top.toFixed(0)}L${(x + ww / 2).toFixed(0)} ${bot.toFixed(0)}Z`; if (snow) s += `M${(x - ww / 5).toFixed(0)} ${(top + h * .1).toFixed(0)}L${x.toFixed(0)} ${top.toFixed(0)}L${(x + ww / 5).toFixed(0)} ${(top + h * .1).toFixed(0)}Z`; } d += `M${(x - 4).toFixed(0)} ${(b - h * .3).toFixed(0)}h8V${(b + 40).toFixed(0)}h-8Z`; } return `<path d="${d}" fill="${fill}"/>` + (s ? `<path d="${s}" fill="#d6def2" opacity=".75"/>` : ""); }
 const win = (x, y, w, h, lit, fl) => `<path ${fl ? 'class="flk2"' : ""} d="M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}Z" fill="${lit ? GOLD2 : "#0a1230"}"/>`;
 
+/* primo piano e comparse dei cinque mondi: solo nella scena grande. data-mv: da dove a dove si sposta mentre si scorre */
+const WX = {
+  gate: () => { const leaf = f => { let d = ""; for (let i = 0; i < 9; i++) { const x = f * (40 + i * 46), t = 250 - Math.sin((i + 1) / 10 * Math.PI) * -10 - i * 14; d += `M${x} 930V${t}`; } let sp = ""; for (let i = 0; i < 9; i++) { const x = f * (40 + i * 46), t = 250 - i * 14 + 10; sp += `M${x - 9} ${t}L${x} ${t - 34}L${x + 9} ${t}L${x} ${t + 12}Z`; } return `<path d="${d}" stroke="#02040b" stroke-width="9"/><path d="${sp}" fill="#02040b"/><path d="M${f * 20} 330H${f * 430}M${f * 20} 640H${f * 430}M${f * 20} 670H${f * 430}" stroke="#02040b" stroke-width="10"/><g fill="none" stroke="#02040b" stroke-width="6"><path d="M${f * 60} 490c${f * 40}-60 ${f * 110}-60 ${f * 110} 0s${f * -70} 50 ${f * -60} 0M${f * 420} 490c${f * -40}-60 ${f * -110}-60 ${f * -110} 0s${f * 70} 50 ${f * 60} 0"/><circle cx="${f * 240}" cy="490" r="46"/></g><path d="M${f * 240} 458l${f * 10} 22 24 4-18 16 5 24-21-12-21 12 5-24-18-16 24-4Z" fill="#a98a4a" opacity=".55"/>`; };
+    return `<g class="L5"><g class="gL" data-mv="800,0,250,0"><g transform="translate(0 0)">${leaf(-1)}</g></g><g class="gR" data-mv="800,0,1350,0">${leaf(1)}</g></g>`; },
+  coach: () => `<g data-mv="860,850,800,640" data-ms="1.15,.28"><path d="M-46-8V-44Q-44-60-26-60H26Q44-60 46-44V-8Q0 6-46-8Z" fill="#03050e"/><path d="M-28-48H-4V-26H-28ZM6-48H28V-26H6Z" fill="${GOLD2}" opacity=".85"/><g fill="none" stroke="#03050e" stroke-width="5"><circle cx="-32" cy="4" r="17"/><circle cx="32" cy="4" r="17"/><path d="M-32-13V21M-49 4H-15M32-13V21M15 4H49" stroke-width="2.5"/></g><path d="M-10-60q10-28 20 0Z" fill="#03050e"/><circle cx="50" cy="-40" r="20" fill="${GOLD2}" opacity=".28"/><circle cx="50" cy="-40" r="5" fill="${GOLD2}"/></g>`,
+  loggia: () => `<g class="L5"><path fill-rule="evenodd" d="M-300-200H1900V1100H-300ZM-60 960V330C-60 40 330-60 800-60S1660 40 1660 330V960Z" fill="#02040b"/><path d="M-60 960V330C-60 40 330-60 800-60S1660 40 1660 330V960" fill="none" stroke="#33406f" stroke-width="5" opacity=".7"/><g class="sway"><path d="M1440-60V150" stroke="#0a0f22" stroke-width="5"/><circle cx="1440" cy="196" r="110" fill="url(#gWX)"/><path d="M1414 162H1466L1478 176V226L1440 248 1402 226V176Z" fill="#070b19" stroke="#6b5a34" stroke-width="3"/><path d="M1416 180H1464V222L1440 236 1416 222Z" fill="${GOLD2}"/></g></g>`,
+  birds: () => `<g fill="none" stroke="#c9d3f2" stroke-width="3" stroke-linecap="round" opacity=".75">${[[0, 0], [46, 22], [88, -10], [130, 26], [30, 58]].map(([x, y], i) => `<g data-mv="${1500 + x},${330 + y},${520 + x * 1.6},${120 + y * 1.4}"><path class="flap" style="animation-delay:-${i * .13}s" d="M-12-5Q-5-9 0 0Q5-9 12-5"/></g>`).join("")}</g>`,
+  neon: () => `<g class="neon"><path d="M150 214h62v300h-62Z" fill="#070a18" stroke="#ff6f8d" stroke-width="3"/>${"HOTEL".split("").map((c, i) => `<text x="181" y="${264 + i * 55}" text-anchor="middle" font-family="Hanken Grotesk,Arial,sans-serif" font-weight="800" font-size="42" fill="#ff8aa3">${c}</text>`).join("")}</g><g opacity=".34">${[[181, "#ff6f8d", 60], [859, GOLD2, 120], [1335, GOLD2, 70], [600, GOLD2, 40]].map(([x, c, w]) => `<rect class="shim" x="${x - w / 2}" y="800" width="${w}" height="110" fill="${c}" opacity=".5"/><rect class="shim" style="animation-delay:-1s" x="${x - w / 3}" y="830" width="${w * .5}" height="80" fill="${c}"/>`).join("")}</g>`,
+  car: () => `<g data-mv="-260,760,1240,760"><path d="M196-28L620-70V40Z" fill="${CHAMP}" opacity=".12"/><path d="M-190 6V-28C-170-44-140-46-110-48L-60-84C-20-96 60-96 96-82L134-48C176-44 192-36 196-22V6Z" fill="#010309" stroke="#33427a" stroke-width="2"/><path d="M-50-78L-92-48H-6V-84ZM8-84V-48H112L86-76Z" fill="#101a3c"/><circle cx="-118" cy="8" r="26" fill="#010309" stroke="#33427a" stroke-width="2"/><circle cx="126" cy="8" r="26" fill="#010309" stroke="#33427a" stroke-width="2"/><circle cx="192" cy="-20" r="9" fill="#fff1cf"/><circle cx="-190" cy="-18" r="7" fill="#e0384f"/></g>`,
+  umbrella: () => `<g class="L5"><g fill="#010207"><path d="M1130 1000C1130 780 1170 690 1260 660L1390 660C1480 690 1510 790 1510 1000Z"/><path d="M1270 640Q1326 560 1382 640L1400 652H1252Z"/><circle cx="1326" cy="640" r="42"/><path d="M1040 560C1080 380 1260 330 1330 330S1600 380 1650 560C1600 520 1560 520 1520 560 1480 520 1440 520 1395 560 1360 520 1300 520 1260 560 1220 520 1180 520 1140 560 1110 520 1080 520 1040 560Z"/></g><path d="M1330 330V700" stroke="#010207" stroke-width="9"/><path d="M1040 560C1080 380 1260 330 1330 330S1600 380 1650 560" fill="none" stroke="#54639c" stroke-width="3" opacity=".8"/></g>`,
+  aurora: () => `<g class="aur">${[["#6fe0b8", 130, 0], ["#7fb0ff", 190, 1], ["#b78dff", 90, 2]].map(([c, y, i]) => `<path class="au${i}" d="M-200 ${y + 260}C100 ${y - 60} 340 ${y + 220} 640 ${y + 60}S1180 ${y - 90} 1800 ${y + 150}V${y + 10}C1180 ${y - 260} 960 ${y - 90} 640 ${y - 110}S60 ${y - 230}-200 ${y + 60}Z" fill="${c}"/>`).join("")}</g>`,
+  sled: () => `<g data-mv="1500,770,900,680" data-ms="1.1,.55"><path d="M-60 0H40Q62 0 64-16M-46-2L-40-20H28L34-2" fill="none" stroke="#040817" stroke-width="7" stroke-linecap="round"/><path d="M-14-20C-16-54-8-70 6-70S26-54 24-20Z" fill="#040817"/><circle cx="6" cy="-80" r="12" fill="#040817"/><circle cx="-54" cy="-34" r="26" fill="${GOLD2}" opacity=".3"/><rect x="-59" y="-42" width="10" height="14" rx="2" fill="${GOLD2}"/><path d="M-54-28V-6" stroke="#040817" stroke-width="3"/></g>`,
+  branches: () => { const br = (x, f) => { let o = ""; for (let i = 0; i < 6; i++) { const y = -60 + i * 66, l = 430 - i * 58; o += `<path d="M${x} ${y}Q${x + f * l * .6} ${y + 14} ${x + f * l} ${y + 92}L${x + f * l * .82} ${y + 82} ${x + f * l * .74} ${y + 112} ${x + f * l * .55} ${y + 74} ${x + f * l * .44} ${y + 104} ${x + f * l * .28} ${y + 66} ${x} ${y + 78}Z" fill="#030713"/><path d="M${x} ${y}Q${x + f * l * .6} ${y + 14} ${x + f * l} ${y + 92}Q${x + f * l * .55} ${y + 34} ${x} ${y + 26}Z" fill="#dfe7f8" opacity=".85"/>`; } return o; }; return `<g class="L5">${br(1860, -1)}</g>`; },
+  isles: () => [[330, 330, 1, 0], [560, 200, .55, 1.4], [1500, 520, .8, .7]].map(([x, y, k, d]) => `<g class="isle" style="animation-delay:-${d * 2}s"><g transform="translate(${x} ${y}) scale(${k})"><path d="M-120 0C-90 60-40 70-24 130-4 90 30 96 50 60 84 50 112 30 122 0Z" fill="#12154a"/><path d="M-124 0C-90-22 90-24 126 0 80 16-80 16-124 0Z" fill="#33407f"/><path d="M-20-8V-64H24V-8Z" fill="#0d1038"/><path d="M-28-64L2-112 32-64Z" fill="#1a2060"/><path d="M-4-50h12v18h-12Z" fill="${GOLD2}"/><path class="fallw" d="M70 4V170" stroke="#a9c4ff" stroke-width="7" stroke-dasharray="16 10" opacity=".6"/><path d="M-84-4q10-46 22 0ZM-60-4q8-34 18 0Z" fill="#0d1038"/></g></g>`).join(""),
+  ring: () => `<g class="L5"><g fill="#04051a"><path d="M-260 1000V380C-180 300-60 330-10 420 30 560 10 800 40 1000Z"/><path d="M1860 1000V340C1760 270 1650 300 1604 400 1560 560 1580 800 1540 1000Z"/></g><g class="rune" fill="none" stroke="${GOLD2}"><circle cx="1600" cy="640" r="190" stroke-width="2" opacity=".5"/><circle cx="1600" cy="640" r="168" stroke-width="12" stroke-dasharray="3 26" opacity=".55"/><path d="M1600 484L1735 718H1465Z" stroke-width="2" opacity=".4"/></g></g>`
+};
+const gWX = `<defs><radialGradient id="gWX"><stop offset="0" stop-color="${GOLD2}" stop-opacity=".5"/><stop offset="1" stop-color="${GOLD2}" stop-opacity="0"/></radialGradient></defs>`;
 function scDimore(u, lite) {
   const r = rng(21); let w = "";
   [[728, 500], [760, 500], [840, 500], [868, 500], [672, 452], [672, 520], [918, 430], [918, 500], [794, 402], [728, 556], [868, 556], [970, 520]].forEach(([x, y], i) => { w += win(x, y, 11, 20, r() > .2, i % 4 === 1); });
@@ -1786,9 +1825,9 @@ function scDimore(u, lite) {
   <path d="M-200 640L0 560L180 610L330 500L470 580L640 520L820 600L1000 500L1180 590L1380 520L1600 600L1800 560V900H-200Z" fill="#111b44"/></g>
   <g class="L2"><path d="M470 900C520 760 560 690 640 646L700 612H905L960 640C1040 690 1080 760 1130 900Z" fill="#0a1131"/>
   <path d="M712 470h176v142H712ZM650 420h56v192h-56ZM894 400h56v212h-56ZM778 380h44v90h-44ZM958 470h30v142h-30Z${cren}" fill="#0a1029"/><path d="M644 420L678 318L712 420ZM888 400L922 296L956 400ZM770 380L800 266L830 380ZM954 470L973 420L992 470Z" fill="#0d1534"/>
-  <path d="M800 266V234l26 8-26 8" fill="none" stroke="${GOLD2}" stroke-width="2"/>${w}<path d="M780 612V572a20 20 0 0 1 40 0V612Z" fill="#03050e"/><path d="M800 612C780 700 860 760 800 900" fill="none" stroke="#1c2a5e" stroke-width="10"/></g>
+  <path d="M800 266V234l26 8-26 8" fill="none" stroke="${GOLD2}" stroke-width="2"/>${w}<path d="M780 612V572a20 20 0 0 1 40 0V612Z" fill="#03050e"/><path d="M800 612C780 700 860 760 800 900" fill="none" stroke="#1c2a5e" stroke-width="10"/>${lite ? "" : WX.coach()}</g>
   <g class="L3"><rect class="mist" x="-200" y="610" width="2000" height="80" rx="40" fill="url(#m${u})"/><rect class="mist" style="animation-delay:-6s" x="-200" y="690" width="2000" height="60" rx="30" fill="url(#m${u})"/></g>
-  <g class="L4">${pines(5, 830, -240, 520, 150, 150, "#040714")}${pines(9, 840, 1080, 1840, 150, 160, "#040714")}<circle cx="640" cy="760" r="40" fill="url(#g${u})"/><path d="M636 790V744h8v46Z" fill="#05081a"/><rect x="632" y="734" width="16" height="14" rx="2" fill="${GOLD2}"/></g>`);
+  <g class="L4">${pines(5, 830, -240, 520, 150, 150, "#040714")}${pines(9, 840, 1080, 1840, 150, 160, "#040714")}<circle cx="640" cy="760" r="40" fill="url(#g${u})"/><path d="M636 790V744h8v46Z" fill="#05081a"/><rect x="632" y="734" width="16" height="14" rx="2" fill="${GOLD2}"/></g>${lite ? "" : WX.gate()}`);
 }
 function scCitta(u, lite) {
   const r = rng(33); let b = "", wl = "", refl = "", x = -140;
@@ -1797,11 +1836,11 @@ function scCitta(u, lite) {
   <rect width="1600" height="900" fill="url(#s${u})"/>${starsS(70, 7, 380, lite)}
   <g class="L1"><circle cx="1180" cy="150" r="200" fill="url(#h${u})"/><path d="M1180 104A46 46 0 1 0 1180 196A60 60 0 0 1 1180 104Z" fill="${CHAMP}"/>
   <path d="M1030 560V470h100v90ZM1030 470Q1080 372 1130 470ZM1074 384h12v-22h-12ZM1245 560V300h30v260ZM1240 300l20-52 20 52ZM260 560v-60h70v60ZM260 500q35-60 70 0ZM520 560v-40h50v40ZM520 520q25-40 50 0ZM1380 560v-70h60v70ZM1380 490q30-44 60 0Z" fill="#16234f"/><rect x="1253" y="318" width="14" height="22" rx="7" fill="${GOLD2}" opacity=".7"/></g>
-  <g class="L2"><path d="${b}" fill="#0c1538"/>${wl}<rect x="-200" y="634" width="2000" height="12" fill="#1a2552"/></g>
+  <g class="L2"><path d="${b}" fill="#0c1538"/>${wl}<rect x="-200" y="634" width="2000" height="12" fill="#1a2552"/>${lite ? "" : WX.birds()}</g>
   <rect y="646" width="1600" height="254" fill="url(#w${u})"/><g class="L3">${refl}
   <g class="gond" transform="translate(560 770)"><path d="M-190 0C-150 22 130 24 196 -10L208 -30C184 -8 120 4 -170 -6L-196 -20Z" fill="#03050c"/><path d="M60 -6V-86" stroke="#03050c" stroke-width="5"/><circle cx="60" cy="-96" r="11" fill="#03050c"/><path d="M52 -84L48 -48H72L68 -84Z" fill="#03050c"/><path d="M90 -70L150 24" stroke="#03050c" stroke-width="4"/><circle cx="-150" cy="-26" r="16" fill="url(#g${u})"/><rect x="-156" y="-34" width="12" height="14" rx="2" fill="${GOLD2}"/></g></g>
   <g class="L4"><path d="M90 900V560h26v340ZM150 900V600h22v300ZM1460 900V570h26v330ZM1516 900V610h20v290Z" fill="#05081a"/><path d="M90 600h26v14H90ZM1460 610h26v14h-26Z" fill="${GOLD2}" opacity=".55"/>
-  <path d="M-200 900V840C200 812 380 812 760 860C1080 812 1300 812 1800 840V900Z" fill="#03050c"/></g>`);
+  <path d="M-200 900V840C200 812 380 812 760 860C1080 812 1300 812 1800 840V900Z" fill="#03050c"/></g>${lite ? "" : gWX + WX.loggia()}`);
 }
 function scNoir(u, lite) {
   const r = rng(55); let bl = "", ww = "", rain = "";
@@ -1814,8 +1853,8 @@ function scNoir(u, lite) {
   <rect x="1290" y="470" width="90" height="170" fill="${GOLD2}" opacity=".16"/><text x="1335" y="452" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="34" font-style="italic" fill="${CHAMP}" opacity=".85">Bar</text>
   <path d="M854 760V470h10v290Z" fill="#03050c"/><path d="M836 470h46l-8 22h-30Z" fill="#03050c"/><circle cx="859" cy="496" r="60" fill="url(#g${u})"/><path d="M846 494h26L1010 770H708Z" fill="url(#c${u})" opacity=".55"/><ellipse cx="860" cy="790" rx="170" ry="16" fill="${GOLD2}" opacity=".16"/>
   <g fill="#03050c"><path d="M940 776C936 720 938 660 948 628L992 628C1002 660 1004 720 1000 776Z"/><circle cx="970" cy="606" r="16"/><path d="M942 598Q970 576 998 598L1006 602H934Z"/><path d="M904 570Q970 520 1036 570Z"/><path d="M970 570V612" stroke="#03050c" stroke-width="3"/></g>
-  <g fill="#03050c" stroke="#1d2752" stroke-width="2"><path d="M250 770V722C262 690 300 684 340 682L380 652C420 640 520 640 560 656L600 686C640 690 660 704 664 770Z"/><circle cx="320" cy="772" r="26"/><circle cx="590" cy="772" r="26"/></g><circle cx="656" cy="722" r="46" fill="url(#g${u})"/><path d="M660 716L1000 690V760Z" fill="url(#c${u})" opacity=".25"/></g>
-  <g class="L4">${rain}</g>`);
+  <g fill="#03050c" stroke="#1d2752" stroke-width="2"><path d="M250 770V722C262 690 300 684 340 682L380 652C420 640 520 640 560 656L600 686C640 690 660 704 664 770Z"/><circle cx="320" cy="772" r="26"/><circle cx="590" cy="772" r="26"/></g><circle cx="656" cy="722" r="46" fill="url(#g${u})"/><path d="M660 716L1000 690V760Z" fill="url(#c${u})" opacity=".25"/>${lite ? "" : WX.neon()}</g>
+  ${lite ? "" : `<g class="L3">${WX.car()}</g>`}${lite ? "" : WX.umbrella()}<g class="L4">${rain}</g>`);
 }
 function scIsolati(u, lite) {
   const r = rng(77); let snow = "", foot = "";
@@ -1823,13 +1862,13 @@ function scIsolati(u, lite) {
   for (let i = 0; i < 9; i++) foot += `<ellipse cx="${(800 + i * 22 + (i % 2) * 8).toFixed(0)}" cy="${(672 + i * 22).toFixed(0)}" rx="5" ry="3" fill="#0b1330" opacity=".6"/>`;
   return sv(`<defs>${skyDefs(u, "#040818", "#1d2d63", .62)}<linearGradient id="n${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3b73"/><stop offset="1" stop-color="#0c1535"/></linearGradient></defs>
   <rect width="1600" height="900" fill="url(#s${u})"/>${starsS(160, 13, 520, lite)}
-  <g class="L1"><circle cx="1260" cy="150" r="150" fill="url(#h${u})" opacity=".6"/><circle cx="1260" cy="150" r="30" fill="#e6d3a4"/><ellipse cx="1260" cy="150" rx="66" ry="13" transform="rotate(-18 1260 150)" fill="none" stroke="#d9c38c" stroke-width="2.5"/><path class="met" d="M760 80l-140 70" stroke="${CHAMP}" stroke-width="2" stroke-linecap="round"/>
+  <g class="L1">${lite ? "" : WX.aurora()}<circle cx="1260" cy="150" r="150" fill="url(#h${u})" opacity=".6"/><circle cx="1260" cy="150" r="30" fill="#e6d3a4"/><ellipse cx="1260" cy="150" rx="66" ry="13" transform="rotate(-18 1260 150)" fill="none" stroke="#d9c38c" stroke-width="2.5"/><path class="met" d="M760 80l-140 70" stroke="${CHAMP}" stroke-width="2" stroke-linecap="round"/>
   <path d="M-200 650L-40 520L60 560L180 400L260 480L340 330L440 470L540 400L640 520L720 450L820 300L900 420L980 360L1080 480L1180 380L1270 470L1380 340L1480 450L1600 400L1800 520V900H-200Z" fill="#0d1636"/><path d="M160 426L180 400L204 430L188 424ZM320 356L340 330L362 360L346 352ZM800 326L820 300L846 334L826 324ZM1360 366L1380 340L1404 370L1386 362ZM960 384L980 360L1002 388Z" fill="#5a6ca8"/></g>
   <g class="L2"><path d="M-200 720C200 630 560 640 800 652C1060 662 1300 610 1800 690V900H-200Z" fill="url(#n${u})"/><ellipse cx="800" cy="664" rx="190" ry="26" fill="${GOLD2}" opacity=".12"/>${foot}
   <path d="M742 662V600h116v62Z" fill="#0a1130"/><path d="M724 606L800 548L876 606L866 612L800 562L734 612Z" fill="#dfe5f5"/><path d="M836 560h14v-26h-14Z" fill="#0a1130"/><rect x="760" y="616" width="22" height="20" fill="${GOLD2}"/><rect x="818" y="616" width="22" height="20" fill="${GOLD2}" class="flk2"/><path d="M792 662v-30h16v30Z" fill="#05081a"/>
-  <circle class="smoke" cx="843" cy="520" r="9" fill="#9aa8cf" opacity=".25"/><circle class="smoke" style="animation-delay:-2s" cx="843" cy="520" r="11" fill="#9aa8cf" opacity=".2"/></g>
+  <circle class="smoke" cx="843" cy="520" r="9" fill="#9aa8cf" opacity=".25"/><circle class="smoke" style="animation-delay:-2s" cx="843" cy="520" r="11" fill="#9aa8cf" opacity=".2"/>${lite ? "" : WX.sled()}</g>
   <g class="L3">${pines(17, 870, -240, 600, 170, 160, "#050a1c", 1)}${pines(19, 880, 1020, 1840, 170, 170, "#050a1c", 1)}</g>
-  <g class="L4">${snow}</g>`);
+  <g class="L4">${snow}</g>${lite ? "" : WX.branches()}`);
 }
 function scMagia(u, lite) {
   const r = rng(99); let lan = "", lights = "", cols = "", stripes = "";
@@ -1842,11 +1881,11 @@ function scMagia(u, lite) {
   <g class="L1"><circle cx="830" cy="150" r="180" fill="url(#h${u})"/><circle cx="830" cy="150" r="56" fill="${CHAMP}"/><circle cx="1080" cy="86" r="90" fill="url(#h${u})" opacity=".7"/><circle cx="1080" cy="86" r="28" fill="#cdd8f6"/><circle cx="1400" cy="190" r="120" fill="url(#h${u})" opacity=".8"/><circle cx="1400" cy="190" r="40" fill="#ebc98a"/>
   <ellipse cx="1074" cy="560" rx="320" ry="150" fill="url(#r${u})"/><path d="M820 560c40-40 110-34 140-10 30-40 110-44 150-6 50-26 130-10 150 26 40 4 60 30 40 48H810c-30-14-20-44 10-58Z" fill="#2b3176" opacity=".85"/>
   <g fill="#151a48" stroke="#ecc978" stroke-width="2"><path d="M984 534h196v14h-196ZM974 548h216v12h-216Z"/><path d="${cols}"/><path d="M988 434h188l-94-48Z"/></g>
-  <path d="M-200 560c120-30 260-20 380 10 120-40 300-30 420 6" fill="none" stroke="#3b4192" stroke-width="40" stroke-linecap="round" opacity=".35"/></g>
+  ${lite ? "" : WX.isles()}<path d="M-200 560c120-30 260-20 380 10 120-40 300-30 420 6" fill="none" stroke="#3b4192" stroke-width="40" stroke-linecap="round" opacity=".35"/></g>
   <g class="L2"><path d="M1800 900V640C1580 600 1420 560 1350 470L1250 460C1230 520 1220 620 1190 900Z" fill="#0b0d2c"/><path d="M1282 470L1290 330H1330L1338 470Z" fill="#0d1033"/><path d="M1276 334L1310 214L1344 334Z" fill="#12164a"/><rect x="1303" y="360" width="14" height="22" rx="7" fill="${GOLD2}" class="flk2"/><rect x="1303" y="410" width="14" height="22" rx="7" fill="${GOLD2}"/>
   <path d="M-200 900V700C40 660 260 640 420 620L520 640C560 700 560 800 600 900Z" fill="#0b0d2c" opacity=".9"/>
   <path d="M580 700Q760 516 940 700Z" fill="#141848"/><path d="${stripes}" stroke="#262c6e" stroke-width="10"/><path d="M760 560V520l24 8-24 8" fill="none" stroke="${GOLD2}" stroke-width="2"/><path d="M740 700v-40a20 20 0 0 1 40 0v40Z" fill="${GOLD2}" opacity=".8"/>${lights}</g>
-  <g class="L3"><path d="M-200 900V800C200 760 500 780 800 820C1100 770 1400 760 1800 800V900Z" fill="#050618"/>${lan}</g>`);
+  <g class="L3"><path d="M-200 900V800C200 760 500 780 800 820C1100 770 1400 760 1800 800V900Z" fill="#050618"/>${lan}</g>${lite ? "" : WX.ring()}`);
 }
 const INKSV = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#6e5226" stroke-width="2" opacity=".5"><rect x="60" y="60" width="1480" height="780" rx="6"/><rect x="78" y="78" width="1444" height="744" rx="4" stroke-opacity=".5"/>
   <circle cx="830" cy="150" r="56"/><circle cx="1080" cy="86" r="28"/><circle cx="1400" cy="190" r="40"/><path d="M984 534h196v14h-196ZM974 548h216v12h-216ZM988 434h188l-94-48ZM1000 520v-86M1026 520v-86M1052 520v-86M1078 520v-86M1104 520v-86M1130 520v-86"/>
@@ -1855,17 +1894,9 @@ const INKSV = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" 
   <text x="400" y="560" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="44" fill="#6e5226" opacity=".7">Regni del mito</text><text x="400" y="610" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="44" fill="#6e5226" opacity=".7">e della magia</text></svg>`;
 const SCN = { dimore: scDimore, citta: scCitta, noir: scNoir, isolati: scIsolati, magia: scMagia };
 
-/* personaggi: sagome sulle carte */
-const CAST = [
-  ["Il conte", '<path d="M26 118 36 76 54 104ZM94 118 84 76 66 104Z"/><path d="M48 58q12 10 24 0" fill="none" stroke="#0b1433" stroke-width="2.5"/>'],
-  ["La diva", '<circle cx="60" cy="42" r="13"/><path d="M36 76c-4-24 12-32 24-31 14-1 28 9 24 31-4-6-6-14-24-16-14 2-20 10-24 16Z"/><circle cx="38" cy="86" r="2.5"/><circle cx="82" cy="86" r="2.5"/>'],
-  ["Il capitano", '<path d="M20 64C28 46 44 40 60 40S92 46 100 64C88 58 76 58 60 66 44 58 32 58 20 64Z"/><path d="M44 86q16 22 32 0v10q-16 14-32 0Z"/>'],
-  ["La maga", '<path d="M36 60 66 4 74 30 86 60Z"/><path d="M26 62q34-12 68 0-34 8-68 0Z"/>'],
-  ["L'ispettore", '<path d="M26 58q34-10 68 0-34 8-68 0Z"/><path d="M40 56c0-22 40-22 40 0Z"/><path d="M32 118 44 92 56 112ZM88 118 76 92 64 112Z"/>'],
-  ["La contessa", '<path d="M38 72c-8-42 12-58 22-58s30 16 22 58c-4-14-10-20-22-20s-18 6-22 20Z"/><path d="M76 92q8-7 16 0 8-7 16 0-8 10-16 4-8 6-16-4ZM108 96l6 40" fill-opacity=".9"/>'],
-  ["Il maggiordomo", '<path d="M50 112 60 118 70 112V124L60 118 50 124Z" fill="#0b1433"/><path d="M98 128 106 96"/><ellipse cx="106" cy="92" rx="16" ry="3"/><path d="M96 90q10-14 20 0Z"/>']
-];
-const castSvg = extra => `<svg viewBox="0 0 120 160" aria-hidden="true"><g fill="#ecd9ae" stroke="#ecd9ae" stroke-width="1.5" stroke-linejoin="round"><path d="M14 160C18 122 38 108 60 108S102 122 106 160Z"/><circle cx="60" cy="76" r="22"/>${extra}</g></svg>`;
+/* personaggi veri, presi dalle storie: sulle carte c'è solo il mestiere */
+const CAST = [["villa", "beatrice", "La contessa"], ["berlino", "hans", "Il commissario"], ["porto", "vanda", "La diva"], ["castello", "grigore", "Il maggiordomo"], ["incantesimo", "mcgranitt", "La maga"], ["tortuga", "bones", "Il nostromo"], ["circo", "bubu", "Il clown"]];
+const castSvg = c => { const s = CASI.find(x => x.id === c[0]), ch = s && s.chars.find(x => x.id === c[1]); return bust(ch || { id: c[1], look: "" }); };
 
 const COVER = `<svg viewBox="0 0 300 420" aria-hidden="true"><g fill="none" stroke="#e2c276" stroke-width="1.4"><rect x="16" y="16" width="268" height="388" rx="6"/><rect x="26" y="26" width="248" height="368" rx="3" stroke-opacity=".55"/>
 <path d="M26 60a34 34 0 0 0 34-34M274 60a34 34 0 0 1-34-34M26 360a34 34 0 0 1 34 34M274 360a34 34 0 0 0-34 34"/><circle cx="150" cy="176" r="62"/><circle cx="150" cy="176" r="52" stroke-opacity=".5"/>
@@ -1899,7 +1930,7 @@ function vHome() {
       ${POPS.map((q, i) => `<div class="pop" data-i="${i}" style="--y:${q[0]};--h:${q[1]}">${q[2]}</div>`).join("")}
       <div class="bk-cover" id="cover"><div class="cf">${COVER}</div><div class="ci">${endpaper()}</div></div></div></div>
     <canvas class="mdust" id="mdF" aria-hidden="true"></canvas>
-    <div class="cast" id="cast" aria-hidden="true">${CAST.map((c, j) => `<div class="card" data-j="${j}"><div class="cfr"><div class="cimg">${castSvg(c[1])}</div><p>${c[0]}</p></div>${j === 3 ? `<div class="cbk"><span class="wax">?</span><p>Sei tu l'assassino?</p></div>` : ""}</div>`).join("")}</div>
+    <div class="cast" id="cast" aria-hidden="true">${CAST.map((c, j) => `<div class="card" data-j="${j}"><div class="cfr"><div class="cimg">${castSvg(c)}</div><p>${c[2]}</p></div>${j === 3 ? `<div class="cbk"><span class="wax">?</span><p>Sei tu l'assassino?</p></div>` : ""}</div>`).join("")}</div>
     <div class="pgs" id="pgs">${REALMS.map((r, i) => `<button class="pgc" data-a="goto" data-t="porta-${r.k}" data-j="${i}"><span class="pwin">${SCN[r.k]("g" + i, 1)}</span><span class="pn2">${esc(r.n)}</span></button>`).join("")}</div>
     <div class="mtitle" id="mtitle"><h1>Cena con delitto</h1><p>Un libro custodisce ${N} storie da giocare a tavola tra amici, da ${MIN_P} a ${MAX_P} persone. Apritelo: ogni pagina è un mondo, ogni ospite un personaggio, e uno di voi è l'assassino.</p><div class="row"><a class="btn main" href="#storie">Scegli una storia <span class="ar">→</span></a><button class="btn" data-a="mbgo" data-p=".17">Apri il libro</button></div><p class="hint2"><i></i>Scorrete piano: il libro si apre da solo</p></div>
     <div class="mcaps">${caps}</div>
@@ -1909,14 +1940,126 @@ function vHome() {
   <section class="band porte" id="porte"><div class="wrap"><div class="hhead"><h2>Le porte del libro</h2><p class="lead">Cinque mondi, ${N} storie. Ognuna si gioca una sola volta con lo stesso gruppo: scegliete quella che vi somiglia e aprite la sua scheda.</p></div>
     <div class="pgrid">${REALMS.map((r, i) => `<article class="porta" id="porta-${r.k}"><div class="parch">${SCN[r.k]("p" + i, 1)}</div><div class="pbody"><p class="pk">${r.list.length} storie</p><h3>${esc(r.n)}</h3><p class="pd">${esc(r.d)}</p><ul class="plist">${r.list.map(c => `<li><a href="#storia-${c.id}"><span>${esc(c.title)}</span>${isArc(c) ? `<em class="ab">${SIGIL}Arcano</em>` : ""}<small>${esc(c.era)}</small></a></li>`).join("")}</ul></div></article>`).join("")}
     <article class="porta all"><div class="pbody"><h3>Tutte le storie, una dopo l'altra</h3><p class="pd">Filtrate per epoca, per tipo o per quelle che non avete ancora giocato. Se non sapete decidere, lasciate scegliere al libro.</p><div class="row"><a class="btn main" href="#storie">Sfoglia il catalogo <span class="ar">→</span></a><button class="btn" data-a="lucky">Pesca una storia</button></div></div></article></div></div></section>
-  <section class="band come" id="come"><div class="wrap"><div class="hhead"><h2>Come funziona</h2><p class="lead">Una cena vera, un delitto inventato, nessun master: l'app custodisce la storia, voi la recitate.</p></div>
-    <div class="figs"><div><b>${N}</b><span>storie, ognuna per una serata</span></div><div><b>${MIN_P}–${MAX_P}</b><span>giocatori, con ruoli in più se siete tanti</span></div><div><b>2 ore e 30</b><span>circa, dall'aperitivo al caffè</span></div><div><b>0</b><span>master: gioca anche chi prepara</span></div></div>
-    <ol class="steps4">${[["door", "Scegliete la storia", "Ognuna si gioca una volta sola: l'app ricorda quelle già giocate e vi propone le altre."], ["letter", "Aprite le buste", "Ognuno riceve un personaggio con un segreto, degli obiettivi e le azioni da fare a ogni portata."], ["cloche", "Giocate a ogni portata", "Una scena animata apre la portata, poi si leggono gli indizi e si interroga chi siede accanto."], ["seal", "Votate e scoprite", "Al dolce il voto segreto passando il telefono, al caffè la busta finale con soluzione e classifica."]].map(s => `<li><div class="svg4">${SVM(s[0])}</div><b>${s[1]}</b><p>${s[2]}</p></li>`).join("")}</ol></div></section>
+  ${ceHTML()}
   <section class="band modes"><div class="wrap"><h2>Due modi di giocare</h2><div class="mgrid">
     <article class="mode"><div class="mvis">${posterOf(CASI.find(c => c.id === "villa") || SORTED[0])}</div><h3>Classici</h3><p>Il giallo come si deve. Ognuno ha un segreto da difendere, solo l'assassino può mentire sul delitto, gli indizi arrivano portata dopo portata finché il quadro non torna.</p><p class="small">${nc} storie, dall'antica Roma alla Guerra fredda.</p><button class="btn" data-a="nav-kind" data-v="classic">Le storie classiche <span class="ar">→</span></button></article>
     <article class="mode arc"><h3>${SIGIL}Arcani</h3><p>Le stesse regole, più un potere a testa. Una visione anticipa un indizio, una lettura del pensiero ruba un ricordo, un silenzio toglie la parola al sospettato più loquace.</p>${sp ? powCard(sp.pow) : ""}<ul><li>Ogni personaggio ha un potere, scritto nella sua busta.</li><li>Al massimo uno per portata, con usi contati.</li><li>Alcuni effetti si annunciano, altri restano segreti.</li></ul><button class="btn arc" data-a="nav-kind" data-v="arc">Le storie Arcane <span class="ar">→</span></button></article></div></div></section>
   <section class="band fin"><div class="wrap fgrid"><div><h2>Entrate in un mondo</h2><p>Leggete le schede, guardate i personaggi, poi preparate le buste: bastano dieci minuti.</p></div><div class="row"><a class="btn main" href="#storie">Vedi tutte le storie <span class="ar">→</span></a><button class="btn" data-a="lucky">Pesca una storia</button></div></div></section>`;
 }
+
+/* ---------- home: la serata raccontata a tavola ----------
+   Una sezione che resta ferma mentre si scorre: la stessa tavola, vista dall'alto, attraversa tutta la cena.
+   ceSet(p) riceve l'avanzamento 0..1 e disegna sempre lo stesso fotogramma per lo stesso p, avanti e indietro. */
+const CEN = [
+  ["Le buste", "A ogni posto, una busta", "Scegliete una storia e dite quanti siete. A ognuno tocca un personaggio, con un segreto da difendere, degli obiettivi e qualcosa da fare a ogni portata."],
+  ["Aperitivo", "Si brinda e ci si presenta", "Ognuno entra nella parte. L'app dice di volta in volta chi legge ad alta voce: non serve un master, gioca anche chi ha preparato la serata."],
+  ["Il delitto", "La luce va via", "Quando torna, chi vi ha invitati non risponde più. L'assassino siede a tavola con voi, ed è l'unico che può mentire sul delitto."],
+  ["Antipasto, primo, secondo", "Ogni piatto porta un indizio", "Si svelano uno alla volta e li legge sempre qualcuno di diverso. Tra un boccone e l'altro si interroga chi siede accanto."],
+  ["Dolce", "Si vota in segreto", "Il telefono fa il giro della tavola. Ognuno accusa un personaggio, e nessuno vede i voti finché non li avete dati tutti."],
+  ["Caffè", "Si spezza l'ultimo sigillo", "La busta finale dice chi è stato, perché e come. Poi la classifica: tre punti a chi ha indovinato, cinque all'assassino se l'ha fatta franca."]
+];
+const CEW = [0, .15, .31, .46, .72, .86, 1];
+const CEG = [["castello", "ilona"], ["villa", "max"], ["porto", "vanda"], ["venezia", "zanetto"], ["berlino", "margaret"], ["luxor", "falconer"], ["circo", "bubu"], ["west", "dolly"]];
+let CE = null;
+function ceGeo(mob) { return mob ? { W: 640, H: 780, cx: 320, cy: 392, rx: 196, ry: 262, ox: 264, oy: 338, r: 45 } : { W: 1000, H: 780, cx: 500, cy: 404, rx: 345, ry: 212, ox: 434, oy: 330, r: 52 }; }
+function ceSvg(mob) {
+  const G0 = ceGeo(mob), { W, H, cx, cy, rx, ry, ox, oy, r } = G0, seats = Array.from({ length: 9 }, (_, i) => { const a = (-90 + i * 40) * Math.PI / 180; return { c: Math.cos(a), s: Math.sin(a), a }; });
+  const guest = CEG.map(([sid, id]) => { const c = CASI.find(x => x.id === sid); return c && c.chars.find(x => x.id === id); });
+  const food = (k, inner) => `<g class="cf c${k}">${inner}</g>`;
+  const rr = rng(31), pasta = Array.from({ length: 5 }, (_, i) => `<ellipse rx="${13 - i * 2.2}" ry="${9 - i * 1.6}" transform="rotate(${i * 38})" fill="none" stroke="${i % 2 ? "#e8c77c" : "#d8ae57"}" stroke-width="2.2"/>`).join("");
+  const plate = food(3, `<g class="fa1"><circle cx="-6" cy="-3" r="4" fill="#7b8b46"/><circle cx="5" cy="-5" r="3.4" fill="#5d6e37"/><path d="M-10 5q9-7 19 0-9 6-19 0Z" fill="#c4574a"/><circle cx="8" cy="3" r="3" fill="#efe2bd"/></g><g class="fa2">${pasta}<circle r="3" cx="2" cy="-2" fill="#a33a3c"/></g><g class="fa3"><path d="M-13 1C-12-9 4-12 11-5 16 2 6 9-3 8-9 8-13 6-13 1Z" fill="#7a4028"/><path d="M-7-1q6-5 12-2" stroke="#b0714a" stroke-width="2" fill="none"/><path d="M5 9l10-3M4 12l9 0" stroke="#6f8a45" stroke-width="2.4" stroke-linecap="round"/></g>`)
+    + food(4, `<path d="M-13 7L13-3 4 11Z" fill="#6b3a2a"/><path d="M-13 7L13-3 12-7-13 2Z" fill="#f0dfc0"/><circle cx="8" cy="-8" r="3.6" fill="#b8142c"/>`)
+    + food(5, `<circle r="11" fill="#efe5cf"/><circle r="8" fill="#3d231a"/><path d="M11-4q8 1 7 6-2 4-8 2" fill="none" stroke="#efe5cf" stroke-width="3"/>`);
+  let sets = "", busts = "", envs = "", vots = "", chairs = "";
+  seats.forEach((q, i) => {
+    const px = cx + q.c * rx * .73, py = cy + q.s * ry * .73, bx = cx + q.c * ox, by = cy + q.s * oy, gx = px + (-q.s) * 34 + q.c * -6, gy = py + q.c * 30 + q.s * -10;
+    chairs += `<ellipse cx="${(cx + q.c * rx * 1.05).toFixed(1)}" cy="${(cy + q.s * ry * 1.06).toFixed(1)}" rx="36" ry="30" fill="#0b1230" stroke="#2c3866" stroke-width="2"/>`;
+    sets += `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(1.16)"><ellipse cy="5" rx="29" ry="22" fill="#000" opacity=".28"/><ellipse rx="28" ry="22" fill="#efe6d2"/><ellipse rx="28" ry="22" fill="none" stroke="#d9bd7c" stroke-width="1.6"/><ellipse rx="20" ry="15" fill="#f8f2e4"/>${plate}</g>
+      <g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(q.a * 180 / Math.PI - 90).toFixed(1)})"><path d="M-40-10V12M-43-10v6h6v-6M40-10V12" stroke="#d6dae6" stroke-width="2" stroke-linecap="round" fill="none"/></g>
+      <g class="gl" transform="translate(${gx.toFixed(1)} ${gy.toFixed(1)})"><circle r="9.5" fill="#cfd8f0" fill-opacity=".18" stroke="#e6ecfb" stroke-opacity=".75" stroke-width="1.4"/><circle class="wine" r="7" fill="${i ? "#8d1730" : "#5e0d20"}"/><path d="M-4-4q3-3 6-1" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/></g>`;
+    const inner = i ? bust(guest[i - 1] || { id: "x" + i, look: "" }) : `<svg viewBox="0 0 120 160"><g fill="#ecd9ae"><path d="M10 162C13 128 36 116 50 112L60 122 70 112C84 116 107 128 110 162Z"/><path d="M41 68Q41 48 60 48T79 68Q79 98 60 100 41 98 41 68Z"/></g><path d="M42 54L40 14H80L78 54Z" fill="#d6be88"/><rect x="28" y="51" width="64" height="7" rx="3.5" fill="#d6be88"/><path d="M60 124l-10-5v10ZM60 124l10-5v10Z" fill="#171a2b"/></svg>`;
+    busts += `<g class="cb${i ? "" : " host"}" data-i="${i}" transform="translate(${bx.toFixed(1)} ${by.toFixed(1)})"><g class="cbi"><circle class="ha" r="${r + 12}" fill="url(#ceH)"/><circle r="${r}" fill="${i ? "#1a2757" : "#2a2a4e"}"/><g clip-path="url(#ceC)">${inner.replace("<svg ", `<svg x="${-r * 1.12}" y="${-r * 1.28}" width="${r * 2.24}" height="${r * 2.987}" `)}</g><circle class="rg" r="${r}" fill="none" stroke="#e2bd6e" stroke-width="2.4"/></g></g>`;
+    if (i) envs += `<g class="cv" data-x="${px.toFixed(1)}" data-y="${py.toFixed(1)}" data-r="${((rr() - .5) * 16).toFixed(1)}"><path d="M-25-16H25V16H-25Z" fill="#000" opacity=".25" transform="translate(2 5)"/><path d="M-25-16H25V16H-25Z" fill="#f3e8d0" stroke="#c5a96b"/><path d="M-25-16L0 4 25-16" fill="#e6d6b2" stroke="#c5a96b"/><circle cy="3" r="6.4" fill="#b8142c"/><circle cy="3" r="3.8" fill="none" stroke="#e98a96" stroke-width="1"/></g>`;
+    if (i) vots += `<g class="vt" data-i="${i}" data-x="${px.toFixed(1)}" data-y="${py.toFixed(1)}"><circle r="10" fill="#b8142c" stroke="#ee7a89" stroke-width="1.6"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#fbe3e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  });
+  const cp = mob ? [[-62, -86], [66, -4], [-52, 92]] : [[-150, -14], [2, 58], [152, -14]], lab = ["Antipasto", "Primo", "Secondo"];
+  const clues = cp.map(([x, y], j) => `<g class="cc" data-j="${j}" data-x="${cx + x}" data-y="${cy + y}" data-r="${[-7, 4, 8][j]}"><rect x="-41" y="-27" width="82" height="56" rx="3" fill="#000" opacity=".3" transform="translate(2 5)"/><rect x="-41" y="-27" width="82" height="56" rx="3" fill="#f6eddb"/><text y="-9" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="17" font-weight="600" fill="#3b2a1a">${lab[j]}</text><path d="M-28 3H28M-28 11H20M-28 19H${[24, 8, 16][j]}" stroke="#8a7657" stroke-width="2.4" stroke-linecap="round"/><circle cy="-27" r="4.6" fill="#b8142c"/></g>`).join("");
+  const at = i => [cx + seats[i].c * (ox - r * .96), cy + seats[i].s * (oy - r * .96)], pt = (a, b) => `M${a[0].toFixed(0)} ${a[1].toFixed(0)}L${b[0].toFixed(0)} ${b[1].toFixed(0)}`, c0 = cp.map(([x, y]) => [cx + x, cy + y - 27]);
+  const thr = [[at(7), c0[0]], [c0[0], c0[1]], [c0[1], at(4)], [c0[1], c0[2]], [c0[2], at(2)]].map(([a, b], j) => `<path class="th" data-j="${j}" pathLength="1" d="${pt(a, b)}"/>`).join("");
+  const hx = cx, hy = cy - ry * .73;
+  return `<svg class="cesv" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>
+    <clipPath id="ceC"><circle r="${r - 1}"/></clipPath><radialGradient id="ceH"><stop offset=".6" stop-color="#f1c86f" stop-opacity=".55"/><stop offset="1" stop-color="#f1c86f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ceL"><stop offset="0" stop-color="#ffd98a" stop-opacity=".62"/><stop offset=".45" stop-color="#f1b95a" stop-opacity=".2"/><stop offset="1" stop-color="#f1b95a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ceT" cx=".5" cy=".42"><stop offset="0" stop-color="#7c2233"/><stop offset=".7" stop-color="#571627"/><stop offset="1" stop-color="#3a0d1b"/></radialGradient>
+    <radialGradient id="ceS"><stop offset="0" stop-color="#fff0c8" stop-opacity=".5"/><stop offset=".7" stop-color="#fff0c8" stop-opacity=".2"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="${cx}" cy="${cy + 26}" rx="${rx * 1.12}" ry="${ry * 1.13}" fill="#000" opacity=".45"/>${chairs}
+    <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#ceT)" stroke="#2a0913" stroke-width="7"/>
+    <ellipse cx="${cx}" cy="${cy}" rx="${rx * .965}" ry="${ry * .955}" fill="none" stroke="#e2bd6e" stroke-opacity=".5" stroke-width="1.4"/><ellipse cx="${cx}" cy="${cy}" rx="${rx * .94}" ry="${ry * .925}" fill="none" stroke="#e2bd6e" stroke-opacity=".6" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round"/>
+    <ellipse cx="${cx}" cy="${cy}" rx="${rx * .47}" ry="${ry * .47}" fill="none" stroke="#e2bd6e" stroke-opacity=".28" stroke-width="1.2"/>
+    <path class="spill" d="M${hx + 32} ${hy + 6}c22-6 40 6 38 22 18 4 20 22 4 28-4 16-30 18-40 4-20 4-34-10-26-24-8-16 6-32 24-30Z" fill="#7d0f22" style="transform-origin:${hx + 32}px ${hy + 8}px"/>
+    ${sets}<g class="cand" transform="translate(${cx} ${cy})"><ellipse cy="6" rx="26" ry="17" fill="#000" opacity=".3"/><ellipse rx="24" ry="16" fill="#8d6d30"/><ellipse cy="-2" rx="19" ry="12" fill="#e2bd6e"/><path d="M-6-4V-34h12V-4q-6 4-12 0Z" fill="#f4ecd8"/><path class="flm" d="M0-62C7-51 8-46 6-40 4-35-4-35-6-40-8-46-5-50 0-62Z" fill="#ffd27a"/><path class="flm" d="M0-52C3-46 4-43 3-40 1-37-1-37-3-40-4-43-2-46 0-52Z" fill="#fff6dc"/></g>
+    <ellipse class="cel" cx="${cx}" cy="${cy - 30}" rx="${rx * 1.25}" ry="${ry * 1.5}" fill="url(#ceL)"/>
+    ${busts}<g class="ths" fill="none" stroke="#d5283f" stroke-width="2.6">${thr}</g>${clues}${envs}${vots}
+    <rect class="blk" x="-4000" y="-2000" width="9000" height="5000" fill="#02030a"/>
+    <ellipse class="spt" rx="${r * 2.1}" ry="${r * 2.1}" fill="url(#ceS)"/>
+    <g class="fin"><path d="M-74-46H74V50H-74Z" fill="#000" opacity=".35" transform="translate(4 10)"/><path d="M-74-46H74V50H-74Z" fill="#cdb98e"/><path class="flb" d="M-74-46L0-104 74-46Z" fill="#d9c69c" stroke="#c5a96b" stroke-width="1.4"/><g class="let"><rect x="-62" y="-52" width="124" height="96" rx="2" fill="#fffaf0"/><text y="-24" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="25" font-style="italic" fill="#3b2a1a">È stato…</text><path d="M-44-6H44M-44 6H30" stroke="#b9a680" stroke-width="3" stroke-linecap="round"/></g><path d="M-74-46L0 10 74-46V50H-74Z" fill="#f3e8d0" stroke="#c5a96b" stroke-width="1.4"/><path d="M-74 50L-14 0M74 50L14 0" stroke="#c5a96b" stroke-width="1.4"/><path class="flp" d="M-74-46L0 14 74-46Z" fill="#e6d6b2" stroke="#c5a96b" stroke-width="1.4"/><g class="se1"><path d="M0-10a17 17 0 0 0 0 34l-4-9 5-7-5-8Z" fill="#b8142c"/></g><g class="se2"><path d="M0-10a17 17 0 0 1 0 34l-4-9 5-7-5-8Z" fill="#a31127"/></g></g></svg>`;
+}
+const ceHTML = () => `<section class="cena" id="come" aria-labelledby="ce-h"><div class="cest"><div class="wrap cew"><div class="cetx"><h2 id="ce-h">Una cena, dall'inizio alla fine</h2><p class="lead">Da ${MIN_P} a ${MAX_P} persone, circa due ore e mezza. Servono una tavola, una cena vera e un telefono.</p>
+  <ol class="celi">${CEN.map((c, i) => `<li data-i="${i}"><button data-a="cego" data-i="${i}"><span>${c[0]}</span></button><div class="ceb"><div><h3>${c[1]}</h3><p>${c[2]}</p></div></div></li>`).join("")}</ol></div><div class="cevi" id="cevi"></div></div></div></section>`;
+function ceInit() {
+  if (CE) { cancelAnimationFrame(CE.raf); if (CE.io) CE.io.disconnect(); } CE = null;
+  const box = document.querySelector(".cena"); if (!box) return;
+  CE = { box, raf: 0, cur: -1, vis: false, mob: null, st: -1, li: [...box.querySelectorAll(".celi li")] };
+  ceSize();
+  if (RM() || !("IntersectionObserver" in window)) { box.classList.add("still"); ceSet(.66); return; }
+  CE.io = new IntersectionObserver(es => { if (!CE) return; CE.vis = es[0].isIntersecting; if (CE.vis && !CE.raf) CE.raf = requestAnimationFrame(ceLoop); }); CE.io.observe(box);
+}
+function ceSize() {
+  if (!CE) return; const mob = innerWidth < 860; if (mob === CE.mob) return; CE.mob = mob;
+  const v = document.getElementById("cevi"); v.innerHTML = ceSvg(mob);
+  const q = s => v.querySelector(s), qa = s => [...v.querySelectorAll(s)], num = e => Object.assign({ el: e }, Object.fromEntries(["x", "y", "r", "i", "j"].map(k => [k, +e.dataset[k] || 0])));
+  Object.assign(CE, { G: ceGeo(mob), sv: q("svg"), cv: qa(".cv").map(num), cb: qa(".cb"), wine: qa(".wine"), cc: qa(".cc").map(num), th: qa(".th"), vt: qa(".vt").map(num), blk: q(".blk"), spill: q(".spill"), cel: q(".cel"), flm: qa(".flm"), spt: q(".spt"), fin: q(".fin"), flp: q(".flp"), flb: q(".flb"), let: q(".let"), se1: q(".se1"), se2: q(".se2") });
+  if (CE.cur >= 0) ceSet(CE.cur);
+}
+function ceLoop() {
+  CE.raf = 0; if (!CE || !CE.vis) return;
+  const r = CE.box.getBoundingClientRect(), span = r.height - innerHeight, to = clamp(-r.top / Math.max(1, span));
+  const nx = CE.cur < 0 ? to : CE.cur + (to - CE.cur) * .16, done = Math.abs(to - nx) < .0004;
+  if (nx !== CE.cur) ceSet(done ? to : nx);
+  CE.raf = requestAnimationFrame(ceLoop);
+}
+function ceSet(p) {
+  const M = CE, G0 = M.G, { cx, cy, rx, ry, ox, oy, r } = G0, k = (a, b) => clamp((p - a) / (b - a)); M.cur = p;
+  let st = 0; for (let i = 0; i < 6; i++) if (p >= CEW[i]) st = i;
+  if (st !== M.st) { M.st = st; M.box.dataset.st = st; M.li.forEach((l, i) => { l.classList.toggle("on", i === st); l.classList.toggle("done", i < st); const b = l.firstElementChild; if (i === st) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); }); }
+  M.box.dataset.f = p < .545 ? 1 : p < .635 ? 2 : 3;
+  M.box.style.setProperty("--cp", p.toFixed(4));
+  /* buste: dal centro a ogni posto, poi si aprono e spariscono in mano a chi siede */
+  M.cv.forEach((e, i) => { const u = E.o(k(.012 + i * .011, .075 + i * .011)), o = E.io(k(.155 + i * .006, .2 + i * .006)), x = lerp(cx, e.x, u), y = lerp(cy - 40, e.y, u) - Math.sin(u * Math.PI) * 60 - o * 26; e.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(e.r + (1 - u) * 200).toFixed(1)}) scale(${(lerp(.3, 1, u) * (1 - o * .3)).toFixed(3)})`); e.el.style.opacity = (Math.min(1, u * 3) * (1 - o)).toFixed(3); });
+  /* ospiti */
+  const gone = E.io(k(.335, .35)), acc = k(.74, .84);
+  M.cb.forEach((e, i) => { const u = E.o(k(i ? .16 + i * .009 : .02, i ? .215 + i * .009 : .07)), inn = e.firstElementChild, h = !i; e.style.opacity = u.toFixed(3); const tilt = h ? gone * 16 : 0, toast = Math.sin(k(.25, .3) * Math.PI) * 6; inn.setAttribute("transform", `translate(0 ${((1 - u) * 26 - toast + (h ? gone * 8 : 0)).toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${lerp(.7, 1, u).toFixed(3)})`); e.classList.toggle("dead", h && gone > .5); const hot = (i === 7 || i === 4 || i === 2) && p > .5 && p < .72 || (i === 4 || i === 7) && acc > .4 && p < .86; e.classList.toggle("hot", hot); });
+  M.wine.forEach((e, i) => e.setAttribute("r", (7 * E.o(k(.2 + i * .004, .24 + i * .004)) * (i ? 1 - .55 * k(.46, .86) : 1 - gone)).toFixed(2)));
+  /* buio, candela, vino */
+  const dark = E.io(k(.315, .335)) * (1 - E.io(k(.37, .405))), flick = Math.max(1 - dark * 1.05, 0), night = E.io(k(.865, .9)) * .58;
+  M.blk.style.opacity = Math.max(dark * .97, night).toFixed(3); M.cel.style.opacity = (flick * (1 - night * .5)).toFixed(3); M.flm.forEach(e => { e.style.opacity = flick > .1 ? 1 : 0; });
+  M.spill.style.transform = `scale(${E.o(k(.34, .46)).toFixed(3)})`;
+  /* indizi e filo rosso */
+  const clr = E.io(k(.715, .745));
+  M.cc.forEach((e, j) => { const u = E.o(k(.465 + j * .085, .505 + j * .085)); e.el.setAttribute("transform", `translate(${e.x} ${(e.y - (1 - u) * 90).toFixed(1)}) rotate(${(e.r + (1 - u) * 24).toFixed(1)}) scale(${lerp(1.7, 1, u).toFixed(3)})`); e.el.style.opacity = (Math.min(1, u * 2) * (1 - clr)).toFixed(3); });
+  M.th.forEach((e, j) => { const a = [.505, .59, .61, .675, .69][j]; e.style.strokeDashoffset = (1 - k(a, a + .028)).toFixed(3); e.style.opacity = (k(a, a + .004) * (1 - clr)).toFixed(3); });
+  /* voti: ogni sigillo parte da chi vota e finisce davanti a chi viene accusato */
+  M.vt.forEach((e, i) => { const u = E.io(k(.745 + i * .01, .79 + i * .01)), t = i === 6 ? 4 : i === 3 || i === 1 || i === 4 ? 7 : 4, a = (-90 + (t === e.i ? 11 - t : t) * 40) * Math.PI / 180, n = i % 4, tx = cx + Math.cos(a) * ox * .985 + (n - 1.5) * 21, ty = cy + Math.sin(a) * oy + r * .82 + (n % 2) * 5; e.el.setAttribute("transform", `translate(${lerp(e.x, tx, u).toFixed(1)} ${(lerp(e.y, ty, u) - Math.sin(u * Math.PI) * 46).toFixed(1)}) scale(${lerp(.4, 1, Math.min(1, u * 2)).toFixed(3)})`); e.el.style.opacity = (k(.74 + i * .01, .752 + i * .01) * (1 - E.io(k(.862, .885)))).toFixed(3); });
+  /* busta finale: il fascio di luce passa su ogni ospite, poi si ferma sulla busta */
+  const f0 = E.o(k(.87, .905)), brk = E.io(k(.925, .955)), sw2 = k(.875, .965), ang = (-50 + sw2 * 320) * Math.PI / 180, home = E.io(k(.955, .985));
+  M.fin.setAttribute("transform", `translate(${cx} ${(cy + 14 + (1 - f0) * 90).toFixed(1)}) scale(${(lerp(.3, mobS(M.mob), f0)).toFixed(3)})`); M.fin.style.opacity = f0.toFixed(3);
+  M.se1.setAttribute("transform", `translate(${(-26 * brk).toFixed(1)} ${(22 * brk * brk).toFixed(1)}) rotate(${(-38 * brk).toFixed(1)})`); M.se2.setAttribute("transform", `translate(${(26 * brk).toFixed(1)} ${(28 * brk * brk).toFixed(1)}) rotate(${(44 * brk).toFixed(1)})`); M.se1.style.opacity = M.se2.style.opacity = (1 - k(.95, .97)).toFixed(3);
+const fo = E.io(k(.945, .97)); M.flp.setAttribute("transform", `translate(0 ${(-46 * Math.min(1, fo * 2)).toFixed(1)}) scale(1 ${Math.max(0, 1 - fo * 2).toFixed(3)})`); M.flb.setAttribute("transform", `translate(0 ${(-46 * (1 - clamp(fo * 2 - 1))).toFixed(1)}) scale(1 ${clamp(fo * 2 - 1).toFixed(3)})`); M.let.setAttribute("transform", `translate(0 ${(-58 * E.o(k(.965, .995))).toFixed(1)})`);
+  M.spt.style.opacity = (k(.872, .885)).toFixed(3); M.spt.setAttribute("transform", `translate(${lerp(cx + Math.cos(ang) * ox, cx, home).toFixed(1)} ${lerp(cy + Math.sin(ang) * oy, cy - 20, home).toFixed(1)}) scale(${lerp(1, 1.9, home).toFixed(3)})`);
+}
+const mobS = m => m ? 1.25 : 1.4;
+function ceGo(i) { if (!CE) return; const r = CE.box.getBoundingClientRect(), m = [.1, .27, .43, .69, .845, .998][i]; if (CE.box.classList.contains("still")) { ceSet(m); return; } scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * m, behavior: "smooth" }); }
+addEventListener("resize", () => ceSize());
 
 /* motore della scena */
 let MB = null;
@@ -1926,7 +2069,7 @@ function mbInit() {
   const q = s => box.querySelector(s), qa = s => [...box.querySelectorAll(s)];
   MB = { box, st: q(".mstage"), bkw: q("#bkw"), book: q("#book"), cover: q("#cover"), gut: q(".bk-gut"), glow: q("#mglow"), pops: qa(".pop"), wds: qa(".wd"), beam: q("#mbeam"), iris: q("#miris"), dark: q("#mdark"), cards: qa(".card"), pgs: qa(".pgc"), title: q("#mtitle"), fin: q("#fin6"), caps: qa(".mcap"), rail: qa(".rail button"), skip: q("#mskip"),
     fl: qa(".flt"), fd: qa(".fd"), cvB: q("#mdB"), cvF: q("#mdF"), last: 0, raf: 0, parts: [], W: 0, H: 0 };
-  MB.wl = MB.wds.map(w => ({ el: w, f: w.querySelector(".wf"), L: [1, 2, 3, 4].map(n => w.querySelector(".L" + n)), gond: w.querySelector(".gond"), paper: w.querySelector(".wpaper"), shade: w.querySelector(".wshade") }));
+  MB.wl = MB.wds.map(w => ({ el: w, f: w.querySelector(".wf"), L: [1, 2, 3, 4, 5].map(n => w.querySelector(".L" + n)), mv: [...w.querySelectorAll("[data-mv]")].map(el => ({ el, v: el.dataset.mv.split(",").map(Number), s: (el.dataset.ms || "1,1").split(",").map(Number) })), gond: w.querySelector(".gond"), paper: w.querySelector(".wpaper"), shade: w.querySelector(".wshade") }));
   const r = rng(4242);
   MB.vec = MB.fl.map(() => ({ x: (r() - .5) * 520, y: -120 - r() * 380, z: 120 + r() * 420, rot: (r() - .5) * 220, d: r() * .55 }));
   mbSize();
@@ -1985,15 +2128,18 @@ function mbSet(p, now) {
   M.wl.forEach((w, i) => {
     const [a, b] = WIN[i], on = p >= a - .005 && p <= b + .005;
     w.el.style.visibility = on ? "visible" : "hidden"; if (!on) return;
-    const lp = k(a, b), dep = [.35, .8, 1.5, 2.3];
-    w.L.forEach((g, j) => { if (g) g.setAttribute("transform", `translate(${((.5 - lp) * 70 * dep[j]).toFixed(1)} ${((.5 - lp) * 22 * dep[j]).toFixed(1)})`); });
+    const lp = k(a, b), dep = [.35, .8, 1.5, 2.3, 3.4], dol = [.03, .1, .16, .24, .46];
+    const cam = (j, up) => { const z = 1 + dol[j] * lp; return `translate(${((.5 - lp) * 70 * dep[j] + 800 * (1 - z)).toFixed(1)} ${(((.5 - lp) * 22 + up) * dep[j] + 470 * (1 - z)).toFixed(1)}) scale(${z.toFixed(4)})`; };
+    /* la camera avanza dentro la scena: più un piano è vicino, più cresce */
+    w.L.forEach((g, j) => { if (g) g.setAttribute("transform", cam(j, 0)); });
+    w.mv.forEach(m => { const q = E.s(clamp((lp - .12) / .8)); m.el.setAttribute("transform", `translate(${lerp(m.v[0], m.v[2], q).toFixed(1)} ${lerp(m.v[1], m.v[3], q).toFixed(1)}) scale(${lerp(m.s[0], m.s[1], q).toFixed(3)})`); });
     if (w.gond) w.gond.setAttribute("transform", `translate(${(260 + lp * 820).toFixed(0)} 770)`);
     let tr = "", o = 1, shade = 0;
     if (i === 0) { const z = E.o(k(.3, .37)), pt = E.io(k(.42, .47)); o = k(.3, .345); tr = `rotateY(${(-178 * pt).toFixed(2)}deg) scale(${lerp(1.5, 1, z).toFixed(4)})`; shade = pt * .6; w.el.style.transformOrigin = pt > 0 ? "0 50%" : "50% 45%"; }
     if (i === 1) { shade = (1 - E.io(k(.42, .47))) * .55; }
     if (i === 2) { const x = xb + 7; w.el.style.clipPath = `polygon(0 0,${x.toFixed(2)}% 0,${(x - 14).toFixed(2)}% 100%,0 100%)`; }
     if (i === 3) { const rr = E.io(k(.63, .675)) * Math.hypot(vw, vh) * .62; w.el.style.clipPath = `circle(${rr.toFixed(1)}px at 50% 52%)`; }
-    if (i === 4) { const up = E.o(k(.73, .775)); tr = `translateY(${((1 - up) * 102).toFixed(2)}%)`; w.paper.style.opacity = (1 - E.io(k(.758, .795))).toFixed(3); w.L.forEach((g, j) => { if (g) g.setAttribute("transform", `translate(${((.5 - lp) * 70 * dep[j]).toFixed(1)} ${(((.5 - lp) * 22 + (1 - E.o(k(.77, .82))) * 60) * dep[j]).toFixed(1)})`); }); }
+    if (i === 4) { const up = E.o(k(.73, .775)); tr = `translateY(${((1 - up) * 102).toFixed(2)}%)`; w.paper.style.opacity = (1 - E.io(k(.758, .795))).toFixed(3); const up5 = (1 - E.o(k(.77, .82))) * 60; w.L.forEach((g, j) => { if (g) g.setAttribute("transform", cam(j, up5)); }); }
     w.el.style.opacity = o.toFixed(3); w.el.style.transform = tr; if (w.shade) w.shade.style.opacity = shade.toFixed(3);
   });
   const bx = xb;
@@ -3416,7 +3562,7 @@ function reveal(root, anim) {
   if (!anim || RM() || !("IntersectionObserver" in window)) return;
   io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px", threshold: .06 });
   const cnt = new Map();
-  root.querySelectorAll(".tile, .case, .envt, .sc, .person, .steps4 li, .mode, .figs, .hls li, .pchip").forEach(el => {
+  root.querySelectorAll(".tile, .case, .envt, .sc, .person, .mode, .hls li, .pchip").forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight * .92) return;
     const p = el.parentElement, k = cnt.get(p) || 0; cnt.set(p, k + 1); el.style.setProperty("--i", Math.min(k, 6)); el.classList.add("rv"); io.observe(el);
   });
@@ -3482,7 +3628,7 @@ function render() {
   topSync();
   const on = document.querySelector(".courses .cs.on"), m = on && on.parentElement;
   if (on && m.scrollWidth > m.clientWidth) m.scrollLeft = on.offsetLeft - (m.clientWidth - on.offsetWidth) / 2;
-  mbInit();
+  mbInit(); ceInit();
   reveal(v, anim);
   bindHold();
   if (freshReveal) { freshReveal = false; setTimeout(fxBurst, 250); }
@@ -3590,6 +3736,7 @@ document.addEventListener("click", ev => {
   else if (a === "cine-tog") { P.cine = !P.cine; saveP(); render(); setSync(); toast(P.cine ? "Cinematiche attive" : "Cinematiche spente"); }
   else if (a === "snd-tog") sndToggle();
   else if (a === "set-open") { muClose(); setOpen(); }
+  else if (a === "cego") ceGo(+b.dataset.i);
   else if (a === "mu-tog") { if (document.getElementById("mup").hidden) muOpen(); else muClose(); }
   else if (a === "mu-open") { setClose(); muOpen(); }
   else if (a === "mu-close") muClose();
