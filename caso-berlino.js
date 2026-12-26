@@ -1,14 +1,14 @@
 (window.CASI = window.CASI || []).push({
   id: "berlino", code: "S", genre: "Spionaggio", acc: "#ef6461", fx: "rain", world: "nove", year: 1961,
   title: "La notte del muro",
-  premise: "Berlino Ovest, notte tra il 12 e il 13 agosto 1961. In una villa sul confine, il colonnello Finch dei servizi segreti britannici ha promesso di trasmettere a Londra il nome di una talpa che brinda con lui. All'una i soldati dell'Est cominciano a chiudere la città con il filo spinato. Venti minuti dopo Finch è morto in sala radio.",
+  premise: "Berlino Ovest, notte tra il 12 e il 13 agosto 1961. In una villa sul confine, il colonnello Finch dei servizi segreti britannici ha annunciato che alle due Londra gli trasmetterà il nome di una talpa che brinda con lui. All'una i soldati dell'Est cominciano a chiudere la città con il filo spinato. Venti minuti dopo Finch è morto in sala radio.",
   hl: ["Spionaggio da Guerra fredda: tutti mentono sul proprio nome, quasi nessuno sul delitto.","Undici ombrelli neri quasi identici, e uno punge.","La notte in cui nacque il Muro, vista da una finestra."],
   sub: "Berlino, agosto 1961: spie, diplomatici e un ombrello che punge. Stanotte il confine si chiude.",
   place: "Villa Seeblick, Berlino Ovest, sul confine",
   era: "Notte tra il 12 e il 13 agosto 1961", tone: "Spionaggio da Guerra fredda", durata: "circa 2 ore e 30", min: 10,
   dress: "Guerra fredda: impermeabili, cappelli, occhiali scuri, tailleur anni Sessanta, uniformi, colbacchi, giornali con il buco per spiare. Un ombrello nero per tutti, se possibile.",
   menu: "Antipasto: aringhe e pane nero · Primo: zuppa di patate e würstel · Secondo: arrosto con cavolo rosso (o currywurst) · Dolce: krapfen o torta di mele berlinese · Caffè, vodka e whisky (uno per blocco).",
-  vittima: { nome: "Colonnello Harold Finch", desc: "Capo dell'ufficio dei servizi segreti britannici a Berlino. Gentiluomo inglese, giocatore di scacchi, non si fida di nessuno. Stanotte sapeva il nome di una talpa." },
+  vittima: { nome: "Colonnello Harold Finch", desc: "Capo dell'ufficio dei servizi segreti britannici a Berlino. Gentiluomo inglese, giocatore di scacchi, non si fida di nessuno. Stanotte stava per sapere il nome di una talpa." },
   art: `<path class="m" d="M8 140 H232"/><path d="M8 104 H232 M8 104 v36 M232 104 v36"/><path class="m" d="M40 104 v36 M80 104 v36 M120 104 v36 M160 104 v36 M200 104 v36"/>
     <path class="a" d="M8 98 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6"/>
     <path d="M190 104 V40 h10 V104"/><path class="glow fa" d="M195 46 L120 92 L150 98 Z" style="opacity:.35"/><circle class="fg" cx="195" cy="44" r="4"/>
@@ -16,7 +16,7 @@
   steps: [
     { k: "aperitivo", course: "Aperitivo", title: "Un ricevimento sul confine",
       cine: [["wall", "Berlino, 12 agosto 1961."], ["toast", "Whisky per l'Ovest, vodka per l'Est."]],
-      read: "Benvenuti a Villa Seeblick, l'ultima casa di Berlino Ovest prima del confine: dalle finestre si vede il settore sovietico. Stasera la contessa Hildegard von Seeblick ospita il ricevimento estivo del colonnello Harold Finch, capo dei servizi segreti britannici a Berlino. Diplomatici, giornalisti, artisti e, ovviamente, spie di tutti i colori.\nDalle 21:00 piove a dirotto. A cena Finch ha alzato il bicchiere: «Alle due di notte trasmetterò a Londra il nome di una talpa. Una talpa che stasera brinda con noi».\nI soldati occupano le strade, la villa è sorvegliata: nessuno esce fino all'alba. Ognuno si presenti: nome, nazionalità (vera o falsa) e mestiere (vero o falso)." },
+      read: "Benvenuti a Villa Seeblick, l'ultima casa di Berlino Ovest prima del confine: dalle finestre si vede il settore sovietico. Stasera la contessa Hildegard von Seeblick ospita il ricevimento estivo del colonnello Harold Finch, capo dei servizi segreti britannici a Berlino. Diplomatici, giornalisti, artisti e, ovviamente, spie di tutti i colori.\nDalle 21:00 piove a dirotto. A cena Finch ha alzato il bicchiere: «Alle due di notte Londra mi trasmetterà il nome di una talpa. Una talpa che stasera brinda con noi».\nLa villa è sorvegliata e il cancello è chiuso a chiave: nessuno esce fino all'alba. Ognuno si presenti: nome, nazionalità (vera o falsa) e mestiere (vero o falso)." },
     { k: "delitto", course: "Il delitto", title: "Il filo spinato",
       cine: [["searchlight", "L'una di notte. I riflettori si accendono."], ["wall", "Stanno chiudendo il confine."], ["body", "Il colonnello Finch è morto."]],
       read: "All'una di notte il maggiordomo entra di corsa: «Stanno chiudendo il confine!». Tutti corrono alla grande finestra del salone. Sotto la pioggia, alla luce dei riflettori, i soldati della Germania Est srotolano chilometri di filo spinato in mezzo alla strada. Nessuno parla. Qualcuno piange.\nAll'una e dieci il colonnello Finch si stacca dalla finestra: «Vado in sala radio. Londra deve saperlo subito».\nAll'una e venticinque lo trovano in sala radio, accasciato sul tavolo, con le cuffie ancora in testa. Morto.\nFuori il confine si è chiuso, e con lui tutte le strade. Chi ha ucciso Finch è a questa tavola, e domani potrebbe essere dall'altra parte del muro." },
@@ -24,15 +24,15 @@
       cine: [["cloche", "Aringhe e pane nero."], ["umbrella", "Undici ombrelli neri. Uno punge."]],
       read: "Il commissario della polizia di Berlino Ovest prende in mano la situazione. Regola della serata: ognuno può tacere o mentire sui propri segreti, ma solo l'assassino può mentire su dove era e cosa ha visto attorno al delitto.",
       clues: [
-        "Finch non è morto d'infarto: sul polpaccio destro ha un minuscolo foro, come la puntura di uno spillo. Il veleno ha agito in una ventina di minuti. All'una, quando tutti erano stretti alla finestra a guardare i soldati, qualcuno l'ha punto.",
+        "Finch non è morto d'infarto: sul polpaccio destro ha un minuscolo foro, come la puntura di uno spillo. Il veleno ha agito in un quarto d'ora. All'una, quando tutti erano stretti alla finestra a guardare i soldati, qualcuno l'ha punto.",
         "Nel portaombrelli all'ingresso ci sono undici ombrelli neri, quasi identici. Uno ha la punta svitata: dentro c'è un meccanismo a molla con un ago. La tela e il manico sono perfettamente asciutti: stasera quell'ombrello non è uscito sotto la pioggia, che è cominciata alle 21:00."
       ] },
     { k: "atto", course: "Primo", title: "Il messaggio di Londra",
       cine: [["radio", "Un messaggio decifrato a metà."], ["letter", "Il registro degli arrivi."]],
       read: "Arriva la zuppa di patate. Qualcuno è entrato in sala radio e ha trovato un foglio sotto il telegrafo, e il maggiordomo ha portato il registro della villa...",
       clues: [
-        "Sotto il telegrafo c'è un messaggio arrivato da Londra alle 23:30, decifrato a mano da Finch: «Il Gheppio è al vostro ricevimento. Parla russo come una madrelingua, ma finge di non capirne una parola. Il nome completo alle 2.»",
-        "Registro degli arrivi della villa: prima delle 21:00, quando ha cominciato a piovere, sono arrivati solo il colonnello Finch con la moglie Ingrid, in auto, fino dentro il garage; la segretaria Margaret Lane, alle 20:15; il giornalista Jack Doyle, alle 20:40. Tutti gli altri sono arrivati dopo, sotto il diluvio."
+        "Sotto il telegrafo c'è un messaggio arrivato da Londra alle 21:30, decifrato a mano da Finch: «Il Gheppio è al vostro ricevimento. Parla russo come una madrelingua, ma finge di non capirne una parola. Il nome completo alle 2.»",
+        "Registro degli arrivi della villa: prima delle 21:00, quando ha cominciato a piovere, sono arrivati solo il colonnello Finch con la moglie Ingrid, in auto, fino dentro il garage e senza ombrelli; la segretaria Margaret Lane, alle 20:15; il giornalista Jack Doyle, alle 20:40. Tutti gli altri sono arrivati dopo, sotto il diluvio. Gli ombrelli di casa sono in guardaroba: nel portaombrelli ci sono solo quelli degli ospiti."
       ] },
     { k: "atto", course: "Secondo", title: "Cenere in sala radio",
       cine: [["fire", "Cenere nel camino della sala radio."], ["key", "Una cassaforte aperta con la combinazione."]],
@@ -49,9 +49,9 @@
   sol: {
     chi: "margaret",
     movente: "Margaret Lane, la fedele segretaria di Finch, è il Gheppio: si chiama Marina Lebedeva, è nata a Leningrado nel 1928 e lavora per il KGB da più di dieci anni. Alle 2 Londra avrebbe trasmesso il suo nome: Finch doveva morire prima, e il fascicolo sparire.",
-    metodo: "Margaret è arrivata alle 20:15, prima della pioggia, con il suo ombrello truccato. All'una, quando tutti si sono stretti alla finestra, si è messa alla destra di Finch e gli ha punto il polpaccio con l'ago avvelenato. Ha rimesso l'ombrello nel portaombrelli. Mentre Finch moriva in sala radio, lei è entrata, ha aperto la cassaforte con la combinazione, ha preso il fascicolo «Gheppio» e l'ha bruciato nel camino, che però non ha bruciato tutto.",
+    metodo: "Margaret è arrivata alle 20:15, prima della pioggia, con il suo ombrello truccato. All'una, quando tutti si sono stretti alla finestra, si è messa alla destra di Finch e gli ha punto il polpaccio con l'ago avvelenato. Ha rimesso l'ombrello nel portaombrelli. All'una e un quarto, quando Finch era già morto in sala radio, lei è entrata, ha aperto la cassaforte con la combinazione, ha preso il fascicolo «Gheppio» e l'ha bruciato nel camino, che però non ha bruciato tutto.",
     prove: [
-      "L'ombrello truccato è asciutto: è arrivato prima delle 21:00, con Finch, Ingrid, Margaret o Jack. Finch e Ingrid sono arrivati in auto fino al garage.",
+      "L'ombrello truccato è asciutto: è arrivato prima delle 21:00, con Finch, Ingrid, Margaret o Jack. Finch e Ingrid sono arrivati in auto fino al garage, senza ombrelli, e quello di Jack è nella sua stanza.",
       "Il Gheppio finge di non capire il russo: Jack lo parla apertamente, Margaret dice di non saperne una parola ma ha riso alla barzelletta russa di Orlov.",
       "La cassaforte è stata aperta con la combinazione: la conoscevano solo Finch e la sua segretaria.",
       "Il fascicolo bruciato parla di una donna nata a Leningrado nel 1928: Margaret dice di essere di Manchester, ma ha quell'età."
@@ -202,7 +202,7 @@
       know: ["Margaret Lane è venuta da te un mese fa: voleva sapere se il tuo convento accoglie «persone che devono cambiare nome»."],
       acts: ["Benedici la zuppa e chiedi a [[brandt]] se ha paura.", "Racconta la domanda di [[margaret]] di un mese fa.", "Prega per il colpevole, guardandolo negli occhi."] },
     { id: "kessler", n: "Max Kessler", r: "Il fotografo della Bild", core: 0, g: "m",
-      pub: "Fotografo di cronaca, sul tetto della villa per fotografare il filo spinato.",
+      pub: "Fotografo di cronaca, salito sul tetto di fronte alla villa per fotografare il filo spinato.",
       look: "Macchina fotografica con flash, giubbotto bagnato.",
       sec: "Vendi le foto anche ai giornali dell'Est.",
       obj: ["«Scattare» tre foto durante la cena.", "Non far scoprire a chi vendi.", "Avere la foto della notte."],

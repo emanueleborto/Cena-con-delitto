@@ -4,7 +4,7 @@
   sub: "Un tendone nella nebbia, artisti con doni veri e una voce che parla dopo la morte.",
   place: "Gran Circo Meraviglia, alle porte di Ferrara",
   era: "Ottobre 1928", tone: "Mistero circense con poteri", durata: "circa 2 ore e 30", min: 10,
-  premise: "Il Gran Circo Meraviglia gira la pianura padana da trent'anni, e nasconde un segreto: alcuni dei suoi artisti hanno doni veri. La mentalista legge davvero i pensieri, la cartomante vede davvero il futuro, il domatore parla davvero con i leoni. Stasera, dopo l'ultimo spettacolo della stagione, il direttore ha annunciato una «notizia che cambierà la vita di tutti». Alle dieci tutti sentono la sua voce. Ma il medico giura che a quell'ora era già morto.",
+  premise: "Il Gran Circo Meraviglia gira la pianura padana da trent'anni, e nasconde un segreto: alcuni dei suoi artisti hanno doni veri. La mentalista legge davvero i pensieri, la cartomante vede davvero il futuro, il domatore parla davvero con i leoni. Stasera, dopo l'ultimo spettacolo della stagione, il direttore ha annunciato una «notizia che cambierà la vita di tutti». Alle dieci tutti sentono la sua voce. Ma il veterinario del circo giura che a quell'ora era già morto.",
   hl: ["Un caso Arcano: gli artisti del circo hanno doni veri, e ognuno può usarli durante la cena.", "Un'impossibilità al centro del delitto: una voce sentita da tutti un quarto d'ora dopo la morte.", "Un testimone a quattro zampe: il leone ha visto tutto, ma solo il domatore sa farlo parlare."],
   powers: "Ogni artista ha un dono, descritto nella busta: si usa dalla scheda Serata passando il telefono, al massimo una volta per portata. I doni servono a leggere i pensieri, a vedere il futuro, a far tacere o a proteggere. Alcuni si usano una sola volta: scegliete bene il momento.",
   dress: "Circo anni Venti: costumi di paillettes, calzamaglie, mantelli da illusionista, cilindri, trucco da clown, baffi a manubrio, piume. Gli americani in completo da città.",
@@ -48,7 +48,7 @@
   ],
   sol: {
     chi: "echo",
-    movente: "Il direttore stava vendendo il circo e i suoi artisti al Museo dei Prodigi di Boston, dove sarebbero vissuti in vetrina come curiosità. Alle 21:30 ha detto a Madame Echo che lei sarebbe partita per prima, venduta al doppio. Echo, che ha passato l'infanzia esibita nelle fiere, ha giurato che nessuno l'avrebbe mai più chiusa in una vetrina.",
+    movente: "Il direttore stava vendendo il circo e i suoi artisti al Museo dei Prodigi di Boston, dove sarebbero vissuti in vetrina come curiosità. Stasera ha detto a Madame Echo che lei sarebbe partita per prima, venduta al doppio. Echo, che ha passato l'infanzia esibita nelle fiere, ha giurato che nessuno l'avrebbe mai più chiusa in una vetrina.",
     metodo: "Alle 21:35 Echo è entrata nel carrozzone. Dopo la notizia, ha colpito il direttore con il suo bastone. Alle 21:42 è uscita. Alle 22:00, nascosta dietro il carrozzone sotto la pioggia, ha imitato la sua voce nel megafono con il suo dono, per spostare l'ora del delitto e costruirsi un alibi. Poi ha gettato il megafono nel fango e se n'è andata, lasciando le impronte dei suoi stivaletti.",
     prove: [
       "Il direttore era morto prima delle 21:45: la voce delle 22:00 era imitata, e il dono di imitare le voci è di Madame Echo.",
@@ -62,7 +62,7 @@
     { id: "echo", n: "Madame Echo", r: "La ventriloqua", core: 1, g: "f", killer: 1,
       pow: { n: "Voce rubata", t: "free", u: 1, d: "Per una volta parli con la voce di un altro: annunci una frase come se l'avesse detta lui, e lui non può smentirla fino alla prossima portata." },
       pub: "Ventriloqua di Vienna, con il suo pupazzo Fagiolino che dice tutto quello che lei non dice. In pista fa parlare i bicchieri, le sedie, perfino il pubblico. Il suo dono, dicono, è solo tecnica.",
-      look: "Abito nero con le paillettes, stivaletti con il tacco, rossetto color ciliegia, un pupazzo (o un calzino con gli occhi).",
+      look: "Abito nero e guanti neri con le paillettes, stivaletti con il tacco, rossetto color ciliegia, un pupazzo (o un calzino con gli occhi).",
       sec: "Il tuo dono è vero: puoi imitare qualsiasi voce, alla perfezione. Da bambina ti esibivano nelle fiere come un fenomeno, chiusa in una gabbia di vetro. Stasera il direttore ti ha detto che ti avrebbe venduta per prima al Museo dei Prodigi.",
       obj: ["Non farti scoprire.", "Far ricadere i sospetti su [[fumino]], [[tito]] o [[zarina]].", "Usare la tua Voce rubata per confondere le acque."],
       know: ["[[fumino]] non ha alibi tra le 21:35 e le 21:45, e odiava il direttore.", "[[tito]] era da solo con i leoni: nessuno può confermare dove fosse.", "[[zarina]] ha previsto la morte del direttore nelle carte, ieri, davanti a tutti."],
@@ -81,10 +81,10 @@
       look: "Frac, turbante o cilindro, sguardo fisso, mani alle tempie.",
       sec: "I tuoi trucchi sono un dono vero, ma da qualche anno è debole: senti solo frammenti. Ti vergogni a dirlo.",
       obj: ["Usare la Lettura del pensiero due volte.", "Non far scoprire che il tuo dono si sta spegnendo.", "Trovare il colpevole «leggendolo»."],
-      know: ["Dalle 21:30 alle 21:50 eri sul palco a leggere i pensieri di un gruppo di spettatori rimasti per la festa.", "Alle 21:30, passando davanti al carrozzone, hai colto un pensiero del direttore: «Due volte il prezzo, per quella che parla con la bambola»."],
+      know: ["Dalle 21:30 alle 21:50 eri sul palco a leggere i pensieri di un gruppo di spettatori rimasti per la festa.", "Poco prima delle 21:30, passando davanti al carrozzone, hai colto un pensiero del direttore: «Due volte il prezzo, per quella che parla con la bambola»."],
       acts: [
         "Indovina (a modo tuo) il numero pensato da qualcuno. Chiedi al fratello del direttore, [[annibale]], cosa pensava davvero di lui.",
-        "Usa la Lettura del pensiero su chi ti sembra nascondere qualcosa. Racconta il pensiero del direttore colto alle 21:30.",
+        "Usa la Lettura del pensiero su chi ti sembra nascondere qualcosa. Racconta il pensiero del direttore colto davanti al carrozzone.",
         "Esponi la tua lettura finale del colpevole. Se scoprono che il dono si spegne, ammettilo con un velo di tristezza."
       ] },
     { id: "zarina", n: "Zarina", r: "La cartomante", core: 1, g: "f",
@@ -115,13 +115,13 @@
       pow: { n: "Lingua delle bestie", t: "reveal", u: 1, d: "Gli animali del circo hanno visto tutto: fai svelare subito a tutti un indizio della prossima portata." },
       pub: "Domatore di leoni, frusta che non usa mai. Si dice che i leoni gli obbediscano perché lui parla con loro. È vero.",
       look: "Giacca rossa con alamari, stivali, frusta, baffi.",
-      sec: "Sultano, il leone, è vecchio e malato: il direttore voleva venderlo a un macello. Lo nascondi da una settimana.",
+      sec: "Sultano, il leone, è vecchio e malato: se il direttore lo avesse saputo, l'avrebbe venduto a un macello. Glielo nascondevi da una settimana.",
       obj: ["Proteggere Sultano.", "Usare la Lingua delle bestie al momento giusto.", "Far parlare il testimone più importante: il leone."],
-      know: ["Dalle 21:30 alle 22:00 eri con i leoni, nel serraglio, da solo.", "Alle 21:40 Sultano ha ruggito come non faceva da anni. Gli hai chiesto perché: ti ha detto che te lo racconta dopo cena, quando si calma."],
+      know: ["Dalle 21:30 alle 22:00 eri con gli altri leoni, nel serraglio, da solo. La gabbia di Sultano è più in là, accanto al carrozzone del direttore.", "Alle 21:40 Sultano ha ruggito come non faceva da anni. Gli hai chiesto perché: ti ha detto che te lo racconta dopo cena, quando si calma."],
       acts: [
         "Fai il domatore orgoglioso. Chiedi a [[nina]] se ha paura dei leoni.",
         "Ammetti che eri solo con i leoni. Racconta il ruggito delle 21:40. Usa la Lingua delle bestie se l'indagine si blocca.",
-        "Quando esce il testimone a quattro zampe, conferma e aggiungi: «Sultano non mente mai». Se scoprono che nascondi il leone, difendilo."
+        "Quando esce il testimone a quattro zampe, conferma e aggiungi: «Sultano non mente mai». Se scoprono che nascondevi la sua malattia, difendilo."
       ] },
     { id: "nina", n: "Nina Volante", r: "La trapezista", core: 1, g: "f",
       pow: { n: "Volo", t: "free", u: 1, d: "Voli sopra la tavola: per una portata puoi sederti tra due persone che parlano in privato, e devono lasciarti ascoltare." },
@@ -129,7 +129,7 @@
       look: "Body azzurro con le paillettes, scarpette da ginnasta, capelli raccolti.",
       sec: "Stai per scappare con un artista di un circo rivale. Hai già fatto la valigia.",
       obj: ["Usare il Volo almeno una volta.", "Non far scoprire la fuga.", "Trovare il colpevole prima di partire."],
-      know: ["Dalle 21:30 alle 21:45 eri al trapezio per il numero di festa: tutti ti guardavano.", "Dall'alto del trapezio, alle 21:42, hai visto una figura in nero uscire dal carrozzone del direttore e correre verso i carrozzoni degli artisti. Aveva qualcosa in braccio, come un bambino."],
+      know: ["Dalle 21:30 alle 21:45 eri al trapezio per il numero di festa: tutti ti guardavano.", "Dall'alto del trapezio, da un'apertura del tendone, alle 21:42 hai visto nella nebbia una figura in nero uscire dal carrozzone del direttore e correre verso i carrozzoni degli artisti. Aveva qualcosa in braccio, come un bambino."],
       acts: [
         "Fai la trapezista allegra. Chiedi a [[zarina]] cosa dicono le carte sul tuo futuro.",
         "Conferma il tuo alibi al trapezio. Usa il Volo per ascoltare una conversazione privata.",

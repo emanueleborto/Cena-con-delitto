@@ -35,7 +35,7 @@
         "Nello scarico dei rifiuti c'è un piccolo disturbatore elettromagnetico, con inciso il simbolo della Mano Grigia: una mano aperta. L'impulso delle 22:35 l'ha generato lui, non un potere. Chiunque poteva accenderlo."
       ] },
     { k: "atto", course: "Secondo", title: "Tre tradimenti",
-      cine: [["letter", "Un appunto nella tuta di Aurora."], ["eyes", "Lo scanner non si lascia ingannare."]],
+      cine: [["letter", "Un appunto nel mantello di Aurora."], ["eyes", "Lo scanner non si lascia ingannare."]],
       read: "Arriva la cotoletta. Il Direttore ha trovato un appunto nel mantello di Aurora, e il costruttore del caveau ha risposto alla chiamata d'emergenza. Ecco gli ultimi indizi: dopo questi avete tutto quello che serve.",
       clues: [
         "L'appunto di Aurora: «La talpa ha tradito tre volte. Napoli: c'eravamo io, Camaleonte, Gelo e Lampo. Torino: io, Camaleonte, Scintilla e Titania. Genova: io, Camaleonte, Miraggio e Spettro. A mezzanotte lo dico a tutti».",
@@ -49,7 +49,7 @@
   sol: {
     chi: "camaleonte",
     movente: "Camaleonte è la talpa della Mano Grigia: ha venduto le missioni di Napoli, Torino e Genova. Aurora l'aveva scoperta e a mezzanotte l'avrebbe smascherata davanti a tutti. Per lei voleva dire il carcere di massima sicurezza e la vendetta della Mano Grigia.",
-    metodo: "Alle 22:35 Camaleonte ha acceso il disturbatore della Mano Grigia per accecare le telecamere. Alle 22:38, con il suo potere, ha copiato alla perfezione il volto e gli occhi di Aurora, ha aperto il caveau dall'esterno ed è entrata. Ha aperto la cassaforte interna con la retina copiata, ha preso la Stella Nera e alle 22:40 ha colpito Aurora, che si è voltato verso se stesso senza capire. Poi ha gettato il disturbatore nello scarico ed è tornata alla festa.",
+    metodo: "Alle 22:35 Camaleonte ha acceso il disturbatore della Mano Grigia per accecare le telecamere. Con il suo potere ha copiato alla perfezione il volto e gli occhi di Aurora, si è messa un mantello dorato uguale al suo e alle 22:38 ha aperto il caveau dall'esterno ed è entrata. Ha aperto la cassaforte interna con la retina copiata, ha preso la Stella Nera e alle 22:40 ha colpito Aurora, che si è voltato verso se stesso senza capire. Poi ha gettato il disturbatore nello scarico ed è tornata alla festa.",
     prove: [
       "Il caveau è stato aperto dall'esterno con la retina di Aurora mentre lui era dentro: serviva qualcuno capace di copiare i suoi occhi.",
       "Lo scanner non si inganna con ologrammi o illusioni: Miraggio non poteva farlo, serviva un occhio vero, come quello di una mutaforma.",
@@ -72,7 +72,7 @@
         "Sull'appunto delle missioni: «In quelle missioni eravamo in tanti, e io ero sempre in seconda linea». Ricorda che il [[direttore]] poteva aprire la cassaforte. Usa il Cambio di pelle quando serve."
       ],
       killer_info: {
-        truth: "Alle 22:35 hai acceso il disturbatore della Mano Grigia. Alle 22:38 hai copiato volto e occhi di Aurora, hai aperto il caveau dall'esterno, hai aperto la cassaforte interna con la stessa retina e hai preso la Stella Nera. Alle 22:40 Aurora si è voltato e si è visto davanti se stesso: l'hai colpito. Hai gettato il disturbatore nello scarico e alle 22:46 eri di nuovo al bar.",
+        truth: "Alle 22:35 hai acceso il disturbatore della Mano Grigia. Hai copiato volto e occhi di Aurora, ti sei messa un mantello dorato uguale al suo e alle 22:38 hai aperto il caveau dall'esterno, hai aperto la cassaforte interna con la stessa retina e hai preso la Stella Nera. Alle 22:40 Aurora si è voltato e si è visto davanti se stesso: l'hai colpito. Hai gettato il disturbatore nello scarico e alle 22:46 eri di nuovo al bar.",
         tips: "Sei l'unica che può mentire sul delitto. Tutti pensano che il tuo potere sia debole: è il tuo travestimento migliore. Vinci se al voto finale non sei la più accusata."
       } },
     { id: "scintilla", n: "Scintilla", r: "La vigilante elettrica", core: 1, g: "f",
@@ -93,7 +93,7 @@
       look: "Tuta grigia, cappuccio, trucco pallido.",
       sec: "Il tuo potere non funziona sulle porte blindate rinforzate, come quella del caveau: non l'hai mai detto a nessuno.",
       obj: ["Usare il potere per ascoltare un segreto.", "Non far scoprire il limite del tuo potere, se possibile.", "Trovare la talpa."],
-      know: ["Dalle 22:30 eri sul tetto della torre a controllare il perimetro: alle 22:35 hai visto le luci delle telecamere spegnersi tutte insieme, e sei sceso attraverso i pavimenti per capire cosa succedeva.", "Alle 22:37, attraversando il soffitto del piano blindato, hai visto nel corridoio del caveau una figura con il mantello dorato di Aurora. Ma Aurora era sceso un minuto prima, e lo avevi visto entrare."],
+      know: ["Dalle 22:30 eri sul tetto della torre a controllare il perimetro: alle 22:35 hai visto le luci delle telecamere spegnersi tutte insieme, e sei sceso attraverso i pavimenti per capire cosa succedeva.", "Alle 22:37, attraversando il soffitto del piano blindato, hai visto nel corridoio del caveau una figura con il mantello dorato di Aurora. Ma Aurora era già dentro: lo avevi visto entrare nel caveau un minuto prima."],
       acts: [
         "Compari all'improvviso dietro qualcuno. Chiedi a [[titania]] perché ha fatto così tante foto con il sindaco.",
         "Racconta cosa hai visto alle 22:35 e alle 22:37: un secondo Aurora nel corridoio. Se ti chiedono del caveau, puoi rifiutarti di rispondere.",
@@ -107,7 +107,7 @@
       obj: ["Usare la Telepatia due volte.", "Non far scoprire chi non riesci a leggere.", "Trovare la talpa prima di mezzanotte."],
       know: ["Alle 22:35, quando si sono spenti gli schermi, eri al buffet con [[luce]], a parlare del successore. Il [[direttore]] si è allontanato subito per una telefonata.", "A cena hai colto un pensiero di Aurora: «Tre missioni, un solo nome»."],
       acts: [
-        "Fai la telepate calma. Chiedi a [[camaleonte]] di pensare forte a un numero, e fingi di non riuscire a leggerlo.",
+        "Fai la telepate calma. Chiedi a [[camaleonte]] di pensare forte a un numero, poi cambia discorso senza dire se l'hai letto.",
         "Conferma il tuo alibi al buffet. Usa la Telepatia su chi ti sembra più nervoso.",
         "Racconta il pensiero di Aurora colto a cena. Se ti chiedono chi non riesci a leggere, puoi rifiutarti, ma non mentire."
       ] },
@@ -117,7 +117,7 @@
       look: "Armatura (anche di cartone), mantello rosso, bracciali.",
       sec: "Ti candiderai a sindaca di Milano il mese prossimo: per questo vuoi la Medaglia dell'Alba.",
       obj: ["Ottenere (a parole) l'appoggio di tre vigilanti.", "Non far sapere della candidatura.", "Trovare la talpa: un sindaco deve dare l'esempio."],
-      know: ["Dalle 22:30 alle 22:50 eri in sala a sollevare il pianoforte per una foto con gli ospiti: tutti ti hanno vista.", "Nella missione di Torino, due anni fa, qualcuno avvertì la Mano Grigia del vostro arrivo: c'eravate in quattro."],
+      know: ["Dalle 22:30 alle 22:50 eri in sala a sollevare il pianoforte, con [[miraggio]] che suonava, per le foto con gli ospiti: tutti ti hanno vista.", "Nella missione di Torino, due anni fa, qualcuno avvertì la Mano Grigia del vostro arrivo: c'eravate in quattro."],
       acts: [
         "Fai la vigilante forte e carismatica, come in campagna elettorale. Chiedi a [[gelo]] perché non toglie mai la maschera.",
         "Conferma il tuo alibi con il pianoforte. Racconta il tradimento di Torino.",
@@ -129,7 +129,7 @@
       look: "Mantello viola, maschera da teatro, guanti bianchi.",
       sec: "Le tue illusioni stanno diventando instabili: a volte appaiono da sole. Hai paura di perdere il controllo.",
       obj: ["Usare l'Illusione su chi ti accusa.", "Non far scoprire che le illusioni ti sfuggono.", "Dimostrare che uno scanner non si inganna con un'illusione."],
-      know: ["Durante il blackout eri al pianoforte a suonare per la festa.", "Hai provato per gioco, un anno fa, a ingannare lo scanner del caveau con un'illusione di Aurora: è scattato l'allarme in mezzo secondo."],
+      know: ["Durante il blackout eri al pianoforte a suonare per la festa, anche mentre [[titania]] lo sollevava per le foto.", "Hai provato per gioco, un anno fa, a ingannare lo scanner del caveau con un'illusione di Aurora: è scattato l'allarme in mezzo secondo."],
       acts: [
         "Fai l'illusionista teatrale: «Vedete quel drago? No? Peccato». Chiedi a [[spettro]] se è vero che attraversa tutto.",
         "Quando tutti pensano a un'illusione per il registro del caveau, racconta la tua prova di un anno fa.",

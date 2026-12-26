@@ -63,7 +63,7 @@
       pow: { n: "Sguardo dello specchio", t: "mind", u: 1, d: "Ogni specchio è una finestra: l'app ti mostra in privato una cosa che sa la persona che scegli." },
       pub: "Insegna Illusione ad Arcanta da sessant'anni, eppure ne dimostra trenta: «Un'illusione ben fatta», dice ridendo. Elegante, ironica, adorata dagli studenti. Conosce la parola d'ordine della Biblioteca Proibita, come gli altri tre maestri anziani.",
       look: "Abito viola, guanti lunghi, uno specchietto appeso alla cintura.",
-      sec: "La tua giovinezza non è un'illusione: è rubata. Da un anno, a ogni luna nuova, compi il Rito della Spoliazione e strappi un po' di scintilla agli studenti mentre dormono. Il rettore l'aveva scoperto, e stanotte avrebbe fatto il tuo nome.",
+      sec: "La tua giovinezza, che un tempo era davvero un'illusione, ora è rubata. Da un anno, a ogni luna nuova, compi il Rito della Spoliazione e strappi un po' di scintilla agli studenti mentre dormono. Il rettore l'aveva scoperto, e stanotte avrebbe fatto il tuo nome.",
       obj: ["Non farti scoprire.", "Far ricadere i sospetti su [[morvan]] o su [[ilaria]].", "Scoprire con il tuo incantesimo chi sa troppo."],
       know: ["A cena [[ilaria]] ti ha confidato che alle 23:20 avrebbe fermato il grande orologio per tre minuti, per far durare la cometa.", "[[morvan]] ha litigato con il rettore la settimana scorsa: voleva diventare rettore al suo posto.", "Il tuo apprendista [[lorien]] è un disastro con le illusioni, ma gli altri non lo sanno."],
       acts: [

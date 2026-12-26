@@ -33,14 +33,14 @@
       cine: [["letter", "Una lettera di Scotland Yard."], ["vial", "Una boccetta che non viene dal castello."]],
       read: "Arriva il risotto al vino rosso. Nessuno ha il coraggio di commentare il colore. Il notaio ha aperto lo scrittoio del conte...",
       clues: [
-        "Nello scrittoio del conte c'è una lettera di Scotland Yard arrivata ieri: «Quanto alla signora di cui ci chiede informazioni: ha già sepolto due mariti, a Edimburgo e a Bath, entrambi morti nel sonno pochi giorni dopo le nozze, con il laudano. Ha cambiato nome due volte. Usa un titolo nobiliare che non le appartiene.»",
+        "Nello scrittoio del conte c'è una lettera di Scotland Yard arrivata stasera con l'ultima carrozza, ancora sigillata: il conte non ha fatto in tempo a leggerla. «Quanto alla signora di cui ci chiede informazioni: ha già sepolto due mariti, a Edimburgo e a Bath, entrambi morti nel sonno pochi giorni dopo le nozze, con il laudano. Ha cambiato nome due volte. Usa un titolo nobiliare che non le appartiene.»",
         "In castello c'è una sola bottiglia di laudano, nella farmacia del dottore: è piena e sigillata. Chi l'ha usato se l'è portato da fuori, in una boccetta da borsetta, di quelle che vendono le farmacie di Londra."
       ] },
     { k: "atto", course: "Secondo", title: "La forcina d'argento",
       cine: [["key", "Un baule inglese, mai aperto."], ["magnifier", "Qualcosa brilla tra i petali."]],
       read: "Arriva il gulasch. Fuori ulula il vento (o forse qualcos'altro). Ecco gli ultimi indizi: dopo questi avete tutto quello che serve.",
       clues: [
-        "Il nastro nero del paletto è stato tagliato da una veste da lutto. In castello ci sono due bauli con vesti da lutto: quello della baronessa Ilona, vedova da un anno, con un solo abito integro, e quello inglese di Lady Evelyn, che dice di non aver mai portato il lutto. Dentro ci sono due vesti da lutto già usate: una ha l'orlo tagliato.",
+        "Il nastro nero del paletto è stato tagliato da una veste da lutto. In castello ci sono due bauli con vesti da lutto: quello della baronessa Ilona, vedova da un anno, con un solo abito integro, e quello inglese di Lady Evelyn, che dice di aver perso un solo marito. Dentro ci sono due vesti da lutto già usate, una di una sartoria di Edimburgo e una di Bath: la seconda ha l'orlo tagliato.",
         "Tra i petali di rosa sulla bara c'è una forcina d'argento a forma di pipistrello. È il regalo di fidanzamento del conte, fatto fare apposta da un orafo di Budapest: ne esiste una sola."
       ] },
     { k: "accuse", course: "Dolce", title: "Prima dell'alba",
@@ -50,10 +50,10 @@
   ],
   sol: {
     chi: "evelyn",
-    movente: "«Lady Evelyn Ashcombe» è Agnes Pike, una vedova nera: ha già sposato e ucciso due mariti per l'eredità. Il conte aveva cominciato a sospettare e aveva scritto a Scotland Yard. Ma stamattina, convinto da lei, aveva firmato un testamento che lasciava tutto «alla futura moglie», anche se fosse morto prima delle nozze. Evelyn non poteva aspettare: l'avrebbe scoperta.",
+    movente: "«Lady Evelyn Ashcombe» è Agnes Pike, una vedova nera: ha già sposato e ucciso due mariti per l'eredità. Il conte aveva cominciato a sospettare e aveva scritto a Scotland Yard: la risposta è arrivata stasera, e non ha fatto in tempo a leggerla. Ma stamattina, convinto da lei, aveva firmato un testamento che lasciava tutto «alla futura moglie», anche se fosse morto prima delle nozze. Evelyn non poteva aspettare: l'avrebbe scoperta.",
     metodo: "Alle 23:55 Evelyn ha preparato il bicchiere della buonanotte con il laudano della sua boccetta londinese e l'ha fatto portare in cripta da Grigore alle 00:10. Alle 00:20, quando il conte dormiva, è scesa dalla scala della cappella con un paletto di frassino, legato con un nastro tagliato da una delle sue vecchie vesti da lutto, per far credere a un cacciatore di vampiri. Ha sparso i petali di rosa sulla bara e, chinandosi, ha perso la forcina d'argento. Alle 00:28 era di nuovo nella sua stanza.",
     prove: [
-      "Il laudano non viene dal castello ma da una boccetta londinese: Evelyn è l'unica arrivata da Londra.",
+      "Il laudano non viene dal castello ma da una boccetta da borsetta londinese: Evelyn viene dall'Inghilterra, e ieri aveva chiesto al dottore quanto ne serve per far dormire un uomo.",
       "La lettera di Scotland Yard parla di una dama con un titolo falso e due mariti morti nel sonno con il laudano.",
       "Il nastro del paletto viene da una veste da lutto con l'orlo tagliato, nel baule inglese di Evelyn.",
       "Tra i petali c'è la forcina a forma di pipistrello: ne esiste una sola, ed era nei capelli di Evelyn a cena."
@@ -70,7 +70,7 @@
       acts: [
         "Fai la fidanzata distrutta: piangi, svieni, chiedi i sali. Di' che a mezzanotte e venti eri in camera a pregare. Indica il professor [[vanhellen]]: «Lui voleva uccidere il mio Radu!».",
         "Quando esce il laudano, ricorda che il dottor [[kramer]] tiene il laudano in farmacia. Quando esce la lettera di Scotland Yard, fai notare che anche la baronessa [[ilona]] è una vedova, con un titolo.",
-        "Sul baule: «Ho perso due cari zii, porto il lutto per loro». Sulla forcina: «L'avrò persa quando sono scesa a dargli la buonanotte, prima di mezzanotte»."
+        "Sul baule: «Una veste è per il mio povero marito, l'altra per un caro zio». Sulla forcina: «L'avrò persa quando sono scesa a dargli la buonanotte, prima di mezzanotte»."
       ],
       killer_info: {
         truth: "Alle 23:55 hai versato il laudano della tua boccetta londinese nel bicchiere della buonanotte e l'hai fatto portare in cripta da [[grigore]] alle 00:10. Alle 00:20, quando il conte dormiva, sei scesa dalla scala della cappella con un paletto di frassino legato con un nastro tagliato da una tua vecchia veste da lutto, per far credere a un cacciatore di vampiri. Hai sparso petali di rosa sulla bara e, chinandoti, hai perso la forcina d'argento. Alle 00:28 eri di nuovo in camera.",
@@ -92,7 +92,7 @@
       look: "Abito nero da lutto, velo, collana di giaietto.",
       sec: "Sei la sorellastra del conte, figlia illegittima del vecchio Draganov. Speravi di ereditare il castello: con il matrimonio, addio.",
       obj: ["Non far scoprire che sei figlia del vecchio conte.", "Suonare (o canticchiare) un brano al pianoforte.", "Smascherare la fidanzata inglese, che non ti convince."],
-      know: ["Dalle 00:00 alle 00:45 hai suonato il pianoforte nel salone: tutti hanno sentito il tuo «Chiaro di luna».", "A cena Lady [[evelyn]] portava la forcina d'argento a forma di pipistrello. Dopo mezzanotte, quando è passata dal salone, non ce l'aveva più."],
+      know: ["Dalle 00:00 fino all'urlo delle 00:30 hai suonato il pianoforte nel salone: tutti hanno sentito il tuo «Chiaro di luna».", "A cena Lady [[evelyn]] portava la forcina d'argento a forma di pipistrello. Dopo mezzanotte, quando è passata dal salone, non ce l'aveva più."],
       acts: [
         "Fai la vedova altera. Chiedi a [[evelyn]], con un sorriso gelido, chi era il suo primo marito.",
         "Ricorda a tutti che suonavi il piano. Quando esce la lettera di Scotland Yard, ammetti di essere vedova, ma il tuo titolo è vero, «chiedete a Budapest».",
@@ -114,18 +114,18 @@
       look: "Abito nero accollato, grembiule bianco, mazzo di chiavi.",
       sec: "Da trent'anni sei l'amante segreta del conte. Le nozze ti spezzavano il cuore.",
       obj: ["Non far scoprire il tuo amore per il conte.", "Mantenere l'ordine in castello.", "Scoprire chi ha ucciso il tuo Radu."],
-      know: ["Dalle 00:12 alle 00:30 eri in cucina con [[grigore]], poi sei scesa con il mattone caldo e hai trovato il conte.", "Hai fatto tu le valigie di Lady [[evelyn]]: il suo baule inglese è pieno di vesti da lutto. Strano, per una che dice di aver perso un solo marito."],
+      know: ["Dalle 00:12 alle 00:30 eri in cucina con [[grigore]], poi sei scesa con il mattone caldo e hai trovato il conte.", "Hai fatto tu le valigie di Lady [[evelyn]]: nel suo baule inglese ci sono due vesti da lutto già usate. Strano, per una che dice di aver perso un solo marito."],
       acts: [
         "Fai la governante rigida: rimprovera qualcuno per i gomiti sul tavolo. Chiedi al dottor [[kramer]] cosa faceva con il sangue del conte.",
         "Racconta come hai trovato il conte alle 00:30. Conferma che eri in cucina con [[grigore]].",
-        "Racconta del baule pieno di vesti da lutto di [[evelyn]]. Se scoprono il tuo amore, piangi in silenzio e poi accusa la colpevole."
+        "Racconta delle due vesti da lutto nel baule di [[evelyn]]. Se scoprono il tuo amore, piangi in silenzio e poi accusa la colpevole."
       ] },
     { id: "mihai", n: "Mihai Draganov", r: "Il nipote poeta", core: 1, g: "m",
       pub: "Nipote del conte, vive a Parigi e scrive poesie maledette. Pallido come lo zio, ma per l'assenzio. Arrivato ieri sera.",
       look: "Redingote nera, foulard rosso, capelli lunghi, quaderno di poesie.",
       sec: "Sei al verde: a Parigi hai debiti con mezzo Montmartre. Speravi che lo zio ti mantenesse ancora per un po'.",
       obj: ["Non far scoprire i tuoi debiti.", "Recitare una poesia maledetta (inventata).", "Capire chi erediterà il castello."],
-      know: ["Dalle 00:00 alle 00:40 eri in seduta spiritica nella torre con Madame [[lucrezia]].", "Lo zio ti ha scritto un mese fa: «Ho trovato la donna giusta. Ma Vienna è piena di avventuriere, ho chiesto informazioni a Londra»."],
+      know: ["Dalle 00:00 alle 00:30 eri in seduta spiritica nella torre con Madame [[lucrezia]].", "Lo zio ti ha scritto un mese fa: «Ho trovato la donna giusta. Ma Vienna è piena di avventuriere, ho chiesto informazioni a Londra»."],
       acts: [
         "Recita versi lugubri. Chiedi a [[lucrezia]] di evocare lo spirito dello zio.",
         "Conferma che eri in seduta spiritica con [[lucrezia]]. Racconta la lettera dello zio: aveva chiesto informazioni a Londra.",
@@ -136,7 +136,7 @@
       look: "Scialle con le frange, turbante, sfera di cristallo, anelli.",
       sec: "Sei un'imbrogliona: i tuoi spiriti sono pettegolezzi raccolti dalla servitù.",
       obj: ["Organizzare (a parole) una seduta spiritica a tavola.", "Non farti smascherare.", "Far parlare «lo spirito del conte»."],
-      know: ["Dalle 00:00 alle 00:40 eri in seduta spiritica nella torre con [[mihai]].", "Oggi pomeriggio [[grigore]] ti ha raccontato che la fidanzata inglese ha chiesto al dottore «quanto laudano serve per far dormire un uomo grande»."],
+      know: ["Dalle 00:00 alle 00:30 eri in seduta spiritica nella torre con [[mihai]].", "Oggi pomeriggio [[grigore]] ti ha raccontato che la fidanzata inglese ha chiesto al dottore «quanto laudano serve per far dormire un uomo grande»."],
       acts: [
         "Annuncia una «presenza» nella sala. Leggi la mano a [[evelyn]] e fai una faccia preoccupata.",
         "Conferma che eri nella torre con [[mihai]]. Riferisci, come se te lo dicesse uno spirito, la domanda sul laudano.",

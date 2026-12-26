@@ -13,7 +13,7 @@
     { k: "aperitivo", cine: [["door", "Trattoria Da Nando, Trastevere."], ["toast", "Trent'anni di carbonare!"]], course: "Aperitivo", title: "Trent'anni di Da Nando",
       read: "Benvenuti alla Trattoria Da Nando! Stasera si festeggiano trent'anni di carbonare, cacio e pepe e litigate. Nando Sbrega ha chiuso il locale al pubblico e ha invitato parenti, amici, dipendenti e qualche nemico. Ha detto a tutti la stessa frase: «Stasera faccio un annuncio che cambierà tutto».\nLa porta d'ingresso è chiusa a chiave per la festa, il vino della casa scorre. Ognuno si presenti: chi è, cosa ci fa qui, e cosa pensa di Nando." },
     { k: "delitto", cine: [["clock", "22:40. L'annuncio di Nando."], ["blackout", "Tre minuti di buio."], ["body", "Nando Sbrega è morto."]], course: "Il delitto", title: "Tre minuti di buio",
-      read: "Sono le 22:40. Nando batte la forchetta sul bicchiere: «Amici, è arrivato il momento dell'annuncio...». In quel preciso istante la luce salta.\nTre minuti di buio totale. Qualcuno urla, una sedia cade, si sente un tonfo sordo dal fondo del locale.\nQuando la luce torna, Nando non c'è più. Lo trovano nella dispensa, steso tra i sacchi di farina, colpito alla testa. Accanto a lui c'è un mattarello di legno.\nNando Sbrega è morto. La porta d'ingresso è ancora chiusa a chiave: nessuno è uscito. Chi l'ha ucciso è seduto a questa tavola." },
+      read: "Sono le 22:40. Nando batte la forchetta sul bicchiere: «Amici, è arrivato il momento dell'annuncio...». In quel preciso istante la luce salta.\nTre minuti di buio totale. «Calma, vado a prendere le candele in dispensa!», grida Nando. Qualcuno urla, una sedia cade, si sente un tonfo sordo dal fondo del locale.\nQuando la luce torna, Nando non c'è più. Lo trovano nella dispensa, steso tra i sacchi di farina, colpito alla testa. Accanto a lui c'è un mattarello di legno.\nNando Sbrega è morto. La porta d'ingresso è ancora chiusa a chiave: nessuno è uscito. Chi l'ha ucciso è seduto a questa tavola." },
     { k: "atto", cine: [["cloche", "Supplì e fiori di zucca."], ["key", "Qualcuno ha abbassato l'interruttore."]], course: "Antipasto", title: "Chi era vicino alla dispensa?",
       read: "La polizia è stata chiamata, ma stasera c'è il derby e arriverà con calma. Nel frattempo tocca a voi. Ricordate: chiunque può tacere o mentire sui propri segreti, ma solo l'assassino può mentire su dove era e cosa ha visto durante il delitto.",
       clues: [
@@ -39,7 +39,7 @@
   sol: {
     chi: "ottavio",
     movente: "Nando stava vendendo la trattoria a PokeLove: Ottavio sarebbe finito in mezzo a una strada. E soprattutto, trent'anni fa Nando gli aveva rubato la ricetta della carbonara, registrandola a suo nome. L'annuncio di stasera era l'ultima umiliazione.",
-    metodo: "Alle 22:40 Ottavio ha lasciato la carbonara sul fuoco, ha abbassato l'interruttore generale in cucina, ha preso un mattarello dal muro, ha raggiunto Nando nella dispensa al buio e l'ha colpito. È tornato in cucina passando nella farina con i suoi zoccoli numero 45 e ha rialzato la luce.",
+    metodo: "Alle 22:40 Ottavio ha lasciato la carbonara sul fuoco, ha abbassato l'interruttore generale in cucina, ha preso un mattarello dal muro, ha raggiunto Nando, che cercava le candele in dispensa al buio, e l'ha colpito. È tornato in cucina passando nella farina con i suoi zoccoli numero 45 e ha rialzato la luce.",
     prove: [
       "Il quadro elettrico e il mattarello sono in cucina: l'assassino conosceva la cucina.",
       "Le impronte sono di zoccoli da cucina numero 45: Rosa porta il 37, Ottavio il 45.",
@@ -83,7 +83,7 @@
         "Se qualcuno parla della carbonara rappresa, inventa una scusa: «È andato via il gas». Se la situazione si mette male, punta tutto su [[lallo]]: era al buio vicino alla cassa e ha rubato dei soldi."
       ],
       killer_info: {
-        truth: "Alle 22:40 hai lasciato la carbonara sul fuoco, hai abbassato l'interruttore generale in cucina, hai preso il mattarello dal muro e hai colpito Nando nella dispensa. Tornando, hai camminato nella farina. Poi hai rialzato la luce e sei tornato ai fornelli, ma la carbonara era ormai rappresa.",
+        truth: "Alle 22:40 hai lasciato la carbonara sul fuoco, hai abbassato l'interruttore generale in cucina, hai preso il mattarello dal muro e hai colpito Nando, che era andato a prendere le candele in dispensa. Tornando, hai camminato nella farina. Poi hai rialzato la luce e sei tornato ai fornelli, ma la carbonara era ormai rappresa.",
         tips: "Sei l'unico che può mentire sul delitto. Non negare tutto: ammetti le cose innocue e sposta l'attenzione su chi ha segreti (Rosa, Lallo, Marcello). Vinci se al voto finale non sei il più accusato."
       } },
     { id: "sabrina", n: "Sabrina Lupo", r: "La food influencer", core: 1, g: "f",
@@ -95,7 +95,7 @@
       acts: [
         "Fai il tuo show: intervista [[ottavio]] sulla carbonara e [[pina]] sui segreti della famiglia. Chiedi a tutti di sorridere per la storia.",
         "Racconta che durante il buio stavi filmando, ma che devi ancora «rivedere il video». Chiedi a [[kevin]] se PokeLove paga gli influencer.",
-        "Rivela cosa si vede nel tuo video: due zoccoli bianchi grandi che vanno verso la dispensa. Se ti chiedono del ricatto puoi negare, ma se [[marcello]] tira fuori i bonifici, confessa e piangi in diretta."
+        "Rivela cosa si vede nel tuo video: due zoccoli bianchi grandi che vanno verso la dispensa. Se ti chiedono del ricatto puoi negare, ma se [[marcello]] tira fuori il messaggio dei 2.000 euro, confessa e piangi in diretta."
       ] },
     { id: "marcello", n: "Dott. Marcello Ferri", r: "Il commercialista", core: 1, g: "m",
       pub: "Commercialista della trattoria da quindici anni. Elegante, profumato, sempre al telefono. Dice che i conti di Da Nando sono «un'opera d'arte».",
@@ -135,7 +135,7 @@
       look: "Scialle, collana di perle, borsetta stretta al petto.",
       sec: "Hai un debito con le slot machine: i tuoi muri sono ipotecati. La vendita ti avrebbe salvata, ma Nando ti aveva offerto solo le briciole.",
       obj: ["Far ricadere la colpa sulla cognata [[rosa]].", "Non far scoprire il tuo vizio del gioco.", "Rivelare la verità sulla carbonara solo quando serve."],
-      know: ["Nel 1995 eri qui: la ricetta della carbonara l'ha inventata [[ottavio]], non Nando. Tuo fratello l'ha registrata a suo nome e Ottavio non l'ha mai perdonato.", "Hai visto [[rosa]] e [[marcello]] entrare in bagno insieme subito prima del buio."],
+      know: ["Nel 1996 eri qui: la ricetta della carbonara l'ha inventata [[ottavio]], non Nando. Tuo fratello l'ha registrata a suo nome e Ottavio non l'ha mai perdonato.", "Hai visto [[rosa]] e [[marcello]] entrare in bagno insieme subito prima del buio."],
       acts: [
         "Lancia frecciatine a [[rosa]] e fai la vittima. Chiedi a [[sabrina]] quanti soldi faccia con le recensioni.",
         "Racconta, con l'aria di chi la sa lunga, che hai visto [[rosa]] e [[marcello]] andare in bagno insieme prima del buio.",
@@ -144,7 +144,7 @@
     { id: "ernesto", n: "Padre Ernesto", r: "Il parroco del quartiere", core: 0, g: "m",
       pub: "Parroco di Santa Maria in Trastevere, cliente fisso del giovedì. Benedice ogni piatto e chiede sempre il bis.",
       look: "Tonaca o camicia nera con colletto bianco.",
-      sec: "Gioca ai cavalli di nascosto, con lo stesso allibratore del quartiere. Ieri Nando si è confessato da te: «Ho rubato una cosa a un amico trent'anni fa e voglio rimediare».",
+      sec: "Giochi ai cavalli di nascosto, con lo stesso allibratore del quartiere. Ieri Nando si è confessato da te: «Ho rubato una cosa a un amico trent'anni fa e voglio rimediare».",
       obj: ["Far capire a tutti cosa ti ha confessato Nando senza dirlo apertamente.", "Non far scoprire le scommesse.", "Ottenere almeno un bis."],
       know: ["Il segreto della confessione è sacro: non puoi dire le parole di Nando, ma puoi farle capire a gesti, mimi e allusioni."],
       acts: [
@@ -166,7 +166,7 @@
     { id: "brando", n: "Brando Cerulli", r: "Il rider del delivery", core: 0, g: "m",
       pub: "Fattorino in bici elettrica, passava a ritirare un ordine. È rimasto chiuso dentro con la festa e ne è felicissimo.",
       look: "Zaino cubico del delivery, casco, giacca impermeabile.",
-      sec: "Ti mangi sempre qualche patatina dagli ordini che consegni. Stasera hai mangiato metà della torta di compleanno destinata alla festa.",
+      sec: "Ti mangi sempre qualche patatina dagli ordini che consegni. Stasera hai mangiato metà della torta dell'anniversario destinata alla festa.",
       obj: ["Non far scoprire chi ha mangiato la torta.", "Farti dare una mancia da almeno due persone.", "Capire se ti pagheranno la consegna."],
       know: ["Durante il buio eri in sala, con la bocca piena. Hai sentito un cigolio, quello della porta a molla della cucina."],
       acts: [
@@ -179,10 +179,10 @@
       look: "Cappellino, guanti, filo di perle, occhialini.",
       sec: "Da vent'anni non paghi il conto: Nando ti doveva un favore, per un vecchio prestito. Se il locale cambia proprietario, finisce la pacchia.",
       obj: ["Far saltare la vendita a PokeLove.", "Non far scoprire che mangi gratis.", "Ottenere la ricetta per la tua cuoca."],
-      know: ["Nel 1995 [[ottavio]] ti servì la prima carbonara della storia della trattoria e ti disse: «L'ho inventata io, Nando non sa nemmeno rompere un uovo»."],
+      know: ["Nel 1996 [[ottavio]] ti servì la prima carbonara della storia della trattoria e ti disse: «L'ho inventata io, Nando non sa nemmeno rompere un uovo»."],
       acts: [
         "Lamentati che il poke è «roba da barbari». Chiedi a [[kevin]] se nei suoi locali ci sono tovaglie di lino.",
-        "Racconta il ricordo della prima carbonara del 1995 servita da [[ottavio]].",
+        "Racconta il ricordo della prima carbonara del 1996 servita da [[ottavio]].",
         "Proponi a [[rosa]] di continuare a gestire la trattoria con te come socia. Poi accusa chi ritieni colpevole con grande eleganza."
       ] },
     { id: "gualtiero", n: "Gualtiero Mosca", r: "L'ispettore dell'ASL", core: 0, g: "m",
@@ -201,10 +201,10 @@
       look: "Look anni Ottanta: spalline, cotonatura, orecchini enormi.",
       sec: "Speravi di riconquistare Nando stasera. Hai ancora le sue lettere d'amore nella borsa.",
       obj: ["Far ingelosire [[rosa]] almeno una volta.", "Non far scoprire che volevi riprenderti Nando.", "Trovare chi te l'ha portato via per sempre."],
-      know: ["Nel 1995 Nando ti disse: «La carbonara la fa Ottavio, ma sul menù ci va il mio nome»."],
+      know: ["Nel 1996 Nando ti disse: «La carbonara la fa Ottavio, ma sul menù ci va il mio nome»."],
       acts: [
         "Racconta un aneddoto romantico su Nando giovane davanti a [[rosa]].",
-        "Rivela cosa ti disse Nando nel 1995 sulla carbonara e su [[ottavio]].",
+        "Rivela cosa ti disse Nando nel 1996 sulla carbonara e su [[ottavio]].",
         "Leggi ad alta voce un pezzo di una lettera d'amore di Nando (inventala). Poi chiedi a [[jessica]] perché assomiglia così tanto a Nando da giovane."
       ] },
     { id: "tony", n: "Tony «il Biondo»", r: "L'allibratore del quartiere", core: 0, g: "m",
@@ -212,10 +212,10 @@
       look: "Camicia aperta, occhiali scuri, capelli ossigenati, stuzzicadenti.",
       sec: "[[lallo]] ti deve 300 euro e ti ha promesso che stasera ti avrebbe pagato. Anche il parroco del quartiere scommette con te, ma di nascosto.",
       obj: ["Riavere i tuoi 300 euro.", "Non far capire a tutti che lavoro fai davvero.", "Scoprire chi ha ucciso Nando: era un buon cliente."],
-      know: ["[[lallo]] ti ha mandato un messaggio alle 22:45: «Ce li ho, te li porto dopo»."],
+      know: ["[[lallo]] ti ha mandato un messaggio alle 22:42, durante il buio: «Ce li ho, te li porto dopo»."],
       acts: [
         "Fai il simpatico. Chiedi a [[lallo]], a bassa voce ma non troppo, se si è ricordato «quella cosa».",
-        "Quando si parla della cassa, racconta del messaggio di [[lallo]] delle 22:45.",
+        "Quando si parla della cassa, racconta del messaggio di [[lallo]] delle 22:42.",
         "Apri un «banco scommesse» sul colpevole: chi punta su chi? Poi chiedi a [[kevin]] se PokeLove ha bisogno di «protezione»."
       ] },
     { id: "greta", n: "Greta Lindqvist", r: "La studentessa Erasmus", core: 0, g: "f",

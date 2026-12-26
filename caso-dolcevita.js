@@ -50,7 +50,7 @@
     movente: "Il principe Filippo Orsolini, fidanzato di Lea, è al verde e già sposato: a Lisbona, nel 1955, con un'ereditiera portoghese da cui non ha mai divorziato. Lea l'aveva scoperto e a mezzanotte e mezza voleva dirlo davanti a tutta via Veneto: scandalo, bigamia, la fine del principe e dei suoi debiti pagati da lei.",
     metodo: "Durante il trailer, al buio, il principe è sceso dalla scala di servizio in cortile. Ha porto la mano a Lea nella fontana, come in un gesto romantico, e l'ha strangolata con il suo filo di perle. La collana si è spezzata: una perla gli è finita nel risvolto dei pantaloni bianchi. Alle 00:10 era di nuovo sulla terrazza, al buio, prima che si riaccendessero le luci.",
     prove: [
-      "La foto delle 00:05 mostra un uomo in smoking bianco nella fontana con Lea: i due smoking bianchi sono del principe e di Rex Harlan.",
+      "La foto delle 00:05 mostra un uomo in smoking bianco che porge la mano a Lea nella fontana: i due smoking bianchi sono del principe e di Rex Harlan.",
       "Rex Harlan era chiuso nella cabina del proiezionista per tutto il trailer.",
       "Il biglietto di Lea parla di un uomo con una moglie a Lisbona, e il telegramma dice che è il principe.",
       "La quarantottesima perla era nel risvolto dei pantaloni bianchi del principe."
@@ -70,7 +70,7 @@
         "Sul telegramma: «Un falso, ci sono cento Orsolini». Se serve, rivela che [[nino]] vendeva le foto private di Lea. Non toccare mai i risvolti dei pantaloni."
       ],
       killer_info: {
-        truth: "A mezzanotte e due, al buio, sei sceso dalla scala di servizio. In cortile hai porto la mano a Lea nella fontana, come un innamorato, e l'hai strangolata con il suo filo di perle. La collana si è spezzata e una perla ti è finita nel risvolto dei pantaloni. Alle 00:10 eri di nuovo sulla terrazza. Ti ha visto scendere, alle 00:01, la guardarobiera.",
+        truth: "A mezzanotte e un minuto, al buio, sei sceso dalla scala di servizio. In cortile hai porto la mano a Lea nella fontana, come un innamorato, e l'hai strangolata con il suo filo di perle. La collana si è spezzata e una perla ti è finita nel risvolto dei pantaloni. Alle 00:10 eri di nuovo sulla terrazza. La guardarobiera, al buio, ha visto scendere qualcuno.",
         tips: "Sei l'unico che può mentire sul delitto. Sei il fidanzato in lutto: nessuno uccide la donna che sta per sposare, giusto? Ammetti le cose innocue (i debiti, lo smoking) e punta su Rex. Vinci se al voto finale non sei il più accusato."
       } },
     { id: "rex", n: "Rex Harlan", r: "Il divo americano", core: 1, g: "m",
@@ -122,7 +122,7 @@
       look: "Giubbotto, macchina fotografica con flash, sigaretta all'angolo della bocca.",
       sec: "Vendi le foto compromettenti a chi paga di più, anche ai diretti interessati perché non escano.",
       obj: ["«Scattare» almeno tre foto durante la cena.", "Non far scoprire il tuo piccolo ricatto.", "Vendere lo scatto del secolo."],
-      know: ["Alle 00:05, dal balcone del cortile, hai scattato la foto di Lea nella fontana con un uomo in smoking bianco di spalle. Lui aveva un garofano rosso all'occhiello: si vede appena, ma si vede.", "Durante il trailer eri sul balcone del cortile, da solo."],
+      know: ["Alle 00:05, dal balcone del cortile, hai scattato la foto di Lea nella fontana con un uomo in smoking bianco di spalle. Lui aveva un garofano rosso all'occhiello: si vede appena, ma si vede.", "Durante il trailer eri da solo sul balcone del cortile. Subito dopo lo scatto sei rientrato di corsa a nascondere il rullino: non hai visto che cosa è successo dopo."],
       acts: [
         "Fotografa tutti, soprattutto chi non vuole. Chiedi al principe [[filippo]] di posare «da fidanzato».",
         "Quando esce la foto delle 00:05, rivendicala. Se ti chiedono dettagli, puoi farti pagare, ma non mentire.",
@@ -153,7 +153,7 @@
     { id: "ada", n: "Marchesa Ada di Montebello", r: "L'ex diva del muto", core: 1, g: "f",
       pub: "Stella del cinema muto negli anni Venti, oggi marchesa per matrimonio. Recita anche quando chiede il sale. Conosceva Lea da quando era una ragazzina.",
       look: "Turbante, stola di volpe (finta), bocchino lunghissimo, gesti teatrali.",
-      sec: "Trent'anni fa Lea, ancora sconosciuta, ti ha portato via il marito e un ruolo. Non l'hai mai perdonata, ma stasera volevi fare pace.",
+      sec: "Quindici anni fa Lea, ancora sconosciuta, ti ha portato via il marito e un ruolo. Non l'hai mai perdonata, ma stasera volevi fare pace.",
       obj: ["Recitare almeno una battuta «da film muto» (solo gesti).", "Non far sapere della vecchia rivalità.", "Essere la prima a capire chi è stato."],
       know: ["Durante il trailer eri accanto alla contessa [[bice]].", "Alle 00:12, quando si sono riaccese le luci, il principe [[filippo]] era accanto alla scala di servizio, con i capelli bagnati e il fiato corto."],
       acts: [
@@ -170,7 +170,7 @@
       acts: [
         "Fai la guardarobiera discreta: restituisci (a parole) un guanto dimenticato a [[bice]].",
         "Racconta chi è sceso dalla scala di servizio alle 00:01, con il garofano all'occhiello.",
-        "Quando escono le perle, racconta cosa hai visto nel risvolto dei pantaloni del principe [[filippo]] alle 00:20."
+        "Ricorda a tutti la perla mancante e racconta cosa hai visto nel risvolto dei pantaloni del principe [[filippo]] alle 00:20."
       ] },
     { id: "gege", n: "Gegè", r: "Il proiezionista", core: 0, g: "m",
       pub: "Proiezionista del cinema Fiamma, prestato all'albergo per il trailer. Ama la pellicola più delle persone.",

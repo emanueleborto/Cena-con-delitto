@@ -18,7 +18,7 @@
       read: "Benvenuti nella bottega del maestro Benedetto Arcangeli, in Borgo degli Albizi! Fuori è l'ultimo giorno di Carnevale: i fanciulli dei frati bussano di porta in porta a raccogliere specchi, dadi, liuti e dipinti «vani» da bruciare domani in piazza della Signoria.\nDentro, tra cavalletti e vasetti di colore, si cena per svelare la grande pala d'altare commissionata dal banchiere Lapo Strozzini. Il maestro ha annunciato: «Stasera, davanti a voi, darò l'ultimo tocco di giallo. Poi Firenze vedrà il mio capolavoro».\nLe porte della città sono chiuse per la notte e le guardie fermano chiunque giri per le strade. Ognuno si presenti: nome, mestiere, e che rapporto ha con il maestro." },
     { k: "delitto", course: "Il delitto", title: "L'ultimo tocco di giallo",
       cine: [["candles", "Le nove di sera. Il maestro prende il pennello."], ["vial", "Un tocco di giallo, sulle labbra."], ["body", "Il maestro Arcangeli è morto."]],
-      read: "Alle nove di sera il maestro sale sullo sgabello davanti alla pala, coperta da un telo. Prende il pennello più fine, lo intinge nel vasetto del giallo e, come fa da quarant'anni, lo appuntisce con le labbra. Un tocco sull'aureola del santo, poi un altro.\nPochi minuti dopo il maestro si porta le mani alla gola. Cade dallo sgabello. Le labbra sono gialle, il respiro non c'è più.\nIl medico che abita di fronte arriva di corsa, annusa il vasetto e dice una sola parola: «Arsenico».\nLe porte della città sono chiuse: chi ha avvelenato il colore è qui, tra i cavalletti." },
+      read: "Alle nove di sera il maestro sale sullo sgabello davanti alla pala, coperta da un telo. Prende il pennello più fine, lo intinge nel vasetto del giallo e, come fa da quarant'anni, lo appuntisce con le labbra. Un tocco sull'aureola del santo, poi un altro.\nPochi minuti dopo il maestro si porta le mani alla gola. Cade dallo sgabello. Le labbra sono gialle, il respiro non c'è più.\nIl medico che abita di fronte arriva di corsa, esamina il vasetto e dice una sola parola: «Arsenico».\nLe porte della città sono chiuse: chi ha avvelenato il colore è qui, tra i cavalletti." },
     { k: "atto", course: "Antipasto", title: "Il vasetto del giallo",
       cine: [["cloche", "Crostini e fettunta."], ["vial", "Un solo vasetto avvelenato."]],
       read: "Il capitano delle guardie ha fatto sbarrare la bottega fino all'alba. Regola della serata: ognuno può tacere o mentire sui propri segreti, ma solo l'assassino può mentire su dove era e cosa ha visto, stasera e oggi pomeriggio, attorno al delitto.",
@@ -30,7 +30,7 @@
       cine: [["book", "Il libro dei ricordi della bottega."], ["scroll", "Il registro dello speziale."]],
       read: "Arrivano le pappardelle. Il maestro, come ogni buon fiorentino, annotava tutto nel suo libro dei ricordi. E lo speziale ha portato il suo registro...",
       clues: [
-        "Il libro dei ricordi di oggi, con la grafia del maestro: «Ore 3: Madonna Lisabetta in posa per il ritratto. Ore 3 e mezza: esco a prendere il lapislazzuli, la lascio sola dieci minuti. Ore 4 e mezza: Giuliano viene a chiedere pennelli in prestito. Ore 5: fra' Domenico, per le solite vanità. Ore 5 e mezza: Fioretta in posa per la Maddalena».",
+        "Il libro dei ricordi di oggi, con la grafia del maestro: «Ore 3: Madonna Lisabetta in posa per il ritratto. Ore 3 e mezza: esco a prendere il lapislazzuli, la lascio sola dieci minuti. Ore 4 e mezza: Giuliano viene a chiedere pennelli in prestito. Ore 5: fra' Domenico, per le solite vanità. Ore 5 e mezza: Fioretta in posa per la Maddalena, la ritraggo senza pause fino alle 6 e mezza».",
         "Il registro dello speziale di Santa Maria Novella: «Ieri, un'oncia di arsenico bianco, per i topi, a una dama con il velo verde. Ha pagato con un fiorino d'oro nuovo e non ha voluto lasciare il nome»."
       ] },
     { k: "atto", course: "Secondo", title: "La Venere dietro la tenda",
@@ -122,7 +122,7 @@
       look: "Veste scura, grembiule, mazzo di chiavi, cuffia.",
       sec: "Sapevi del ricatto e incassavi tu i fiorini delle vittime di tuo marito: non era la prima dama che pagava.",
       obj: ["Non far scoprire il ricatto né i soldi incassati.", "Salvare la bottega e il suo valore.", "Far sapere a tutti quanto lavoravi tu."],
-      know: ["Il libro dei ricordi lo scriveva tuo marito ogni sera, senza mai saltare un'ora: è affidabile.", "Dalle tre alle sei eri al mercato e poi in cucina: hai lasciato la bottega a lui e a [[tommaso]]."],
+      know: ["Il libro dei ricordi lo scriveva tuo marito ora per ora, senza mai saltarne una: è affidabile.", "Dalle tre alle sei eri al mercato e poi in cucina: hai lasciato la bottega a lui e a [[tommaso]]."],
       acts: [
         "Fai la padrona di casa pratica. Chiedi a [[lapo]] quando pagherà la pala.",
         "Conferma che il libro dei ricordi è affidabile. Se ti chiedono dei conti, puoi rifiutarti di rispondere.",

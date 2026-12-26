@@ -24,14 +24,14 @@
       cine: [["cloche", "Hummus e pane caldo."], ["key", "Una teca aperta nel salone."]],
       read: "Il comandante del battello ha chiuso la passerella. Regola della serata: ognuno può tacere o mentire sui propri segreti, ma solo l'assassino può mentire su dove era e cosa ha visto attorno al delitto.",
       clues: [
-        "Il pugnale di bronzo stava in una teca di vetro nel salone, dove tutti l'avevano ammirato all'aperitivo. Il coperchio è aperto, non forzato. Il medico fissa la morte tra le 22:05 e le 22:25.",
+        "Il pugnale di bronzo stava in una teca di vetro nel salone sotto coperta, dove tutti l'avevano ammirato all'aperitivo. Il coperchio è aperto, non forzato. Il medico fissa la morte tra le 22:05 e le 22:25.",
         "Il falco disegnato accanto alla mano di Fairfax è fatto con cura, con l'occhio e il becco ricurvo. Nella scrittura dei geroglifici il falco è il segno del dio Horus, ma può anche indicare un nome. Fairfax non era un esperto: sapeva disegnare soltanto pochi segni."
       ] },
     { k: "atto", course: "Primo", title: "La scala del ponte",
       cine: [["footprints", "Una sola scala tra il ponte e le cabine."], ["eyes", "Il mozzo ha visto chi è sceso."]],
       read: "Arriva il koshari. Il mozzo, che durante la processione sedeva in cima alla scala, ha finalmente trovato il coraggio di parlare...",
       clues: [
-        "Tra il ponte superiore e le cabine c'è una sola scala. Il mozzo, seduto in cima, giura che tra le 22:00 e le 22:30 sono scese solo quattro persone: la fotografa con il treppiede alle 22:04, un uomo con il casco coloniale alle 22:10, un altro uomo con il casco coloniale alle 22:14 e una donna con un velo bianco alle 22:18.",
+        "Tra il ponte superiore e le cabine c'è una sola scala. Il mozzo, seduto in cima, giura che, dopo Fairfax e fino alle 22:30, sono scese solo quattro persone: la fotografa con il treppiede alle 22:04, un uomo con il casco coloniale alle 22:10, un altro uomo con il casco coloniale alle 22:14 e una donna con un velo bianco alle 22:18.",
         "Nella cabina c'è un forte odore di tabacco da pipa al cardamomo, quello che si compra al suk di Luxor. Stasera a bordo fumano la pipa due uomini: il professor Falconer e il colonnello Bramley."
       ] },
     { k: "atto", course: "Secondo", title: "La lettera al Times",
@@ -56,7 +56,7 @@
       "La lettera parla del Papiro di Tebe, che ha reso famoso Falconer.",
       "Il falco: al Cairo chiamano Falconer «il Falco», e il falco era uno dei pochi segni che Fairfax sapeva disegnare."
     ],
-    falsi: "Lady Constance, nata Hawkins (falco in inglese è hawk), è scesa alle 22:20 con il velo bianco per riprendersi le sue lettere: ha trovato il marito morente ed è fuggita. Daphne sviluppava le lastre nella camera oscura. Il colonnello Bramley contrabbanda armi, Elias voleva comprare la tomba in segreto, Teddy ha debiti di gioco, Nigel ruba, Sophie si ispira ai delitti veri: segreti, non omicidi."
+    falsi: "Lady Constance, nata Hawkins (falco in inglese è hawk), è scesa alle 22:18 con il velo bianco per riprendersi le sue lettere: ha trovato il marito morente ed è fuggita. Daphne sviluppava le lastre nella camera oscura. Il colonnello Bramley contrabbanda armi, Elias voleva comprare la tomba in segreto, Teddy ha debiti di gioco, Nigel ruba, Sophie si ispira ai delitti veri: segreti, non omicidi."
   },
   chars: [
     { id: "falconer", n: "Prof. Horace Falconer", r: "L'archeologo", core: 1, g: "m", killer: 1,
@@ -77,12 +77,12 @@
     { id: "constance", n: "Lady Constance Fairfax", r: "La moglie della vittima", core: 1, g: "f",
       pub: "Moglie di Lord Fairfax da dodici anni, nata Hawkins, figlia di un armatore di Liverpool. Annoiata dagli scavi, adora le feste e il Nilo al tramonto. Porta un velo bianco contro la sabbia.",
       look: "Abito di lino bianco, velo bianco, perle, ventaglio.",
-      sec: "Hai un amante al Cairo. Alle 22:20 sei scesa a riprenderti le sue lettere dallo scrittoio di tuo marito: Ambrose era a terra, morente. Sei scappata senza dire niente.",
+      sec: "Hai un amante al Cairo. Alle 22:18 sei scesa a riprenderti le sue lettere dallo scrittoio di tuo marito: Ambrose era a terra, morente. Sei scappata senza dire niente.",
       obj: ["Non far scoprire l'amante né la tua discesa in cabina.", "Ereditare senza scandali.", "Scoprire chi ha ucciso tuo marito."],
       know: ["Alle 22:20, nella cabina, Ambrose ha sussurrato una sola parola prima di morire: «papiro».", "Ambrose ti aveva insegnato i pochi geroglifici che sapeva: il falco lo usava per un solo uomo, «il nostro caro Falco del Cairo»."],
       acts: [
         "Fai la vedova composta, con troppo trucco. Chiedi a [[daphne]] se ha fotografato la processione.",
-        "Quando esce la donna con il velo bianco, puoi rifiutarti di rispondere ma non mentire. Se ti incalzano, ammetti di essere scesa alle 22:20.",
+        "Quando esce la donna con il velo bianco, puoi rifiutarti di rispondere ma non mentire. Se ti incalzano, ammetti di essere scesa alle 22:18.",
         "Racconta la parola sussurrata da tuo marito: «papiro». Poi spiega per chi usava il segno del falco."
       ] },
     { id: "bramley", n: "Col. Reginald Bramley", r: "Il colonnello", core: 1, g: "m",
@@ -123,7 +123,7 @@
       look: "Galabeya blu, turbante bianco, bastone di legno.",
       sec: "Di notte affitti il battello ai contrabbandieri di antichità. Hai riconosciuto uno dei tuoi clienti a bordo.",
       obj: ["Non far scoprire gli affitti notturni.", "Mantenere l'ordine sul tuo battello.", "Trovare chi ha portato la morte a bordo."],
-      know: ["La teca del salone si apre con un trucco della serratura che conoscono solo tre persone: Fairfax, il professor [[falconer]] e tu.", "Durante la processione eri al timone, a poppa, con il mozzo che portava i messaggi."],
+      know: ["La teca del salone si apre con un trucco della serratura che conoscono solo tre persone: Fairfax, il professor [[falconer]] e tu.", "Durante la processione eri al timone, a poppa. Il mozzo l'avevi messo a sedere in cima alla scala."],
       acts: [
         "Accogli tutti a bordo con dignità. Chiedi al colonnello [[bramley]] cosa c'è davvero nelle casse lunghe della spedizione.",
         "Spiega chi sa aprire la teca del salone. Conferma che eri al timone.",
@@ -148,7 +148,7 @@
       know: ["Durante la processione eri sul ponte e tenevi il conto, per abitudine: alle 22:14 l'uomo con il casco sceso alle 22:10 è risalito dalla scala, e subito dopo è sceso il colonnello [[bramley]].", "Il falco, nei romanzi, è sempre un nome. Mai un dio."],
       acts: [
         "Fai la scrittrice curiosa: chiedi a tutti il loro movente «per il romanzo». Chiedi a [[falconer]] di raccontarti la scoperta del papiro.",
-        "Racconta i tuoi conteggi sulla scala: chi è risalito alle 22:16 e chi è sceso dopo.",
+        "Racconta i tuoi conteggi sulla scala: chi è risalito alle 22:14 e chi è sceso dopo.",
         "Esponi la tua teoria come nell'ultimo capitolo di un giallo. Se scoprono il plagio, ammettilo con classe francese."
       ] },
     { id: "nigel", n: "Nigel Pratt", r: "Il segretario di Fairfax", core: 1, g: "m",
