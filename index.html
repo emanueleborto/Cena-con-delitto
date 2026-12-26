@@ -1308,6 +1308,8 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 .qrb{width:min(280px,72vw);margin:0 auto 14px;padding:12px;background:#fff;border-radius:14px;line-height:0}.qrb svg{width:100%;height:auto;display:block}.qrb.big{width:min(400px,82vw)}
 .dlg .codeb{display:block;margin:2px 0 6px;font:600 26px/1.2 var(--serif);letter-spacing:.06em;color:var(--ink)}
 .pentry .forme{display:none}.pentry.linked .forme{display:block}.pentry.linked .forme+p{display:none}
+.tap .seal{flex:none}
+.tv-list.duo{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));column-gap:14px}
 #prn{display:none}#prn.mis{display:block;position:absolute;left:-9999px;top:0;width:700px;visibility:hidden}#prn.mis .sheet{max-width:none;margin:0;padding:0;animation:none}
 @media (max-width:560px){.envs{gap:10px}.envt .envb{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;width:100%}.envt .envb>:first-child{grid-row:1/3;width:92px;margin:0}.envt .envb .nm{align-self:end;border:0;padding:0;text-align:left}.envt .envb .st{align-self:start;text-align:left;margin:0}.envt .meta{justify-content:flex-start}}
 @media print{body>*:not(#prn):not(#ov){display:none!important}body.printing #ov{display:none!important}body.printing{background:#fff!important}body.printing #prn{display:block;color:#000}
@@ -3250,7 +3252,7 @@ function vBuste() {
 /* ---------- serata ---------- */
 function todo(s, i, c) {
   const nr = "<b>" + esc(pname(narrator(i))) + "</b>", pw = isArc(c) ? ["Chi vuole usa il proprio potere dal riquadro «Poteri arcani»: uno a testa per portata."] : [];
-  if (s.k === "aperitivo") return [`${nr} legge ad alta voce il testo qui accanto.`, "Giro di presentazioni nell'ordine indicato: ognuno dice nome e mestiere del personaggio e racconta «Cosa sanno tutti di te».", "Chiacchierate liberamente, già nei panni dei personaggi.", "Quando tutti si sono presentati, premete «Avanti»."];
+  if (s.k === "aperitivo") return [`${nr} legge ad alta voce il testo di benvenuto.`, "Giro di presentazioni nell'ordine indicato: ognuno dice nome e mestiere del personaggio e racconta «Cosa sanno tutti di te».", "Chiacchierate liberamente, già nei panni dei personaggi.", "Quando tutti si sono presentati, premete «Avanti»."];
   if (s.k === "delitto") return [`${nr} legge il racconto del delitto, con il tono giusto. Abbassare le luci aiuta.`, "Da questo momento l'assassino è seduto a tavola con voi.", "Premete «Avanti» per cominciare l'indagine."];
   if (s.k === "atto") return [`${nr} legge ad alta voce il testo di questa portata.`, "Toccate gli indizi uno alla volta: ognuno lo legge ad alta voce la persona indicata.", `Ognuno guarda nella propria busta le azioni per «${esc(s.course)}» e le svolge mentre si mangia: domande, accuse, rivelazioni.`, ...pw, "Allo scadere del timer, o a fine portata, premete «Avanti»."];
   if (s.k === "accuse") return [`${nr} legge il testo.`, "Chi vuole fa un'accusa, un minuto a testa: chi è stato, come e perché.", ...pw, "Voto segreto: passate il telefono, ognuno tocca il proprio nome e sceglie il colpevole.", "Quando hanno votato tutti, chiudete la votazione e passate alla busta finale."];
@@ -3276,13 +3278,13 @@ function vSerata() {
   if (T.step !== i) tmLoad(i, (MINUTES[s.k] || 20) * 60);
   const strip = st.map((x, k) => `<button class="cs ${k === i ? "on" : ""} ${k > S.reached ? "lock" : ""}" data-a="step" data-i="${k}" ${k > S.reached ? 'aria-disabled="true"' : ""} ${k === i ? 'aria-current="step"' : ""}><b>${esc(x.course)}</b><span>${k < i ? "fatto" : k === i ? "ora" : k > S.reached ? "chiusa" : "già vista"}</span></button>`).join("");
   let main = "", side = `<div class="tile todo"><h3>Cosa fare ora</h3><ol>${todo(s, i, c).map(t => "<li>" + t + "</li>").join("")}</ol></div>`;
-  side += tableHTML(c, i);
+  if (s.k !== "aperitivo" || isArc(c)) side += tableHTML(c, i);
   if (isArc(c)) side += powersHTML(c, i);
   if (s.read) main += `<div class="tile read"><span class="lab">Legge ad alta voce ${esc(pname(narrator(i)))}</span>${fmt(s.read, c, map)}</div>`;
   if (s.k === "aperitivo") side += `<div class="tile"><h3>Ordine delle presentazioni</h3><ol class="order">${S.perm.map((ri, p) => { const e = entry(c, ri, S.seed); return `<li><b>${esc(pname(p))}</b>: ${esc(e.n)}, ${esc(e.r)}</li>`; }).join("")}</ol></div>`;
   if (s.k === "atto") {
     const ai = st.slice(0, i + 1).filter(x => x.k === "atto").length;
-    main += (s.clues || []).map((t, j) => { const k = i + "." + j, who = esc(pname(reader(i, j))), ea = S.early[k] !== undefined; return S.clues[k] ? `<div class="clue open ${ea ? "early" : ""} ${freshClue === k ? "fresh" : ""}"><div class="lab"><span>Indizio ${ai}.${j + 1}${ea ? ", anticipato da un potere" : ""}</span><span>Lo legge ${who}</span></div><p>${fmt(t, c, map)}</p></div>` : `<button class="clue" data-a="clue" data-k="${k}"><div class="lab"><span>Indizio ${ai}.${j + 1}</span><span>Lo legge ${who}</span></div><span class="tap"><span class="seal" style="width:34px;height:34px;font-size:17px">${ai}</span>Tocca per svelarlo quando ${who} è pronto a leggerlo</span></button>`; }).join("");
+    main += (s.clues || []).map((t, j) => { const k = i + "." + j, who = esc(pname(reader(i, j))), ea = S.early[k] !== undefined; return S.clues[k] ? `<div class="clue open ${ea ? "early" : ""} ${freshClue === k ? "fresh" : ""}"><div class="lab"><span>Indizio ${ai}.${j + 1}${ea ? ", anticipato da un potere" : ""}</span><span>Lo legge ${who}</span></div><p>${fmt(t, c, map)}</p></div>` : `<button class="clue" data-a="clue" data-k="${k}"><div class="lab"><span>Indizio ${ai}.${j + 1}</span><span>Lo legge ${who}</span></div><span class="tap"><span class="seal" style="width:34px;height:34px;font-size:17px">${ai}</span>Tocca per svelarlo: ${who} lo legge a tutti</span></button>`; }).join("");
   }
   const early = Object.keys(S.early).filter(k => +k.split(".")[0] > i);
   if (early.length) main += `<div class="tile pwp"><div class="pwh">${SIGIL}<h3>Indizi anticipati da un potere</h3></div>${early.map(k => { const [a, b] = k.split(".").map(Number); return `<p>${fmt(st[a].clues[b], c, map)}</p>`; }).join("")}<p class="small">Ricompariranno nella loro portata, già aperti.</p></div>`;
@@ -3644,7 +3646,7 @@ function pwAnnounce(title, rule, note, extra) {
 const PWSC = { ok: "pronto", cool: "usato in questa portata", out: "esaurito", closed: "voto chiuso", none: "", frozen: "gelato", early: "non ancora" };
 function tableHTML(c, i) {
   const arc = isArc(c), open = arc && pwOpen(c.steps[i]);
-  return `<div class="tile tavolo"><h3>Il tavolo</h3><ul class="tv-list">${S.perm.map((ri, p) => {
+  return `<div class="tile tavolo"><h3>Il tavolo</h3><ul class="tv-list${arc ? "" : " duo"}">${S.perm.map((ri, p) => {
     const e = entry(c, ri, S.seed), st = arc ? pwState(c, p) : "none", sil = S.silenced[p] === i, w = e.pow;
     const chip = arc && w ? `<span class="pst st-${st}" title="${esc(pwLab(c, p, st))}"><i>${esc(st === "early" ? pwLab(c, p, st) : PWSC[st])}</i></span>` : "";
     const inner = `<span class="tv-n"><b>${esc(pname(p))}</b><span>${esc(e.n)}${sil ? ' · <em class="sil">ammutolito</em>' : ""}</span></span>${chip}`;
