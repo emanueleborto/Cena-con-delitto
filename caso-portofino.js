@@ -48,7 +48,7 @@
       "Il contratto americano faceva decadere la polizza da settembre: Spada doveva agire prima.",
       "Il beneficiario dei 150 milioni era Dischi Spada."
     ],
-    falsi: "Gino, l'esperto di amplificatori, alle 20:30 era in spiaggia con Silvia, la moglie di Dino. Vanda e Rocco alle 21:15 erano nella cabina, ma per baciarsi. Nella ha minacciato Dino per le parole rubate. Ettore truccava le giurie, la Contessa era rovinata dai debiti di Dino, Marisa aveva venduto lo scoop americano."
+    falsi: "Gino, l'esperto di amplificatori, alle 20:30 era in spiaggia con Silvia, la moglie di Dino. Vanda e Rocco alle 21:15 erano nella cabina, ma per baciarsi. Nella ha minacciato Dino per le parole rubate. Ettore truccava le giurie, la Contessa era rovinata dai debiti di Dino, Marisa aveva comprato lo scoop americano."
   },
   chars: [
     { id: "dino", n: "Dino Fiore", r: "La star (e la vittima)", core: 1, g: "m",

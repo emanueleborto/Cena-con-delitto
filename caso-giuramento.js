@@ -40,7 +40,7 @@
       cine: [["candles", "Sette torce attorno a un corpo."], ["mask", "Qualcuno dietro l'arazzo."]],
       read: "Arriva lo stufato, profumato di erbe. Sam ha rifatto i conti, e qualcuno ha guardato dietro l'arazzo dei Re. Ecco gli ultimi indizi: dopo questi avete tutto quello che serve.",
       clues: [
-        "Sam ha contato con le torce in mano: «Siamo entrati in sette: Aragorn, Legolas, Gimli, io, padron Frodo, Gandalf e la Dama Galadriel. Ma quando mi sono girato, attorno al corpo eravamo otto». Saruman è arrivato più tardi, dalle scale della torre: Gandalf lo ha visto salire.",
+        "Sam ha contato con le torce in mano: «Siamo entrati in sette: Aragorn, Legolas, Gimli, io, padron Frodo, Gandalf e la Dama Galadriel. Ma quando mi sono girato, attorno al corpo eravamo otto». Saruman è arrivato più tardi, dalle scale della torre: Gandalf lo ha visto scendere.",
         "Dietro il grande arazzo dei Re i giunchi del pavimento sono schiacciati, come se qualcuno ci fosse rimasto in piedi a lungo. Su un chiodo è impigliato un filo bianco ricamato: un ramo dell'Albero Bianco, l'emblema di Gondor."
       ] },
     { k: "accuse", course: "Dolce", title: "Il giudizio dei popoli liberi",
@@ -58,11 +58,11 @@
   chars: [
     { id: "boromir", n: "Boromir", r: "Il capitano di Gondor", core: 1, g: "m", killer: 1,
       pow: { n: "La tentazione del potere", t: "risk", u: 1, d: "Cedi alla tentazione di sapere: l'app ti mostra in privato una cosa che sa la persona che scegli. In cambio resti ammutolito fino alla prossima portata, e tutti lo vedranno." },
-      pub: "Capitano di Gondor, figlio del sovrintendente. Porta un grande corno e un mantello con l'Albero Bianco ricamato in filo d'argento. Al consiglio ha chiesto che l'anello andasse alla sua città, per difenderla.",
-      look: "Mantello con un albero bianco ricamato, spada, un corno a tracolla.",
+      pub: "Capitano di Gondor, figlio del sovrintendente. Porta un grande corno e un mantello chiaro con l'Albero Bianco ricamato in filo bianco. Al consiglio ha chiesto che l'anello andasse alla sua città, per difenderla.",
+      look: "Mantello chiaro con un albero bianco ricamato, spada, un corno a tracolla.",
       sec: "Hai ucciso il custode. Non volevi: volevi solo convincerlo. Ma quando ha detto «forgia», la tentazione ha vinto.",
       obj: ["Non farti scoprire.", "Far ricadere i sospetti su [[gollum]] o su [[legolas]].", "Scoprire dove è finito l'anello."],
-      know: ["Al consiglio [[legolas]] ha detto che suo padre rivuole l'anello a Bosco Atro.", "Hai visto [[gandalf]] rigirarsi tra le dita un anello che non è il suo, a cena.", "Alle 23:30 hai sentito qualcuno uscire scalzo da una finestra delle cucine."],
+      know: ["Al consiglio [[legolas]] ha detto che suo padre rivuole l'anello a Bosco Atro.", "Hai visto [[gandalf]] rigirarsi tra le dita un anello che non è il suo, a cena.", "Prima del consiglio hai visto [[gollum]] aggirarsi scalzo nelle cucine, con i piedi bagnati, a studiare le finestre."],
       acts: [
         "Fai il guerriero orgoglioso e ferito. Racconta che dalle undici eri in armeria a lucidare lo scudo. Indica le impronte bagnate: «Solo una creatura delle caverne cammina così».",
         "Sulla freccia: «Un elfo che tira nel buio: chi ci dice che non abbia mirato al custode?». Chiedi a [[gandalf]] dell'anello che porta in tasca.",
@@ -90,7 +90,7 @@
       look: "Cappello a punta, mantello grigio, bastone, pipa.",
       sec: "Non ti fidi della forgia: all'alba volevi sostituire l'anello con uno falso, identico, che porti in tasca, per nasconderlo dove nessuno lo trovi.",
       obj: ["Non far scoprire l'anello falso.", "Scoprire chi ha ucciso il custode.", "Tenere uniti i popoli liberi."],
-      know: ["Fino alle 23:40 eri nella torre con [[saruman]], a discutere. Poi sei sceso in giardino, e alle 23:45 sei corso alla sala con [[frodo]] e [[galadriel]].", "Alle 23:50 hai visto [[saruman]] salire dalle scale della torre, l'ultimo ad arrivare."],
+      know: ["Fino alle 23:40 eri nella torre con [[saruman]], a discutere. Poi sei sceso in giardino, e alle 23:45 sei corso alla sala con [[frodo]] e [[galadriel]].", "Alle 23:50 hai visto [[saruman]] scendere dalle scale della torre, l'ultimo ad arrivare."],
       acts: [
         "Fai lo stregone che parla per enigmi. Racconta della torre e del giardino. Chiedi a [[saruman]] perché è arrivato così tardi.",
         "Usa la Luce di Valinor quando la tavola brancola nel buio. Chiedi a [[boromir]] dove era dalle undici in poi.",
@@ -164,7 +164,7 @@
       obj: ["Tenere l'anello, il tuo tesoro.", "Non essere accusato dell'omicidio.", "Decidere se dire cosa hai sentito dietro l'arazzo."],
       know: ["Alle 23:30 sei uscito scalzo da una finestra delle cucine e ti sei arrampicato sul muro esterno: ci hai messo un quarto d'ora.", "Quando sei arrivato al davanzale, la finestra era già spalancata e le torce della sala già spente."],
       acts: [
-        "Parla con due voci: una gentile e una cattiva. Nega di essere uscito: «Noi dormivamo, tesoro».",
+        "Parla con due voci: una gentile e una cattiva. Se ti chiedono dove eri, non puoi mentire: rispondi con un indovinello o rifiutati, «Noi non lo diciamo, tesoro».",
         "Quando escono le impronte, discuti con te stesso ad alta voce se confessare. Ammetti di esserti arrampicato, ma non dell'anello.",
         "Decidi: racconta del respiro dietro l'arazzo e salva il collo, oppure taci e tieni il tesoro."
       ] },

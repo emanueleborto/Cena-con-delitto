@@ -50,7 +50,7 @@
   sol: {
     chi: "isabella",
     movente: "La «marchesa Isabella di Belfiore» è Lucia Barovier, figlia del maestro vetraio Andrea Barovier. Dieci anni fa il conte Morosini denunciò suo padre con una lettera falsa nella Bocca di Leone, per prendersi la sua bottega: Andrea morì ai Piombi. Lucia è tornata a Venezia sotto falso nome per vendicarlo.",
-    metodo: "Lucia ha soffiato con le sue mani uno stiletto di vetro, come le aveva insegnato il padre. Ha scritto il biglietto viola e l'ha fatto trovare al conte. Alle 23:40, durante la furlana, è entrata in biblioteca in bautta nera, ha colpito il conte con lo stiletto, che si è spezzato come previsto, e se n'è andata perdendo una piuma del tricorno. Dalla porta d'acqua ha raggiunto il ponte e ha gettato nel rio l'impugnatura, che portava ancora il marchio di famiglia.",
+    metodo: "Lucia ha soffiato con le sue mani uno stiletto di vetro, come le aveva insegnato il padre. Ha scritto il biglietto viola e l'ha fatto trovare al conte. Alle 23:40, durante la furlana, è entrata in biblioteca in bautta nera, ha colpito il conte con lo stiletto, che si è spezzato come previsto, e se n'è andata perdendo una piuma del tricorno. Dalla porta d'acqua si è fatta portare in gondola fino al ponte lì accanto e ha gettato nel rio l'impugnatura, che portava ancora il marchio di famiglia.",
     prove: [
       "Lo stiletto di vetro sa farlo solo un vetraio di Murano, e l'impugnatura porta il marchio dei Barovier.",
       "La piuma viola viene da un tricorno da dama: le piume viola sono della marchesa e di Bianca Zen, che però durante la furlana giocava a carte con l'abate.",
@@ -104,20 +104,20 @@
       obj: ["Non farti riconoscere (almeno fino al secondo).", "Chiedere perdono a qualcuno della famiglia.", "Trovare chi ha ucciso tuo padre prima che lo facesse lui con te."],
       know: ["Dalle 23:30 alle 23:55 hai suonato la furlana con l'orchestra, senza mai fermarti.", "Dal palco dell'orchestra, alle 23:38, hai visto una dama in bautta nera, con una piuma viola sul tricorno, salire le scale verso la biblioteca."],
       acts: [
-        "Fai il musicista misterioso, parla poco. Chiedi alla contessa [[elena]] se il conte parlava mai del figlio.",
+        "Fai il musicista misterioso, parla poco. Se ti chiedono di togliere la maschera, rispondi che i musicisti non si scoprono. Chiedi alla contessa [[elena]] se il conte parlava mai del figlio.",
         "Racconta la dama con la piuma viola che saliva verso la biblioteca alle 23:38. Se ti chiedono chi sei, puoi rifiutarti di rispondere.",
         "Togliti la maschera e rivela chi sei. Chiedi perdono alla tua matrigna, la contessa [[elena]], per tutti gli scandali. Poi accusa il colpevole."
       ] },
     { id: "bortolo", n: "Mastro Bortolo", r: "Il maestro vetraio di Murano", core: 1, g: "m",
       pub: "Il più famoso vetraio di Murano, invitato per mostrare i suoi lampadari. Burbero, orgoglioso, odia i nobili ma vende loro tutto.",
       look: "Grembiule di cuoio sopra l'abito buono, mani grandi, occhiali da forno.",
-      sec: "La tua bottega era di Andrea Barovier, il tuo vecchio maestro. Il conte te l'ha regalata dopo la denuncia di dieci anni fa: sapevi che era falsa e hai taciuto.",
-      obj: ["Non far scoprire come hai avuto la bottega.", "Vendere (a parole) un lampadario a qualcuno.", "Dimostrare che lo stiletto non è tuo."],
-      know: ["Uno stiletto di vetro lo sanno fare solo pochissimi vetrai: tu, e lo sapeva fare il tuo vecchio maestro Andrea Barovier, che lo insegnò a sua figlia Lucia. Lucia aveva le mani piene di bruciature già a quindici anni.", "Dalle 23:30 all'una eri in cucina a mangiare con [[marietta]]."],
+      sec: "I tuoi forni e i tuoi disegni erano di Andrea Barovier, il tuo vecchio maestro. Quando la sua bottega fu chiusa, dieci anni fa, il conte li diede a te: sapevi che la denuncia era falsa e hai taciuto.",
+      obj: ["Non far scoprire come hai avuto i forni di Barovier.", "Vendere (a parole) un lampadario a qualcuno.", "Dimostrare che lo stiletto non è tuo."],
+      know: ["Uno stiletto di vetro lo sanno fare solo pochissimi vetrai: tu, e lo sapeva fare il tuo vecchio maestro Andrea Barovier, che lo insegnò a sua figlia Lucia. Lucia aveva le mani piene di bruciature già a quindici anni.", "Dalle 23:30 a mezzanotte eri in cucina a mangiare con [[marietta]]."],
       acts: [
         "Fai l'artigiano burbero che disprezza i nobili. Chiedi a [[gasparo]] se l'abito da prete è di vetro di Murano o di stoffa.",
         "Quando esce lo stiletto di vetro, ammetti che sapresti farlo. Racconta che lo sapeva fare anche Barovier, e lo insegnò alla figlia. Conferma che eri in cucina con [[marietta]].",
-        "Se scoprono la storia della bottega, confessa la tua vergogna. Poi esamina l'impugnatura (a parole) e chiedi alla marchesa [[isabella]] di mostrarti le mani."
+        "Se scoprono la storia dei forni, confessa la tua vergogna. Poi esamina l'impugnatura (a parole) e chiedi alla marchesa [[isabella]] di mostrarti le mani."
       ] },
     { id: "grimani", n: "Inquisitore Grimani", r: "L'inquisitore di Stato", core: 1, g: "m",
       pub: "Uno dei tre Inquisitori di Stato della Serenissima, gli uomini più temuti di Venezia. Sorride poco, ascolta tutto, prende appunti su un taccuino nero.",
@@ -135,18 +135,18 @@
       look: "Abito scollato, maschera dorata, tricorno con una piuma viola, ventaglio.",
       sec: "Il conte era tuo protettore e ti pagava la casa. Stasera voleva lasciarti per una dama più giovane: la marchesa [[isabella]], diceva lui.",
       obj: ["Non far sapere che il conte ti manteneva.", "Recitare un sonetto (inventato) a tavola.", "Dimostrare che il biglietto viola non è tuo."],
-      know: ["Dalle 23:30 all'una hai giocato a carte con l'abate [[gasparo]]: ti ha barato tutto il tempo.", "Ieri la marchesa [[isabella]] ti ha chiesto, con grande interesse, dove compri l'inchiostro viola e la carta alla violetta."],
+      know: ["Dalle 23:30 a mezzanotte hai giocato a carte con l'abate [[gasparo]]: ti ha barato tutto il tempo.", "Ieri la marchesa [[isabella]] ti ha chiesto, con grande interesse, dove compri l'inchiostro viola e la carta alla violetta."],
       acts: [
         "Recita un breve sonetto improvvisato. Chiedi all'inquisitore [[grimani]] se gli piace la poesia o solo le denunce.",
         "Quando esce il biglietto viola, ammetti che sono i tuoi colori, ma racconta che ieri la marchesa [[isabella]] ti ha chiesto dove compri inchiostro e carta. Conferma che giocavi a carte con [[gasparo]].",
-        "Quando esce la piuma, mostra la tua: è intera. Se scoprono che il conte ti manteneva, rispondi con un sonetto sprezzante."
+        "Mostra la piuma viola del tuo tricorno: è intera. Se scoprono che il conte ti manteneva, rispondi con un sonetto sprezzante."
       ] },
     { id: "gasparo", n: "Abate Gasparo", r: "L'abate mondano", core: 1, g: "m",
       pub: "Abate più presente nei salotti che in chiesa. Conosce tutte le dame, tutti i giochi di carte e tutte le ricette di frittelle.",
       look: "Abito nero da abate, collarino, tabacchiera, carte in tasca.",
       sec: "Bari a carte da trent'anni e gestisci un piccolo banco di gioco clandestino in sacrestia.",
       obj: ["Non far scoprire il banco di gioco.", "Vincere (a parole) almeno una partita.", "Benedire le frittelle."],
-      know: ["Dalle 23:30 all'una hai giocato a carte con [[bianca]]: l'hai barata, ma non si è mai alzata dal tavolo.", "Il conte si confessava da te. L'ultima volta ha detto: «Ho mandato un uomo innocente ai Piombi. Sua figlia mi cerca»."],
+      know: ["Dalle 23:30 a mezzanotte hai giocato a carte con [[bianca]]: l'hai barata, ma non si è mai alzata dal tavolo.", "Il conte si confessava da te. L'ultima volta ha detto: «Ho mandato un uomo innocente ai Piombi. Sua figlia mi cerca»."],
       acts: [
         "Fai l'abate gaudente: benedici il cibo, scherza con le dame. Chiedi a [[zanetto]] se vuole giocare a faraone.",
         "Conferma che [[bianca]] era al tavolo da gioco con te. Fai capire, senza violare troppo il segreto della confessione, che il conte aveva un grande rimorso.",
@@ -157,7 +157,7 @@
       look: "Maglia a righe, cappello di paglia con il nastro, remo.",
       sec: "Di notte porti in gondola gli amanti di mezza Venezia e ti fai pagare il silenzio.",
       obj: ["Cantare una barcarola (anche inventata).", "Non far scoprire il tuo commercio notturno.", "Farti offrire un'ombra di vino da tre persone."],
-      know: ["Alle 23:50 hai portato in gondola dalla porta d'acqua fino al ponte una dama in bautta nera, con il tabarro foderato di viola. Sotto il ponte ha gettato nel rio qualcosa che luccicava come vetro.", "La dama ti ha pagato con un ducato d'oro e ti ha detto in perfetto veneziano: «Ti ga visto gnente»."],
+      know: ["Nella nebbia non si va lontano, ma alle 23:50 hai portato in gondola, dalla porta d'acqua fino al ponte qui accanto e ritorno, una dama in bautta nera, con il tabarro foderato di viola. Sotto il ponte ha gettato nel rio qualcosa che luccicava come vetro.", "La dama ti ha pagato con un ducato d'oro e ti ha detto in perfetto veneziano: «Ti ga visto gnente»."],
       acts: [
         "Canta qualche verso di barcarola. Chiedi alla contessa [[elena]] se stanotte serve la gondola.",
         "Racconta della dama in bautta che hai portato al ponte alle 23:50, e del vetro gettato nel rio.",
@@ -168,7 +168,7 @@
       look: "Grembiule bianco, cuffietta, piumino per la cipria.",
       sec: "Rubi piccoli oggetti dai salotti (tabacchiere, ventagli) e li rivendi a Rialto.",
       obj: ["Non farti scoprire a rubare.", "Proteggere la contessa [[elena]].", "Scoprire chi ha ucciso il conte."],
-      know: ["Hai aiutato la marchesa [[isabella]] a vestirsi per il ballo: aveva le dita piene di cicatrici di bruciature, come chi lavora al fuoco. Si è infilata subito i guanti.", "Dalle 23:30 all'una eri in cucina a mangiare con mastro [[bortolo]]."],
+      know: ["Hai aiutato la marchesa [[isabella]] a vestirsi per il ballo: aveva le dita piene di cicatrici di bruciature, come chi lavora al fuoco. Si è infilata subito i guanti.", "Dalle 23:30 a mezzanotte eri in cucina a mangiare con mastro [[bortolo]]."],
       acts: [
         "Fai la cameriera discreta che però sente tutto. Chiedi a [[nane]] se stanotte ha portato qualcuno in gondola.",
         "Racconta come hai trovato il conte. Conferma che eri in cucina con [[bortolo]].",

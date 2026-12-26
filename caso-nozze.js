@@ -50,7 +50,7 @@
   sol: {
     chi: "nick",
     movente: "Da tre anni Nick, direttore commerciale dell'oleificio, vendeva in Germania olio tunisino miscelato con l'etichetta «Olio Basile Riserva» e intascava la differenza: quasi 400.000 euro. Alle 22:15 Ruggero gliel'ha detto in faccia: «Lunedì ti denuncio». Per Nick era la fine.",
-    metodo: "Alle 22:32, durante i fuochi, Nick ha seguito Ruggero nel frantoio, dove era andato a telefonare all'avvocato. Lo ha colpito con il pestello di pietra. Per costruirsi un alibi ha pubblicato una storia dei fuochi, come se fosse sul prato, ma l'ha girata dalla finestra del frantoio. Alle 22:35 è uscito strofinando le scarpe unte di sansa sull'erba.",
+    metodo: "Alle 22:32, durante i fuochi, Nick ha raggiunto Ruggero nel frantoio, dove era andato a telefonare all'avvocato. Per costruirsi un alibi, alle 22:33 ha pubblicato una storia dei fuochi, come se fosse sul prato, ma l'ha girata dalla finestra del frantoio. Un minuto dopo ha colpito Ruggero con il pestello di pietra. Alle 22:35 è uscito strofinando le scarpe unte di sansa sull'erba.",
     prove: [
       "Lo smartwatch fissa la morte alle 22:34, durante i fuochi.",
       "Il drone riprende un uomo con il fiore verde: lo portano solo lo sposo e Nick, e lo sposo è in tutte le foto sul prato dalle 22:31 alle 22:39.",
@@ -94,7 +94,7 @@
         "Quando esce la storia delle 22:33, di' che l'hai girata «un po' prima», dalla finestra, mentre cercavi Ruggero per il brindisi. Fai notare che [[ludo]] era sparita verso il trullo dei regali."
       ],
       killer_info: {
-        truth: "Alle 22:32, durante i fuochi, hai seguito Ruggero nel frantoio, dove telefonava all'avvocato. Hai preso il pestello di pietra e l'hai colpito. Per farti un alibi hai pubblicato subito una storia dei fuochi, come se fossi sul prato: ma l'hai girata dalla finestra del frantoio, quella con la grata a forma di ulivo. Alle 22:35 sei uscito e ti sei strofinato le scarpe unte di sansa sull'erba. Alle 22:45 le hai lavate nel lavandino del bagno.",
+        truth: "Alle 22:32, durante i fuochi, hai raggiunto Ruggero nel frantoio, dove telefonava all'avvocato. Per farti un alibi, alle 22:33 hai pubblicato una storia dei fuochi, come se fossi sul prato: ma l'hai girata dalla finestra del frantoio, quella con la grata a forma di ulivo. Un minuto dopo hai preso il pestello di pietra e l'hai colpito. Alle 22:35 sei uscito e ti sei strofinato le scarpe unte di sansa sull'erba. Alle 22:45 le hai lavate nel lavandino del bagno.",
         tips: "Sei l'unico che può mentire sul delitto. Sei amato da tutti e «come un figlio» per la vittima: usalo. Ammetti le cose innocue (lavori per l'oleificio, hai il fiore verde) e sposta l'attenzione su chi ha segreti. Vinci se al voto finale non sei il più accusato."
       } },
     { id: "carmela", n: "Carmela Basile", r: "La madre della sposa", core: 1, g: "f",
@@ -113,11 +113,11 @@
       look: "Tailleur, auricolare, cartellina, sneakers bianche.",
       sec: "Durante i fuochi sei andata nel trullo dei regali e hai preso 3.000 euro dalle buste: la tua agenzia è sull'orlo del fallimento.",
       obj: ["Non far scoprire i soldi presi dalle buste.", "Salvare la serata: il programma deve andare avanti.", "Fare almeno tre annunci «di servizio» alla tavola."],
-      know: ["Alle 22:36, dalla finestra del trullo dei regali, hai visto un uomo uscire dal frantoio e strofinarsi le scarpe sull'erba. Al buio hai visto solo il fiore verde all'occhiello.", "I fiori verdi li hai ordinati tu: due, uno per lo sposo e uno per il testimone."],
+      know: ["Alle 22:35, dalla finestra del trullo dei regali, hai visto un uomo uscire dal frantoio e strofinarsi le scarpe sull'erba. Al buio hai visto solo il fiore verde all'occhiello.", "I fiori verdi li hai ordinati tu: due, uno per lo sposo e uno per il testimone."],
       acts: [
         "Gestisci tutto: annuncia ogni portata come se fosse in scaletta. Chiedi al DJ [[ivan]] di non mettere canzoni tristi.",
         "Spiega che i fiori verdi li hai ordinati tu: due soli. Se ti chiedono dove eri durante i fuochi, puoi rifiutarti di rispondere, ma non mentire.",
-        "Se scoprono i soldi delle buste, confessa e restituiscili alla sposa. Poi racconta cosa hai visto alle 22:36 dalla finestra del trullo."
+        "Se scoprono i soldi delle buste, confessa e restituiscili alla sposa. Poi racconta cosa hai visto alle 22:35 dalla finestra del trullo."
       ] },
     { id: "donatella", n: "Donatella Lattanzi", r: "La madre dello sposo", core: 1, g: "f",
       pub: "Milanese di Brera, elegante e gelida. Trova la Puglia «deliziosa, per una vacanza». Non ha mai approvato i Basile.",

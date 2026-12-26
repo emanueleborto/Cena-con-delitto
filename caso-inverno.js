@@ -9,7 +9,7 @@
   hl: ["Un caso Arcano: re e regine, fauni, una strega in catene e un oracolo, ognuno con un potere di Narnia.", "Una torre sorvegliata, una gemma sparita e una brina che segue chi la porta.", "Il sospettato perfetto è in catene da cent'anni. Ed è proprio questo il problema."],
   powers: "Ognuno ha un potere di Narnia, descritto nella busta: guarire, gelare, profetizzare, ruggire. C'è perfino un potere che cambia le regole della portata per tutti. Si usa dalla scheda Serata passando il telefono, al massimo uno per portata.",
   hints: ["Le catene della Strega sono un'altra storia: guardate chi poteva salire nella torre, non chi poteva gelare il mondo.", "La brina dice dove è passato il Cuore, non chi l'ha preso: seguitela.", "Le impronte di brina hanno una misura: confrontatela con gli stivali di chi era alla festa.", "Chi era nel coro e chi stava alla porta non poteva essere nella torre."],
-  bonus: ["Il fauno guardiano ha misurato le impronte di brina con una corda: sono di stivali da uomo, lunghi e stretti, con il tacco ferrato. Il fauno ha zoccoli, il centauro anche, e il Giovane Re cantava in salone."],
+  bonus: ["Il fauno guardiano ha misurato le impronte di brina con una corda: sono di stivali da uomo, lunghi e stretti, con il tacco ferrato. I fauni hanno gli zoccoli, il centauro anche, e il Re Supremo cantava in salone."],
   dress: "Mantelli bianchi e azzurri, corone di carta argentata, pellicce finte, sciarpe rosse da fauno, ali e corna di carta, un tocco di brina (zucchero a velo) sui capelli.",
   menu: "Antipasto: tartine con formaggio e mirtilli · Primo: zuppa di castagne · Secondo: arrosto con mele al forno · Dolce: delizie alla turca (o gelatine di frutta) · Tè caldo e sidro.",
   vittima: { nome: "Brannoc il centauro", desc: "Custode del Cuore d'Inverno da cent'anni, vecchio guerriero e astronomo. Ogni primavera, a mezzanotte, rinnova il sigillo della gemma. Stasera non ci arriverà." },
@@ -20,7 +20,7 @@
       read: "Benvenuti a Cair Paravel, il castello dei re e delle regine di Narnia, affacciato sul mare orientale. Stanotte si festeggia la prima notte di primavera: cent'anni fa finiva il lungo inverno della Strega Bianca.\nNella Torre delle Stagioni, al centro del castello, è custodito il Cuore d'Inverno: la gemma in cui fu imprigionato il gelo della Strega. Il centauro Brannoc la veglia da cent'anni e ogni primavera, a mezzanotte, ne rinnova il sigillo. La Strega stessa è qui, in catene d'argento, condotta alla festa come ogni anno: perché tutti vedano che l'inverno è vinto.\nOgnuno di voi ha un posto alla corte di Narnia e un potere. Presentatevi: nome, chi siete, e cosa vi ha portato al castello stanotte." },
     { k: "delitto", course: "Il delitto", title: "La brina",
       cine: [["candles", "Il salone canta. La torre tace."], ["crystal", "La luce della gemma si spegne."], ["question", "Sui vetri, in primavera, ricresce la brina."]],
-      read: "Alle sette il salone si riempie di canti: il Re Supremo guida il coro, i fauni suonano i flauti. Alle 19:20 tutte le candele tremano insieme e un soffio gelido attraversa il castello.\nAlle 19:25 il fauno guardiano sale alla Torre delle Stagioni per il cambio della guardia. Brannoc è a terra, gelido, davanti al piedistallo vuoto. Il Cuore d'Inverno è sparito e sulle finestre, in piena primavera, sta crescendo la brina.\nIl leone ha ruggito una sola volta: nessuno lascia il castello. Chi ha preso il Cuore è a questa tavola, e lo ha ancora con sé, perché la brina continua a crescere." },
+      read: "Alle sette il salone si riempie di canti: il Re Supremo guida il coro, i fauni suonano i flauti. Alle 19:20 tutte le candele tremano insieme e un soffio gelido attraversa il castello.\nAlle 19:25 il fauno guardiano sale alla Torre delle Stagioni per il cambio della guardia. Brannoc è a terra, gelido, davanti al piedistallo vuoto. Il Cuore d'Inverno è sparito e sulle finestre, in piena primavera, sta crescendo la brina.\nIl leone ha ruggito una sola volta: nessuno lascia il castello. Chi ha preso il Cuore è a questa tavola, e la gemma è ancora nel castello, perché la brina continua a crescere." },
     { k: "atto", course: "Antipasto", title: "La strega in catene",
       cine: [["cloche", "Tartine e mirtilli, servite con le mani fredde."], ["key", "Catene d'argento, chiuse."]],
       read: "La corte si riunisce nel salone. Regola della notte: ognuno può tacere o mentire sui propri segreti, ma solo il colpevole può mentire su dove era e su cosa ha visto attorno al delitto. Da questa portata si possono usare i poteri, uno a testa per portata.",
@@ -32,7 +32,7 @@
       cine: [["door", "La scala della Torre delle Stagioni."], ["footprints", "Impronte di brina sui gradini."]],
       read: "Arriva la zuppa di castagne, ma fa freddo. Il fauno guardiano ha qualcosa da mostrare, e le guardie hanno parlato.",
       clues: [
-        "Sui gradini della torre ci sono impronte di brina: chi porta il Cuore lascia ghiaccio dove cammina. Le impronte scendono dalla torre, attraversano il corridoio dei re e si fermano davanti agli appartamenti degli ospiti, dove la brina si fa più spessa.",
+        "Sui gradini della torre ci sono impronte di brina: chi porta il Cuore lascia ghiaccio dove cammina. Sono di stivali da uomo, lunghi e stretti. Scendono dalla torre, attraversano il corridoio dei re e si fermano davanti agli appartamenti degli ospiti, dove la brina si fa più spessa.",
         "Le guardie della sala dei prigionieri: dalle 19:05 alle 19:10 Edmund è entrato a parlare con la Strega, da solo. Ne è uscito pallido ed è andato in cappella, dove l'hanno visto fino alle 19:30. Il delitto è avvenuto tra le 19:10 e le 19:20."
       ] },
     { k: "atto", course: "Secondo", title: "Il camino ghiacciato",
@@ -52,7 +52,7 @@
     movente: "Caspian, principe di Telmar, temeva che il suo regno fosse destinato a cadere davanti ai suoi nemici. Una voce nei sogni gli aveva promesso che con il Cuore d'Inverno nessun esercito avrebbe potuto attraversare le sue montagne. Ha chiesto a Brannoc di prestargliela; il centauro ha rifiutato.",
     metodo: "Dopo il brindisi delle 19:00 Caspian ha detto che andava a prendere il mantello ed è salito alla Torre delle Stagioni. Alle 19:15 ha chiesto un'ultima volta il Cuore a Brannoc, poi lo ha colpito con il pomolo della spada e ha strappato la gemma dal piedistallo. Brannoc ha lottato e il Cuore, toccato senza sigillo, lo ha gelato. Caspian è sceso lasciando impronte di brina con i suoi stivali di Telmar e ha nascosto la gemma sotto la cenere del suo camino, che da allora non si accende più.",
     prove: ["Le catene della Strega sono intatte e le guardie l'hanno sorvegliata tutta la sera: non è stata lei.", "Edmund era in cappella dalle 19:10, visto da tutti: la sua visita alla Strega è un'altra storia.", "Le impronte di brina sono di stivali da uomo lunghi e stretti, e scendono dalla torre fino agli appartamenti degli ospiti.", "Il camino di Caspian è l'unico ghiacciato e sotto la cenere brilla il Cuore; Caspian era l'unico ospite lontano dal salone, «a cercare il mantello»."],
-    falsi: "La Strega Bianca voleva il Cuore più di chiunque, ma era in catene. Edmund ha parlato con lei di nascosto, per chiederle perdono di cose antiche, non per tradire. L'Oracolo aveva previsto «un re che porta l'inverno» e tutti hanno pensato a Peter, ma i re di Narnia non sono gli unici re. Il fauno guardiano dormiva prima del cambio, Tumnus beveva troppo sidro, Susan voleva lasciare Narnia: segreti, non delitti."
+    falsi: "La Strega Bianca voleva il Cuore più di chiunque, ma era in catene. Edmund ha parlato con lei di nascosto, per chiederle perdono di cose antiche, non per tradire. L'Oracolo aveva previsto «un re che porta l'inverno» e tutti hanno pensato a Peter, ma anche il principe di Telmar è destinato a diventare re. Il fauno guardiano dormiva prima del cambio, Tumnus beveva troppo sidro, Susan voleva lasciare Narnia: segreti, non delitti."
   },
   chars: [
     { id: "caspian", n: "Caspian", r: "Il principe di Telmar", core: 1, g: "m", killer: 1,
@@ -77,7 +77,7 @@
       look: "Abito verde, una fialetta al collo, un pugnale piccolo alla cintura.",
       sec: "Stanotte, alle sei, hai visto il leone in giardino, da sola. Ti ha detto: «Chi porta l'inverno ha cercato la primavera per il suo popolo. Ma ha scelto la strada sbagliata». Non sai cosa voglia dire.",
       obj: ["Proteggere chi è accusato ingiustamente.", "Capire le parole del leone.", "Fare in modo che nessuno, stanotte, muoia di freddo."],
-      know: ["Dalle 19:00 alle 19:25 eri nel coro del salone, accanto a [[peter]], [[susan]] e [[tumnus]].", "Alle 19:05 [[caspian]] ti ha chiesto, con voce strana, se il Cuore d'Inverno potesse proteggere un regno intero."],
+      know: ["Dalle 19:00 alle 19:25 eri nel coro del salone, accanto a [[peter]], [[susan]] e [[tumnus]].", "Alle 18:55, prima del brindisi, [[caspian]] ti ha chiesto, con voce strana, se il Cuore d'Inverno potesse proteggere un regno intero."],
       acts: [
         "Fai la regina dolce e coraggiosa. Racconta che eri nel coro. Chiedi a [[edmund]] perché era così pallido stasera.",
         "Usa la Guarigione su chi ne ha bisogno. Racconta la strana domanda di [[caspian]].",
@@ -153,7 +153,7 @@
       acts: [
         "Fai la strega gelida e divertita. Non negare niente: «Forse sono stata io. Forse no». Guarda [[tumnus]] e sorridi.",
         "Racconta della visita di [[edmund]], ma facendola sembrare sospetta. Usa il Gelo eterno su chi si avvicina troppo alla verità su di te.",
-        "Quando escono le impronte, ridi: «Un principe che sogna troppo». Poi vota."
+        "Quando esce il camino ghiacciato, ridi: «Un principe che sogna troppo». Poi vota."
       ] },
     { id: "guardiano", n: "Fauno guardiano", r: "La sentinella della torre", core: 1, g: "m",
       pow: { n: "Il patto della natura", t: "bonus", u: 1, from: 2, d: "Gli alberi e le pietre del castello ti parlano: una prova in più viene letta a tutta la corte." },
@@ -161,10 +161,10 @@
       look: "Elmo, lancia, mantello verde, zoccoli.",
       sec: "Prima del cambio della guardia ti eri appisolato al sole del pomeriggio e sei arrivato al salone in ritardo. Non sai chi sia salito nella torre tra le 19:00 e le 19:25.",
       obj: ["Non far sapere che ti eri addormentato.", "Seguire le impronte di brina.", "Vendicare Brannoc."],
-      know: ["Dalle 19:05 alle 19:25 eri alla porta del salone: l'unico ospite uscito dopo il brindisi era [[caspian]].", "Alle 19:25 hai trovato Brannoc. Stringeva nella mano un filo di stoffa rosso scuro."],
+      know: ["Dalle 19:05 alle 19:25 eri alla porta del salone: l'unico ospite che mancava dopo il brindisi era [[caspian]].", "Alle 19:25 hai trovato Brannoc. Stringeva nella mano un filo di stoffa rosso scuro."],
       acts: [
         "Fai la vecchia sentinella. Racconta come hai trovato Brannoc. Non parlare del filo rosso, per ora.",
-        "Racconta chi è uscito dal salone dopo il brindisi. Segui (a parole) le impronte di brina.",
+        "Racconta chi mancava dal salone dopo il brindisi. Segui (a parole) le impronte di brina.",
         "Racconta del filo di stoffa rosso scuro nella mano di Brannoc. Usa il Patto della natura se serve una prova in più."
       ] },
     { id: "oracolo", n: "L'Oracolo delle foreste", r: "La driade che vede il futuro", core: 1, g: "f",

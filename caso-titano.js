@@ -26,7 +26,7 @@
       read: "La comandante ha bloccato tutte le porte esterne. L'intelligenza artificiale della stazione ha aperto i registri. Regola della serata: ognuno può tacere o mentire sui propri segreti, ma solo l'assassino può mentire su dove era e cosa ha visto attorno al delitto.",
       clues: [
         "La cupola non si è guastata: alle 21:47 l'ossigeno è stato scaricato nello spazio con un comando manuale dalla console della sala macchine. La porta della cupola era stata bloccata dall'esterno un minuto prima.",
-        "Registro delle porte: alle 21:44 la sala macchine è stata aperta con il badge dell'ingegnere capo Okafor. Ma alle 21:44 Okafor era in mensa, al tavolo da poker, davanti a tutti."
+        "Registro delle porte: alle 21:44 un portello interno della sala macchine è stato aperto con il badge dell'ingegnere capo Okafor. Ma alle 21:44 Okafor era in mensa, al tavolo da poker, davanti a tutti."
       ] },
     { k: "atto", course: "Primo", title: "Impronte blu",
       cine: [["magnifier", "Impronte che brillano nel buio."], ["radio", "L'ultimo messaggio verso la Terra."]],
@@ -39,7 +39,7 @@
       cine: [["eyes", "Nella stiva qualcosa aspetta."], ["key", "Un badge copiato alle tre di notte."]],
       read: "Arriva la proteina sintetica. Nessuno ha più fame, tranne l'androide, che comunque non mangia. Ecco gli ultimi indizi: dopo questi avete tutto quello che serve.",
       clues: [
-        "Il badge di Okafor è stato duplicato ieri, alle 3 di notte, dal terminale della stiva di carico. Dalla stiva un condotto di servizio porta direttamente in sala macchine, senza passare dai corridoi e dalle telecamere.",
+        "Il badge di Okafor è stato duplicato ieri, alle 3 di notte, dal terminale della stiva di carico. Dalla stiva un condotto di servizio arriva a un portello interno della sala macchine, senza passare dai corridoi e dalle telecamere.",
         "Nella stiva, dentro una cassa di elio-3 vuota, c'è un paio di guanti da lavoro. Sotto la lampada ultravioletta dell'infermeria i palmi brillano di blu."
       ] },
     { k: "accuse", course: "Dolce", title: "Prima del rapporto",
@@ -50,7 +50,7 @@
   sol: {
     chi: "ivo",
     movente: "Da un anno Ivo Strand, il quartiermastro, falsificava i registri della stiva e rivendeva metà dell'elio-3 ai pirati di Encelado. La presidente Krall aveva le prove e voleva smascherarlo dopo cena: per lui significava la prigione a vita sulla Luna.",
-    metodo: "La notte prima Ivo ha duplicato il badge di Okafor dal terminale della stiva. Alle 21:40, quando la presidente è andata nella cupola, è passato dal condotto di servizio della stiva alla sala macchine, ha aperto la porta con il badge copiato, ha bloccato la cupola e alle 21:47 ha scaricato l'ossigeno. Senza gravità si è aggrappato al tubo sporco di refrigerante. Poi è tornato in stiva dal condotto e ha nascosto i guanti in una cassa vuota.",
+    metodo: "La notte prima Ivo ha duplicato il badge di Okafor dal terminale della stiva. Alle 21:43, con la presidente già nella cupola, è passato dal condotto di servizio della stiva alla sala macchine, ha aperto il portello interno con il badge copiato, ha bloccato la cupola e alle 21:47 ha scaricato l'ossigeno. Senza gravità si è aggrappato al tubo sporco di refrigerante. Poi è tornato in stiva dal condotto e ha nascosto i guanti in una cassa vuota.",
     prove: [
       "Il badge di Okafor è stato copiato dal terminale della stiva, il regno del quartiermastro.",
       "Il condotto di servizio collega solo la stiva alla sala macchine.",
@@ -76,7 +76,7 @@
       look: "Tuta da meccanico, chiave inglese, occhialoni sulla fronte.",
       sec: "In sala macchine hai una distilleria clandestina: produci «vodka di Titano» e la vendi all'equipaggio.",
       obj: ["Dimostrare che il tuo badge è stato clonato.", "Non far scoprire la distilleria.", "Far assaggiare (a parole) la tua vodka a qualcuno."],
-      know: ["Dalle 21:30 alle 22:00 eri al tavolo da poker in mensa con [[kai]] e la dottoressa [[lin]]. Il tuo badge non ha mai lasciato la tua tasca.", "Hai spento la gravità della sala macchine alle 21:30 per manutenzione: lo sapevano solo i tuoi colleghi di turno e [[ivo]], che ti aveva chiesto quando l'avresti fatto."],
+      know: ["Dalle 21:30 alle 22:00 eri al tavolo da poker in mensa con [[kai]] e la dottoressa [[lin]]. Il tuo badge non ha mai lasciato la tua tasca.", "Avevi programmato lo spegnimento della gravità in sala macchine per le 21:30, per manutenzione: lo sapevano solo i tuoi colleghi di turno e [[ivo]], che ti aveva chiesto quando l'avresti fatto."],
       acts: [
         "Fai il gigante buono. Racconta che eri al poker e mostra il tuo badge. Chiedi a [[sasha]] cosa vogliono i minatori stavolta.",
         "Spiega come funziona la sala macchine senza gravità. Racconta chi ti aveva chiesto a che ora l'avresti spenta.",
@@ -116,7 +116,7 @@
         "Quando esce il terminale della stiva, di' che chiunque può usarlo di notte. Sui guanti nella cassa: «Ce ne sono cento paia uguali a bordo»."
       ],
       killer_info: {
-        truth: "La notte scorsa, alle 3, hai duplicato il badge di Okafor dal terminale della stiva. Alle 21:40, quando la presidente è entrata nella cupola, sei passato dal condotto di servizio della stiva alla sala macchine, hai aperto con il badge copiato e hai bloccato la cupola. Senza gravità ti sei aggrappato al tubo, sporcandoti i guanti di refrigerante. Alle 21:47 hai scaricato l'ossigeno. Sei tornato in stiva dal condotto e hai nascosto i guanti in una cassa vuota. Sotto i guanti nuovi, i polsini della tuta brillano ancora di blu.",
+        truth: "La notte scorsa, alle 3, hai duplicato il badge di Okafor dal terminale della stiva. Alle 21:43, con la presidente già nella cupola, sei passato dal condotto di servizio della stiva alla sala macchine, hai aperto il portello interno con il badge copiato e hai bloccato la cupola. Senza gravità ti sei aggrappato al tubo, sporcandoti i guanti di refrigerante. Alle 21:47 hai scaricato l'ossigeno. Sei tornato in stiva dal condotto e hai nascosto i guanti in una cassa vuota. Sotto i guanti nuovi, i polsini della tuta brillano ancora di blu.",
         tips: "Sei l'unico che può mentire sul delitto. Il tuo vantaggio: il badge usato è di Okafor, e Kai sa clonare tutto. Ammetti le cose innocue (eri in stiva, è il tuo lavoro) e sposta i sospetti. Vinci se al voto finale non sei il più accusato."
       } },
     { id: "jun", n: "Jun Park", r: "Il pilota", core: 1, g: "m",

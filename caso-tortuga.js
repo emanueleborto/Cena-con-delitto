@@ -64,7 +64,7 @@
       look: "Bandana, barba incolta, tatuaggio di un'ancora, una cima arrotolata alla cintura.",
       sec: "Vent'anni fa hai venduto Crowe alla Marina Reale per cinquecento ghinee. Crowe l'ha scoperto in prigione e stanotte voleva smascherarti.",
       obj: ["Non farti scoprire.", "Far ricadere i sospetti su [[harrington]], [[molly]] o [[annie]].", "Riunire (a parole) i quattro pezzi della mappa."],
-      know: ["Il tenente [[harrington]] è un cadetto della Marina: anche lui sa il nodo di Bristol.", "La botola della cantina è dietro il bancone di [[molly]].", "Anche [[annie]] è sbarcata con la Gabbiana."],
+      know: ["Il tenente [[harrington]] è stato cadetto della Marina a Bristol: anche lui sa il nodo di Bristol.", "La botola della cantina è dietro il bancone di [[molly]].", "Anche [[annie]] è sbarcata con la Gabbiana."],
       acts: [
         "Fai il vecchio lupo di mare commosso: «Era come un fratello». Di' che durante il buio eri fuori, a controllare la scialuppa nella tempesta. Fai notare che la botola è dietro il bancone di [[molly]].",
         "Quando esce il nodo di Bristol, ammetti di saperlo fare, ma ricorda che lo sa fare anche [[harrington]], che è un ufficiale della Marina. Quando esce la sabbia nera, indica [[annie]].",
@@ -110,7 +110,7 @@
     { id: "annie", n: "Annie «la Mozza»", r: "La mozza travestita", core: 1, g: "f",
       pub: "Mozzo della Gabbiana, sedici anni (dice lei), sveglissima. Per tutti era un ragazzo, «Jack», fino a stasera, quando le è caduto il cappello.",
       look: "Camicia larga, pantaloni rimboccati, cappello calato sugli occhi.",
-      sec: "Sei la figlia di Crowe. Tua madre te l'ha detto prima di morire. Ti sei imbarcata travestita per conoscerlo.",
+      sec: "Sei la figlia di Crowe, e di anni ne hai diciannove, non sedici: sei nata pochi mesi dopo il suo arresto. Tua madre te l'ha detto prima di morire. Ti sei imbarcata travestita per conoscerlo.",
       obj: ["Decidere se rivelare di essere la figlia di Crowe.", "Dimostrare di essere un vero pirata.", "Vendicare tuo padre."],
       know: ["Sei sbarcata con la Gabbiana: hai la sabbia nera negli stivali anche tu, come [[bones]] e [[pete]].", "Durante il buio eri sul tetto della taverna a guardare il mare in tempesta. Da sola."],
       acts: [
@@ -137,7 +137,7 @@
       know: ["Dalle 23:00 alle 23:10 giocavi a dadi con [[rajan]] nell'angolo: avete barato tutti e due.", "Alle 23:12 [[bones]] è passato accanto al vostro tavolo: puzzava di rum dolce, al cocco, non del rum della taverna."],
       acts: [
         "Fai la nobile prigioniera indignata. Chiedi a [[molly]] se ha del vino invece di questo rum.",
-        "Conferma che giocavi a dadi con [[rajan]]. Quando esce il rum al cocco, racconta chi puzzava di rum dolce alle 23:12.",
+        "Conferma che giocavi a dadi con [[rajan]]. Racconta chi puzzava di rum dolce, al cocco, alle 23:12.",
         "Se scoprono il finto rapimento, ridi: «Una dama sceglie i suoi pirati». Poi offri a chi trova il colpevole un posto sulla vostra nave."
       ] },
     { id: "rajan", n: "Capitan Rajan Kade", r: "Il capitano rivale", core: 1, g: "m",
@@ -192,7 +192,7 @@
       look: "Saio, cordone, crocifisso, sandali.",
       sec: "Non sei un frate: sei un baro di Siviglia che si nasconde.",
       obj: ["Benedire la tavola.", "Non farti smascherare.", "Convertire (a parole) almeno un pirata."],
-      know: ["Alle 23:12 [[bones]] è venuto a lavarsi le mani nel secchio dell'acquasanta che tieni all'ingresso. Ha detto: «Non chiedere, frate»."],
+      know: ["Alle 23:13 [[bones]] è venuto a lavarsi le mani nel secchio dell'acquasanta che tieni all'ingresso. Ha detto: «Non chiedere, frate»."],
       acts: ["Benedici la zuppa e chiedi a [[isabela]] se va a messa.", "Racconta chi si è lavato le mani nell'acquasanta.", "Fai una predica sul tradimento guardando il colpevole."] },
     { id: "barnaby", n: "Barnaby", r: "La vedetta del porto", core: 0, g: "m",
       pub: "Vedetta del porto, cannocchiale sempre all'occhio, anche al chiuso.",

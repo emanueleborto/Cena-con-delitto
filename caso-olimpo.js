@@ -113,15 +113,15 @@
         "Quando escono i semi di melograno, difendi tua figlia con tutte le tue forze. Se scoprono l'ambrosia, regalane un po' a tutti."
       ] },
     { id: "ermes", n: "Ermes", r: "Il messaggero degli dèi", core: 1, g: "m",
-      pow: { n: "Mani lesta", t: "mind", u: 2, d: "Rubi un pensiero: l'app ti mostra in privato una cosa che sa il dio che scegli." },
+      pow: { n: "Mani leste", t: "mind", u: 2, d: "Rubi un pensiero: l'app ti mostra in privato una cosa che sa il dio che scegli." },
       pub: "Messaggero degli dèi, protettore dei viandanti e dei ladri, guida delle anime negli Inferi. Sandali alati, battuta pronta, non sta fermo un minuto.",
       look: "Sandali alati, petaso (cappello con le ali), caduceo.",
       sec: "Hai rubato le chiavi della dispensa di Zeus secoli fa e non le hai mai restituite.",
-      obj: ["Usare Mani lesta almeno una volta.", "Non far scoprire le chiavi rubate.", "Dimostrare che alle 23:30 non eri nel Tartaro."],
+      obj: ["Usare Mani leste almeno una volta.", "Non far scoprire le chiavi rubate.", "Dimostrare che alle 23:30 non eri nel Tartaro."],
       know: ["Alle 23:00 sei sceso nel Tartaro ad accompagnare l'anima di un re mortale. Alle 23:15 eri già sulla terra, alla sua tomba, per il funerale.", "Scendendo, alle 23:00, hai visto un mantello scuro nascosto dietro una colonna dell'ingresso degli Inferi. Profumava di frutta."],
       acts: [
         "Fai il dio veloce e spiritoso. Ruba (a parole) qualcosa dal piatto di [[apollo]].",
-        "Quando esce Cerbero, conferma che alle 23:00 eri tu e spiega dove eri alle 23:30. Usa Mani lesta su chi ti sembra sospetto.",
+        "Quando esce Cerbero, conferma che alle 23:00 eri tu e spiega dove eri alle 23:30. Usa Mani leste su chi ti sembra sospetto.",
         "Racconta il mantello nascosto dietro la colonna. Se scoprono le chiavi, restituiscile a [[era]] con un inchino."
       ] },
     { id: "atena", n: "Atena", r: "La dea della saggezza", core: 1, g: "f",
@@ -142,11 +142,11 @@
       look: "Corona d'alloro, lira, abito dorato.",
       sec: "L'oracolo di Delfi lo fai parlare tu: le profezie le scrivi la sera prima, per chi paga di più.",
       obj: ["Cantare (o recitare) un verso con la lira.", "Non far scoprire le profezie truccate.", "Usare l'Oracolo e annunciare una «profezia»."],
-      know: ["A mezzanotte giocavi a scacchi con [[atena]], e perdevi.", "Alle 00:05, dalla terrazza, hai visto una figura con una corona di fiori pallidi uscire dalla Sala del Tuono. Il tuo sole non era ancora sorto: non hai visto il volto."],
+      know: ["A mezzanotte giocavi a scacchi con [[atena]], e perdevi.", "Alle 00:07, uscito un attimo in terrazza, hai visto una figura con una corona di fiori pallidi uscire dalla Sala del Tuono. Il tuo sole non era ancora sorto: non hai visto il volto."],
       acts: [
         "Suona la lira e canta un verso in onore di Zeus. Chiedi a [[afrodite]] se ti trova più bello del solito.",
         "Usa l'Oracolo e annuncia una profezia misteriosa sul colpevole.",
-        "Racconta la figura con la corona di fiori pallidi che hai visto alle 00:05. Se scoprono le profezie truccate, componi una canzone di scuse."
+        "Racconta la figura con la corona di fiori pallidi che hai visto alle 00:07. Se scoprono le profezie truccate, componi una canzone di scuse."
       ] },
     { id: "afrodite", n: "Afrodite", r: "La dea dell'amore", core: 1, g: "f",
       pow: { n: "Incanto", t: "silence", u: 1, d: "Incanti un dio: fino alla prossima portata può parlare solo per fare complimenti. Niente accuse, niente difese." },

@@ -21,20 +21,20 @@
       read: "Benvenuti al Golden Spur, il saloon più rumoroso dell'Arizona! Stamattina il primo treno è arrivato a Silver Creek e stasera il Colonnello Cornelius Blackwood offre da bere a tutta la città. Alle 22:00 in punto, come da tradizione, tutti gli uomini usciranno in strada a sparare in aria per festeggiare.\nIl Colonnello ha fatto stampare sul giornale di stamattina: «Stasera grande annuncio: un fuorilegge vive tra noi».\nFuori si è alzata una tempesta di sabbia: stanotte nessuno lascia la città. Ognuno si presenti: nome, mestiere, e cosa deve al Colonnello." },
     { k: "delitto", course: "Il delitto", title: "Un colpo di troppo",
       cine: [["clock", "22:00. Spari di festa in strada."], ["door", "Al piano di sopra, una porta socchiusa."], ["body", "Il Colonnello è morto."]],
-      read: "Alle 22:00 il saloon si svuota: tutti in strada, pistole al cielo, spari, urla, il pianista che suona più forte che può. Il Colonnello non scende: dice che ha «una lettera importante da scrivere» nel suo ufficio, al piano di sopra.\nAlle 22:20 lo sceriffo sale a chiamarlo per l'annuncio. La porta è socchiusa. Il Colonnello è a terra accanto alla scrivania, colpito al petto da un solo colpo. Il suo orologio da taschino si è fermato nella caduta: segna le 22:00 in punto.\nLa tempesta di sabbia ha chiuso tutte le strade. Chi ha ucciso il Colonnello beve whisky a questa tavola." },
+      read: "Alle 22:00 il saloon si svuota: quasi tutti in strada, pistole al cielo, spari, urla, il pianista che suona più forte che può. Il Colonnello non scende: dice che ha «una lettera importante da scrivere» nel suo ufficio, al piano di sopra.\nAlle 22:20 lo sceriffo sale a chiamarlo per l'annuncio. La porta è socchiusa. Il Colonnello è a terra accanto alla scrivania, colpito al petto da un solo colpo. Il suo orologio da taschino si è fermato nella caduta: segna le 22:00 in punto.\nLa tempesta di sabbia ha chiuso tutte le strade. Chi ha ucciso il Colonnello beve whisky a questa tavola." },
     { k: "atto", course: "Antipasto", title: "Il manifesto strappato",
       cine: [["cloche", "Nachos e pannocchie."], ["letter", "Un vecchio manifesto: WANTED."]],
       read: "Lo sceriffo ha chiuso il saloon: nessuno esce finché non si scopre il colpevole. Regola della serata: ognuno può tacere o mentire sui propri segreti, ma solo l'assassino può mentire su dove era e cosa ha visto attorno al delitto.",
       clues: [
         "Il proiettile è un calibro .41: quello di una Derringer, una pistola minuscola che si nasconde in un palmo. In città tutti gli uomini portano una Colt calibro .45. Alle 22:00 tutta Silver Creek sparava in aria: nessuno poteva distinguere un colpo in più.",
-        "Sulla scrivania c'è un vecchio manifesto del Texas, del 1872: «WANTED. Jack il Muto, rapinatore di diligenze. 5.000 dollari». Il volto è stato strappato via. Accanto, a penna, la grafia del Colonnello: «È qui da sette anni. Stasera lo dico a tutti.»"
+        "Sulla scrivania c'è un vecchio manifesto del Texas, del 1874: «WANTED. Jack il Muto, rapinatore di diligenze. 5.000 dollari». Il volto è stato strappato via. Accanto, a penna, la grafia del Colonnello: «È qui da sette anni. Stasera lo dico a tutti.»"
       ] },
     { k: "atto", course: "Primo", title: "La stufa e la scala",
       cine: [["footprints", "Polvere sulla scala sul retro."], ["fire", "Qualcosa brucia nella stufa."]],
       read: "Arriva il chili. Lo sceriffo è salito di nuovo nell'ufficio con una lanterna...",
       clues: [
         "Nella stufa dell'ufficio c'è il pezzo strappato del manifesto, mezzo bruciato. Si vede solo un orecchio disegnato con cura: al ricercato manca il lobo dell'orecchio sinistro, come staccato da un colpo di pistola.",
-        "L'ufficio si raggiunge anche con una scala esterna, sul retro, che dà sul vicolo della cappella. Sulla sabbia dei gradini ci sono impronte di scarpe da città, senza speroni, che salgono e scendono. Stasera gli speroni li portavano tutti i cowboy della festa."
+        "L'ufficio si raggiunge anche con una scala esterna, sul retro, che dà sul vicolo della cappella. Sulla sabbia dei gradini ci sono due serie di impronte che salgono e scendono: sopra, le più fresche, stivali con speroni; sotto, mezze coperte, scarpe da città senza speroni. Stasera gli speroni li portavano tutti i cowboy della festa."
       ] },
     { k: "atto", course: "Secondo", title: "La Bibbia leggera",
       cine: [["book", "Una Bibbia troppo leggera."], ["letter", "Un telegramma da Fort Worth."]],
@@ -51,7 +51,7 @@
   sol: {
     chi: "crane",
     movente: "Il reverendo Josiah Crane è Jack il Muto, il rapinatore di diligenze evaso nel 1874. Il Colonnello l'aveva riconosciuto da un vecchio manifesto e stasera voleva smascherarlo davanti a tutta la città: per Jack voleva dire la forca.",
-    metodo: "Alle 21:55 il reverendo ha detto che andava in cappella a pregare. Ha preso la Derringer nascosta nella Bibbia scavata, è salito dalla scala sul retro e alle 22:00, mentre tutta la città sparava in aria, ha colpito il Colonnello. Ha strappato il suo volto dal manifesto e l'ha gettato nella stufa, che però non l'ha bruciato tutto. È sceso dal vicolo, ha rimesso la pistola nella Bibbia ed è rientrato nel saloon dalla porta sul retro alle 22:12.",
+    metodo: "Alle 21:55 il reverendo ha detto che andava in cappella a pregare. Ha preso la Derringer nascosta nella Bibbia scavata, è salito dalla scala sul retro e alle 22:00, mentre tutta la città sparava in aria, ha colpito il Colonnello. Ha strappato il suo volto dal manifesto e l'ha gettato nella stufa, che però non l'ha bruciato tutto. È sceso dal vicolo e ha rimesso la pistola nella Bibbia; poi ci ha ripensato, l'ha gettata nel pozzo dietro la cappella ed è rientrato nel saloon dalla porta sul retro alle 22:12.",
     prove: [
       "Il proiettile è di una Derringer, e la Bibbia del reverendo è scavata per nasconderne una.",
       "Le impronte sulla scala sono di scarpe da città senza speroni, e la scala dà sul vicolo della cappella.",
@@ -64,7 +64,7 @@
     { id: "crane", n: "Reverendo Josiah Crane", r: "Il predicatore", core: 1, g: "m", killer: 1,
       pub: "Arrivato a Silver Creek sette anni fa, ha costruito con le sue mani la cappella in fondo al vicolo. Voce profonda, sermoni infuocati, non tocca mai una pistola. Porta i capelli lunghi sulle orecchie.",
       look: "Abito nero, colletto bianco, Bibbia sempre in mano, scarpe da città senza speroni.",
-      sec: "Sei Jack il Muto, rapinatore di diligenze in Texas, evaso nel 1874. Ti manca il lobo dell'orecchio sinistro e nella tua Bibbia scavata tieni una Derringer. Il Colonnello ti ha riconosciuto.",
+      sec: "Sei Jack il Muto, rapinatore di diligenze in Texas, evaso nel 1874. Ti manca il lobo dell'orecchio sinistro e sotto il pulpito della cappella, in una vecchia Bibbia scavata, tieni una Derringer. Il Colonnello ti ha riconosciuto.",
       obj: ["Non farti scoprire.", "Far ricadere i sospetti su [[dolly]], [[maria]] o [[eli]].", "Benedire la tavola e far dire «amen» a tutti almeno una volta."],
       know: ["[[dolly]] porta una Derringer nella giarrettiera: lo sa mezza città.", "[[maria]] odiava il Colonnello: le ha rubato la terra con un atto falso.", "[[eli]] ha perso al gioco il ranch di famiglia: lo sai dalle sue confessioni."],
       acts: [
@@ -73,7 +73,7 @@
         "Sulla Bibbia scavata: «Qualcuno vuole incastrare un uomo di Dio». Sul telegramma: «Ci sono cento predicatori nel West». Non scoprire mai l'orecchio sinistro."
       ],
       killer_info: {
-        truth: "Alle 21:55 hai detto che andavi in cappella. Hai preso la Derringer dalla Bibbia scavata, sei salito dalla scala sul retro e alle 22:00, mentre tutti sparavano in aria, hai colpito il Colonnello. Hai strappato il tuo volto dal manifesto e l'hai gettato nella stufa. Sei sceso nel vicolo, hai rimesso la pistola nella Bibbia e alle 22:12 sei rientrato nel saloon dalla porta sul retro. Alle 21:55 ti ha visto entrare nel vicolo una cercatrice d'oro.",
+        truth: "Alle 21:55 hai detto che andavi in cappella. In cappella hai preso la Derringer dalla Bibbia scavata, sei salito dalla scala sul retro e alle 22:00, mentre tutti sparavano in aria, hai colpito il Colonnello. Hai strappato il tuo volto dal manifesto e l'hai gettato nella stufa. Sei sceso nel vicolo e hai rimesso la pistola nella Bibbia; poi ci hai ripensato, l'hai gettata nel pozzo dietro la cappella e alle 22:12 sei rientrato nel saloon dalla porta sul retro. Alle 21:55 ti ha visto entrare nel vicolo una cercatrice d'oro.",
         tips: "Sei l'unico che può mentire sul delitto. Nessuno sospetta di un uomo di chiesa: usa la tua aria santa e indica i peccati degli altri. Vinci se al voto finale non sei il più accusato."
       } },
     { id: "hollis", n: "Sceriffo Wyatt Hollis", r: "Lo sceriffo", core: 1, g: "m",
@@ -110,7 +110,7 @@
         "Se scoprono il ranch perduto, accusa [[lucky]] di barare. Poi chiedi al reverendo [[crane]] perché porta i capelli così lunghi."
       ] },
     { id: "lucky", n: "«Lucky» Lou Dumont", r: "Il giocatore d'azzardo", core: 1, g: "m",
-      pub: "Giocatore di New Orleans, arrivato con il treno di stamattina. Sorriso d'oro, cappello piatto, non perde mai.",
+      pub: "Giocatore di New Orleans, arrivato in diligenza tre settimane fa. Sorriso d'oro, cappello piatto, non perde mai.",
       look: "Cappello piatto, gilet a righe, anello d'oro, mazzo di carte.",
       sec: "Bari: hai sempre un asso nella manica. Il ranch di [[eli]] l'hai vinto truccando le carte.",
       obj: ["Non farti scoprire a barare.", "Vincere almeno una scommessa durante la cena.", "Tenerti l'atto del ranch."],
@@ -125,7 +125,7 @@
       look: "Cappello a tesa larga, poncho o scialle, stivali con speroni.",
       sec: "Alle 22:05 sei salita dalla scala sul retro per rubare dalla cassaforte l'atto della tua terra. Il Colonnello era già a terra, morto. Hai preso l'atto e sei scappata senza dire niente.",
       obj: ["Riavere la tua terra.", "Non far scoprire che eri nell'ufficio.", "Trovare il vero assassino, perché tutti sospetteranno di te."],
-      know: ["Alle 22:05, salendo dalla scala sul retro, hai sentito la stufa scoppiettare: qualcuno l'aveva appena riempita di carta.", "Scendendo, nel vicolo, hai visto un uomo vestito di nero camminare svelto verso la cappella."],
+      know: ["Alle 22:05, salendo dalla scala sul retro, hai sentito la stufa scoppiettare: qualcuno l'aveva appena riempita di carta.", "Un attimo prima, arrivando nel vicolo, hai visto un uomo vestito di nero camminare svelto verso la cappella."],
       acts: [
         "Fai l'allevatrice fiera. Chiedi a [[hollis]] perché non ha mai indagato sull'atto falso della tua terra, e a [[eli]] se sapeva cosa faceva suo padre.",
         "Racconta che l'atto della tua terra era falso. Se ti chiedono dove eri alle 22:05, puoi rifiutarti di rispondere, ma non mentire.",

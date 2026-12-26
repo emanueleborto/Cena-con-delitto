@@ -2,7 +2,7 @@
   id: "lune", code: "F", genre: "Fantasy", acc: "#9fa8ff", fx: "sparkle", world: "altrove", year: 0,
   title: "Il banchetto delle Tre Lune",
   premise: "Nel castello di Valdombra, per la prima volta da cento anni, le tre lune del Regno di Aurelia si allineano. A mezzanotte l'Arcimago Aldebrand il Grigio legge la Profezia delle Tre Lune, che «farà tremare questa tavola». Alla prima riga un lampo verde, e Aldebrand diventa di pietra, dalla barba agli stivali.",
-  hl: ["Fantasy classico: maghi, nani, elfi e una regina che ha invitato anche qualche furfante.","Una runa scritta al contrario e una pergamena che non brucia.","Un caso senza poteri da attivare, ma pieno di magia."],
+  hl: ["Fantasy classico: maghi, nani, elfi e una regina che ha invitato anche qualche furfante.","Una runa sbavata e una pergamena che non brucia.","Un caso senza poteri da attivare, ma pieno di magia."],
   sub: "Maghi, nani, elfi e una profezia che trasforma in pietra chi la legge.",
   place: "Castello di Valdombra, Regno di Aurelia",
   era: "La notte delle Tre Lune", tone: "Fantasy medievale", durata: "circa 2 ore e 30", min: 10,
@@ -32,7 +32,7 @@
       cine: [["fire", "Qualcosa resiste alle fiamme del camino."], ["scroll", "La vera profezia."]],
       read: "Arriva la zuppa di funghi luminosi, che brilla nel buio dei piatti. Qualcuno ha frugato tra la cenere del grande camino del salone...",
       clues: [
-        "Guardando la runa da vicino: l'Antico Runico si scrive da destra a sinistra, e ogni tratto ha una sbavatura sul lato sinistro, come se la mano ci fosse passata sopra con l'inchiostro ancora fresco. Chi l'ha tracciata scriveva con la mano sinistra.",
+        "Guardando la runa da vicino: l'Antico Runico si scrive da sinistra a destra, e ogni tratto è sbavato, come se la mano ci fosse passata sopra con l'inchiostro ancora fresco. A chi scrive con la destra non succede: chi l'ha tracciata scriveva con la mano sinistra.",
         "Sotto la brace del camino c'è una pergamena intatta: è pergamena di fenice, non brucia. È la vera profezia, con il sigillo d'argento di Aldebrand spezzato: «Alla tavola della regina siede chi ha aperto il Passo di Corvonero al Re dei Non-Morti. Porta sul polso sinistro il marchio della Luna Nera»."
       ] },
     { k: "atto", course: "Secondo", title: "Il corvo sulle mura",

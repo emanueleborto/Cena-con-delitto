@@ -86,13 +86,13 @@
     { id: "cesare", n: "Avv. Cesare Malaspina", r: "Il procuratore del conte", core: 1, g: "m", killer: 1,
       pub: "Avvocato milanese, da vent'anni amministra tutti gli affari del conte con procura generale. Uomo di fiducia, padrino di Eleonora. Appassionato di fotografia, stasera è il fotografo ufficiale del ballo.",
       look: "Frac, guanti bianchi, macchina fotografica a soffietto a tracolla.",
-      sec: "In vent'anni hai sottratto due milioni di lire dai conti del conte. Stasera ti ha guardato in modo strano tutta la sera: sapevi che la banca aveva telefonato.",
+      sec: "In vent'anni hai sottratto due milioni di lire dai conti del conte. Stasera il conte ti ha guardato in modo strano: hai capito che aveva telefonato alla banca.",
       obj: ["Non farti scoprire.", "Far ricadere i sospetti su [[rodolfo]] o su [[tommaso]].", "Recuperare il telegramma della banca, se esiste."],
       know: ["Sai che [[rodolfo]] è al verde e che il conte voleva cacciarlo: ottimo capro espiatorio.", "Sai che [[tommaso]] sviluppa fotografie in una camera oscura nella darsena, con gli stessi acidi che usi tu.", "Sai che il commissario [[achille]] prendeva soldi dal conte: le ricevute erano in cassaforte."],
       acts: [
         "Fai il fotografo cerimonioso: metti in posa la gente, fai complimenti. Ricorda a tutti che [[tommaso]] era stato diseredato e che stasera era sparito dal salone.",
         "Quando escono i frammenti, spiega con calma da avvocato che la revoca della procura era «una formalità di cui avevamo parlato». Sposta l'attenzione sull'altra frase: «purché non sposi». Chi ci guadagna? [[rodolfo]].",
-        "Quando esce la boccetta fotografica, ricorda che anche [[tommaso]] sviluppa fotografie. Se trovano il guanto, dichiara che ti è stato rubato all'ingresso. Se le cose si mettono male, rivela che il commissario [[achille]] prendeva tangenti dal conte."
+        "Sulla boccetta fotografica, ricorda che anche [[tommaso]] sviluppa fotografie. Se trovano il guanto, dichiara che ti è stato rubato all'ingresso. Se le cose si mettono male, rivela che il commissario [[achille]] prendeva tangenti dal conte."
       ],
       killer_info: {
         truth: "Alle 22:55, con il pretesto di una fotografia, hai versato nella coppa con lo stemma il cianuro che usi per le tue lastre e hai nascosto la boccetta tra le ortensie. Dopo che il conte si è chiuso nello studio, hai aspettato qualche minuto, sei entrato, hai aperto la cassaforte con la combinazione e hai bruciato il nuovo testamento con la revoca della tua procura. Il telegramma nella sua giacca ti è sfuggito. Il guanto sinistro, con cui hai maneggiato la boccetta, sapeva di mandorle: l'hai buttato nel cestino all'ingresso subito prima del brindisi. Alle 23:12, uscendo dallo studio, hai incrociato il commissario.",
@@ -112,7 +112,7 @@
     { id: "lucia", n: "Lucia Corti", r: "La governante", core: 1, g: "f",
       pub: "Governante di Villa Ardenza da trent'anni. Conosce ogni stanza, ogni chiave e ogni segreto della casa. È stata lei a trovare il corpo.",
       look: "Abito nero, colletto bianco, mazzo di chiavi alla cintura.",
-      sec: "[[tommaso]] è tuo figlio. Il conte è suo padre: nacque nel 1902 e la prima contessa, che non poteva avere figli, lo crebbe come suo. Il conte ti aveva promesso che nel nuovo testamento lo avrebbe riconosciuto.",
+      sec: "[[tommaso]] è tuo figlio. Il conte è suo padre: nacque nel 1902 e la prima contessa, che credeva di non poter avere figli, lo crebbe come suo. L'anno dopo nacque [[eleonora]]. Il conte ti aveva promesso di perdonarlo e di dirgli la verità.",
       obj: ["Proteggere [[tommaso]] da ogni accusa.", "Far emergere la verità sul testamento.", "Decidere se rivelare a Tommaso chi è sua madre."],
       know: ["Alle 21 hai sentito il conte gridare al telefono: «Due milioni?! Quel serpente!».", "Alle 21:30 hai portato al conte un telegramma della banca di Milano. L'ha messo nella tasca interna della giacca.", "La combinazione della cassaforte la conoscono solo il conte e il suo procuratore, l'avvocato [[cesare]]. Lo sai da sempre."],
       acts: [
@@ -129,7 +129,7 @@
       acts: [
         "Fai il divo americano. Canticchia qualcosa. Chiedi alla marchesa [[ines]] se le piace il jazz o solo i pettegolezzi.",
         "Racconta la mano guantata di bianco vista sopra il vassoio alle 22:55. Fai notare che tu non porti guanti.",
-        "Se scoprono la fuga con [[eleonora]], confessa tutto, accento pugliese compreso. Chiedi al commissario [[achille]] perché era nel corridoio dello studio prima delle 23:20."
+        "Se scoprono la fuga con [[eleonora]], confessa tutto, accento pugliese compreso. Chiedi al commissario [[achille]] dove fosse tra le 23:05 e le 23:20."
       ] },
     { id: "achille", n: "Commissario Achille Brambilla", r: "Il commissario di Como", core: 1, g: "m",
       pub: "Commissario di pubblica sicurezza di Como, amico personale del conte. Era invitato al ballo: ora guida le indagini. Baffoni, voce tonante, metodi spicci.",
@@ -176,8 +176,8 @@
       look: "Scialle con frange, turbante, molti anelli, sfera di cristallo.",
       sec: "Sei un'imbrogliona: le tue «rivelazioni» sono pettegolezzi raccolti dalla servitù. Stasera [[lucia]] ti ha detto che il conte al telefono ha urlato «quel serpente!».",
       obj: ["Organizzare una seduta spiritica durante la cena.", "Non farti smascherare.", "Farti pagare il doppio dalla vedova."],
-      know: ["Hai sentito dalla servitù che l'avvocato [[cesare]] si è lavato le mani a lungo nel bagno degli ospiti verso le 23:10."],
-      acts: ["Annuncia che senti «una presenza inquieta». Leggi la mano a [[beatrice]].", "Riferisci, come venisse dall'aldilà, che lo spirito del conte ripete: «il serpente... il serpente...».", "Fai una seduta spiritica: lo spirito «parla» e rivela quello che hai saputo sull'avvocato in bagno alle 23:10."] },
+      know: ["Hai sentito dalla servitù che l'avvocato [[cesare]] si è lavato le mani a lungo nel bagno degli ospiti verso le 23:15."],
+      acts: ["Annuncia che senti «una presenza inquieta». Leggi la mano a [[beatrice]].", "Riferisci, come venisse dall'aldilà, che lo spirito del conte ripete: «il serpente... il serpente...».", "Fai una seduta spiritica: lo spirito «parla» e rivela quello che hai saputo sull'avvocato in bagno alle 23:15."] },
     { id: "ingrid", n: "Ingrid Solberg", r: "L'aviatrice", core: 0, g: "f",
       pub: "Aviatrice norvegese, prima donna a sorvolare le Alpi in solitaria. Ospite d'onore, coraggiosa e diretta.",
       look: "Tuta da aviatrice o abito con giacca di pelle, occhialoni sulla fronte.",
@@ -202,14 +202,14 @@
     { id: "rudy", n: "Rudy Valenti", r: "Il divo del cinema muto", core: 0, g: "m",
       pub: "Divo del cinema muto, l'uomo più fotografato d'Italia. Sguardo tenebroso, sopracciglio alzato.",
       look: "Smoking, capelli lucidi, sguardo intenso, sigaretta spenta.",
-      sec: "Nei film non parli perché hai una vocetta stridula: il cinema sonoro sarà la tua rovina. Stasera parli pochissimo.",
+      sec: "Nei film non parli perché hai una vocetta stridula: se un giorno arriverà il cinema sonoro, sarà la tua rovina. Stasera parli pochissimo.",
       obj: ["Parlare il meno possibile, comunicando a gesti e sguardi.", "Non far scoprire la tua voce.", "Farti fotografare almeno una volta."],
       know: ["Alle 22:55 l'avvocato [[cesare]] ti ha fotografato vicino al pianoforte: ti ha fatto mettere di spalle al vassoio, dicendo «la luce è migliore così»."],
       acts: ["Comunica solo a gesti e sguardi intensi. Chiedi (a gesti) a [[beatrice]] di ballare.", "Racconta (anche a gesti) della foto delle 22:55 vicino al pianoforte, di spalle al vassoio.", "Alla fine accusa il colpevole a voce alta, rivelando la tua vocetta."] },
     { id: "daisy", n: "Miss Daisy Fairbanks", r: "L'ereditiera americana", core: 0, g: "f",
       pub: "Ereditiera di Boston, in Italia per comprare una villa sul lago. Parla un italiano stentato e paga tutto in dollari.",
       look: "Abito all'ultima moda, cappellino a cloche, collana lunghissima.",
-      sec: "Non sei americana: sei Margherita Bianchi di Bergamo, ex cameriera, e hai vinto alla lotteria di Tripoli. L'accento è inventato.",
+      sec: "Non sei americana: sei Margherita Bianchi di Bergamo, ex cameriera, e hai vinto una fortuna al lotto. L'accento è inventato.",
       obj: ["Fare un'offerta per comprare la villa.", "Non far scoprire chi sei.", "Smascherare almeno un altro bugiardo."],
       know: ["Hai riconosciuto il finto accento di [[max]]: sai che non è americano."],
       acts: ["Chiedi a [[beatrice]] quanto vuole per la villa. Scivola ogni tanto nel dialetto bergamasco.", "Fai notare, sottovoce, che il pianista [[max]] non è affatto americano.", "Fai un'offerta pubblica per la villa e per «tutti i segreti che contiene»."] },

@@ -90,7 +90,7 @@
       look: "Giacca nera, occhiali scuri, auricolare, braccia incrociate.",
       sec: "Fai entrare gli amici senza pagare e intaschi i biglietti di chi paga.",
       obj: ["Non far scoprire i biglietti intascati.", "Fare il duro con almeno due persone.", "Proteggere il Paradise."],
-      know: ["Durante il lento eri in fondo alla scala principale, quella che porta all'ufficio di Gigi: dall'una all'una e un quarto non è salito nessuno.", "A mezzanotte e quarantacinque [[max]] ti ha chiesto: «Quanto dura il lento stasera? Gigi ha detto quanto sta di sopra?»."],
+      know: ["Durante il lento eri in fondo alla scala principale, quella che porta all'ufficio di Gigi: dopo Gigi, fino all'una e un quarto, non è salito nessuno.", "A mezzanotte e quarantacinque [[max]] ti ha chiesto: «Quanto dura il lento stasera? Gigi ha detto quanto sta di sopra?»."],
       acts: [
         "Fai il buttafuori: «Tu non entri». Chiedi a [[ricky]] se ha pagato il biglietto.",
         "Giura che dalla scala principale non è salito nessuno durante il lento. Racconta la domanda che ti ha fatto [[max]] a mezzanotte e quarantacinque.",
@@ -145,7 +145,7 @@
       look: "Gilet con le tasche, Polaroid al collo, frangia cotonata.",
       sec: "Vendi le foto compromettenti ai diretti interessati, perché non vengano pubblicate.",
       obj: ["Scattare (o fingere) almeno tre foto durante la cena.", "Non far scoprire il tuo piccolo ricatto.", "Avere lo scoop del secolo."],
-      know: ["All'1:03 hai scattato una Polaroid sulla pista per il giornale. Non l'hai ancora guardata bene.", "Ieri hai fotografato [[max]] e [[samantha]] che litigavano in spiaggia: lui le urlava «Non puoi sposarti con quel vecchio!»."],
+      know: ["All'1:03 hai scattato una Polaroid sulla pista per il giornale. Non l'hai ancora guardata bene.", "Ieri hai fotografato [[max]] e [[samantha]] che litigavano in spiaggia: lui le urlava «Non puoi stare con quel vecchio!»."],
       acts: [
         "Fotografa tutti: «Sorridete per Cronaca Rosa!». Chiedi a [[lorena]] se vuole rilasciare un'intervista.",
         "Racconta la lite in spiaggia tra [[max]] e [[samantha]], e offri la foto al miglior offerente.",
@@ -156,21 +156,21 @@
       look: "Canottiera, fascia nei capelli, shaker, chewing gum.",
       sec: "Ti tieni metà delle mance della cassa comune.",
       obj: ["Non far scoprire le mance.", "Preparare (a parole) un cocktail inventato per qualcuno.", "Raccogliere tre confidenze."],
-      know: ["Durante il lento eri al bancone: [[lorena]] piangeva davanti a te.", "All'1:07 [[max]] è passato al bar a chiederti un bicchiere d'acqua: era sudatissimo e sul polsino della camicia aveva dei brillantini dorati."],
+      know: ["Durante il lento eri al bancone: [[lorena]] piangeva davanti a te.", "All'1:20, appena riaccese le luci, [[max]] è passato al bar a chiederti un bicchiere d'acqua: era sudatissimo e sul polsino della camicia aveva dei brillantini dorati."],
       acts: [
         "Offri un cocktail inventato a [[renato]]. Chiedi a [[moira]] se fotografa anche le bariste.",
         "Conferma che [[lorena]] era al bar con te durante il lento.",
-        "Racconta di [[max]] all'1:07, sudato e con i brillantini sul polsino. Se scoprono le mance, offri un giro a tutti."
+        "Racconta di [[max]] all'1:20, sudato e con i brillantini sul polsino. Se scoprono le mance, offri un giro a tutti."
       ] },
     { id: "ferruccio", n: "Commendator Ferruccio Zocca", r: "Il re delle piadine", core: 1, g: "m",
       pub: "Industriale della piadina, «il re della Riviera dopo Gigi». Sempre nel privé con lo champagne e i sigari. Presta soldi agli amici.",
       look: "Camicia aperta, catena d'oro grossa, sigaro, Rolex.",
       sec: "Fai lo strozzino: Gigi ti doveva 50 milioni di lire a interessi altissimi.",
       obj: ["Non far scoprire che presti soldi a strozzo.", "Recuperare i tuoi 50 milioni da qualcuno.", "Offrire champagne (a parole) a tutti."],
-      know: ["Con Gigi morto, i tuoi 50 milioni sono persi: non avevi nessun interesse a ucciderlo.", "All'1:05, dal privé, hai sentito sbattere la porta del corridoio di servizio, quella che dà sulla cabina del DJ."],
+      know: ["Con Gigi morto, i tuoi 50 milioni sono persi: non avevi nessun interesse a ucciderlo.", "All'1:06, dal privé, hai sentito sbattere la porta del corridoio di servizio, quella che dà sulla cabina del DJ."],
       acts: [
         "Fai il commendatore generoso: offri champagne. Chiedi a [[renato]] chi erediterà i debiti del Paradise.",
-        "Se ti chiedono dove eri durante il lento, puoi rifiutarti di rispondere ma non mentire. Racconta la porta del corridoio di servizio che sbatte all'1:05.",
+        "Se ti chiedono dove eri durante il lento, puoi rifiutarti di rispondere ma non mentire. Racconta la porta del corridoio di servizio che sbatte all'1:06.",
         "Se scoprono i prestiti, spiega che da vivo Gigi ti serviva di più. Poi chiedi i tuoi soldi al colpevole."
       ] },
     { id: "gianni", n: "Gianni il Bagnino", r: "Il bagnino", core: 0, g: "m",
@@ -178,7 +178,7 @@
       look: "Canotta rossa, fischietto, occhiali a specchio.",
       sec: "Non sai nuotare bene.",
       obj: ["Fischiare almeno una volta per richiamare l'ordine.", "Non far scoprire che non sai nuotare.", "Conquistare una turista."],
-      know: ["Ieri in spiaggia hai sentito [[max]] urlare a [[samantha]]: «Se ti sposi con lui, giuro che...». Poi si è fermato."],
+      know: ["Ieri in spiaggia hai sentito [[max]] urlare a [[samantha]]: «Se resti con lui, giuro che...». Poi si è fermato."],
       acts: ["Chiedi a [[kelly]] se vuole lezioni di nuoto.", "Racconta cosa hai sentito ieri in spiaggia.", "Fischia e indica il colpevole."] },
     { id: "ingrid", n: "Ingrid", r: "La turista tedesca", core: 0, g: "f",
       pub: "Turista di Monaco, in Riviera da quindici estati. Adora l'Italia e parla un italiano da canzone.",

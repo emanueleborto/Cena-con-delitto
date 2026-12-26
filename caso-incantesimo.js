@@ -32,7 +32,7 @@
       cine: [["vial", "Una fiala con una calligrafia nota."], ["magnifier", "Una macchia blu su una manica."]],
       read: "Arriva la zuppa di cipolle. Il professor Piton ha qualcosa da spiegare, e qualcuno ha guardato meglio Ron.",
       clues: [
-        "Accanto al corpo c'è una fiala vuota con la calligrafia di Piton: una pozione lenitiva per le mani, perché il codice brucia le mani di chi lo sfoglia. Le mani di Thorne ne sono unte: l'ha bevuta e usata prima di morire. Piton ammette di avergliela portata alle 22:25: «Sono rimasto un minuto. Era vivo e scortese come sempre».",
+        "Accanto al corpo c'è una fiala vuota con la calligrafia di Piton: una pozione lenitiva per le mani, perché il codice brucia le mani di chi lo sfoglia. Le mani di Thorne ne sono unte: l'ha usata poco prima di morire. Piton ammette di avergliela portata alle 22:25: «Sono rimasto un minuto. Era vivo e scortese come sempre».",
         "Nella memoria di Ron c'è un filo d'argento: quel ricordo è stato modificato da un incantesimo. Sulla sua manica c'è una macchia di inchiostro blu notte, quello dei registri della Sezione Proibita. Lo usano solo il bibliotecario, il professor Thorne per il suo catalogo e chi ha un permesso di studio, come Hermione."
       ] },
     { k: "atto", course: "Secondo", title: "Il registro della porta",
@@ -79,7 +79,7 @@
       obj: ["Non far scoprire la passeggiata sotto il mantello.", "Proteggere [[ron]] e [[hermione]].", "Scoprire chi ha modificato la memoria di Ron."],
       know: ["Alle 22:30, nel corridoio della biblioteca, la cicatrice ha bruciato forte, nel momento del lampo.", "Alle 22:32 hai visto [[ron]] fermo nel corridoio, con lo sguardo vuoto, e una figura con una lanterna allontanarsi verso il laboratorio di restauro. Non hai visto il viso."],
       acts: [
-        "Fai lo studente coraggioso e impulsivo. Racconta che eri in Sala Grande. Chiedi a [[draco]] dove era stasera.",
+        "Fai lo studente coraggioso e impulsivo. Se ti chiedono dove eri alle 22:30, rifiutati di rispondere: non puoi mentire. Chiedi a [[draco]] dove era stasera.",
         "Racconta della cicatrice alle 22:30. Se ti scoprono, ammetti il mantello e racconta di [[ron]] nel corridoio.",
         "Racconta della figura con la lanterna diretta al laboratorio di restauro. Chiedi chi ha le chiavi del laboratorio."
       ] },
@@ -149,11 +149,11 @@
       look: "Capelli biondo platino, cravatta verde e argento, sorriso storto.",
       sec: "Alle 21:50 hai offerto a Thorne cento galeoni per un incantesimo del codice, per tua madre malata. Lui ha rifiutato e ti ha umiliato.",
       obj: ["Non far sapere dell'offerta a Thorne.", "Uscire pulito da questa notte.", "Prendere in giro [[ron]] almeno una volta."],
-      know: ["Dalle 22:00 alle 22:35 eri nel corridoio del terzo piano con due compagni, a sfidare i quadri: hanno visto tutti.", "Alle 22:33 hai visto il bibliotecario [[pennalunga]] passare di corsa con le mani blu d'inchiostro, senza lanterna."],
+      know: ["Dalle 22:00 alle 22:35 eri nel corridoio del terzo piano con due compagni, a sfidare i quadri: hanno visto tutti.", "Alle 22:34 hai visto il bibliotecario [[pennalunga]] passare di corsa con le mani blu d'inchiostro, senza lanterna."],
       acts: [
         "Fai il ragazzo arrogante. Ridi del ricordo di [[ron]]. Racconta dove eri, con i tuoi testimoni.",
         "Usa il Marchio su chi ti sembra pericoloso. Se scoprono l'offerta a Thorne, spiega perché l'hai fatto.",
-        "Racconta del bibliotecario di corsa alle 22:33. Poi vota."
+        "Racconta del bibliotecario di corsa alle 22:34. Poi vota."
       ] },
     { id: "luna", n: "Luna", r: "La studentessa sognatrice", core: 1, g: "f",
       pow: { n: "La percezione invisibile", t: "hint", u: 1, d: "Vedi quello che gli altri non vedono: l'app ti mostra in privato un suggerimento su come leggere gli indizi." },

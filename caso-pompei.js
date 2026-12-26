@@ -50,7 +50,7 @@
   sol: {
     chi: "rufo",
     movente: "Rufo, il nipote, si credeva l'unico erede di Lucio e aveva già speso il patrimonio dello zio in debiti e banchetti. Il nuovo testamento lasciava tutto a Spurio, il gladiatore, figlio segreto di Lucio, e a Rufo solo cento sesterzi. Per lui era la rovina.",
-    metodo: "Alle 21:50 Rufo ha chiesto a Nerina dove Lucio tenesse il testamento. Alle 22:00, durante la scossa, al buio, è entrato nel tablino, ha aperto la cassa e ha spezzato i sigilli per leggere. Lucio è entrato e l'ha sorpreso: Rufo l'ha colpito con la lucerna di bronzo e gli ha rovesciato addosso la statua di Bacco. Ha nascosto le tavolette in un'anfora di garum per bruciarle più tardi. Nel vino rovesciato ha lasciato l'impronta del suo calceo con la lunula.",
+    metodo: "Alle 21:50 Rufo ha chiesto a Nerina dove Lucio tenesse il testamento. Poi è entrato nel tablino, ha aperto la cassa e, alla luce della lucerna, ha spezzato i sigilli per leggere. Alle 22:00 Lucio è entrato e l'ha sorpreso, proprio mentre cominciava la scossa: nel buio e nella confusione Rufo l'ha colpito con la lucerna di bronzo e gli ha rovesciato addosso la statua di Bacco. Ha nascosto le tavolette in un'anfora di garum per bruciarle più tardi. Nel vino rovesciato ha lasciato l'impronta del suo calceo con la lunula.",
     prove: [
       "L'impronta nel vino è di un calceo con la lunula dei patrizi: stasera la portano solo Rufo e il senatore Appio, che durante la scossa era nella latrina con il suo schiavo.",
       "Sulla cera dei sigilli c'è l'impronta di un anello con la lira: è l'anello da poeta di Rufo.",
@@ -72,7 +72,7 @@
         "Sui sigilli: «Di anelli con la lira ce ne sono cento a Pompei». Se serve, rivela le lettere di [[livia]] a [[ponzio]] per distrarre tutti."
       ],
       killer_info: {
-        truth: "Alle 21:50 hai chiesto a [[nerina]] dove lo zio tenesse il testamento. Alle 22:00, durante la scossa, sei entrato al buio nel tablino, hai aperto la cassa e spezzato i sigilli: tutto a Spurio. Lo zio è entrato e ti ha sorpreso. L'hai colpito con la lucerna di bronzo e gli hai rovesciato addosso Bacco. Hai infilato il testamento in un'anfora di garum, in dispensa, per bruciarlo più tardi. Nel vino rovesciato hai lasciato l'impronta del tuo calceo. Nel giardino delle rose non sei mai stato.",
+        truth: "Alle 21:50 hai chiesto a [[nerina]] dove lo zio tenesse il testamento. Poi sei entrato nel tablino, hai aperto la cassa e, alla luce della lucerna, hai spezzato i sigilli: tutto a Spurio. Alle 22:00 lo zio è entrato e ti ha sorpreso, proprio mentre cominciava la scossa. Nel buio l'hai colpito con la lucerna di bronzo e gli hai rovesciato addosso Bacco. Hai infilato il testamento in un'anfora di garum, in dispensa, per bruciarlo più tardi. Nel vino rovesciato hai lasciato l'impronta del tuo calceo. Nel giardino delle rose non sei mai stato.",
         tips: "Sei l'unico che può mentire sul delitto. Hai l'aria del nipote affezionato e del poeta innocuo: usala. Ammetti le cose innocue (i debiti, i calcei) e punta su Spurio, che ha la forza e ora anche il movente. Vinci se al voto finale non sei il più accusato."
       } },
     { id: "livia", n: "Livia Prisca", r: "La moglie di Lucio", core: 1, g: "f",
