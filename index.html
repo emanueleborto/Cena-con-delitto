@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cena con delitto</title>
 <meta name="claude:search" content="App per giocare una cena con delitto tra amici, senza master: venticinque storie di epoche e generi diversi, ognuna con un'introduzione animata, comprese le storie Arcane in cui ogni personaggio ha un potere da usare a tavola. Si sceglie una storia dal catalogo, si indicano i giocatori e l'app distribuisce buste segrete e fa da narratore portata per portata, con cinematiche animate, indizi sigillati, voto segreto e busta finale. La home è un viaggio dentro un libro magico, in blu notte e oro, che si apre e attraversa cinque mondi narrativi. Un murder mystery party da tavola.">
+<meta name="description" content="Venticinque storie per una cena con delitto tra amici, da 8 a 40 persone. Senza master: gioca anche chi prepara.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Cena con delitto">
+<meta property="og:description" content="Venticinque storie da giocare a tavola tra amici. Uno di voi è l'assassino.">
+<meta property="og:url" content="https://emanueleborto.github.io/Cena-con-delitto/">
+<meta property="og:image" content="https://emanueleborto.github.io/Cena-con-delitto/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" type="image/png" href="icona.png">
+<link rel="apple-touch-icon" href="icona.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1272,7 +1285,7 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 <main id="view"><p class="wrap small" style="padding-top:40px">Apparecchiamo la tavola…</p></main>
 <footer class="foot"><div class="wrap fwrap"><a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/><path d="M26.6 22.4c0 2.7-1.9 4.6-4.1 4.6s-4.1-1.9-4.1-4.6c0-2.6 4.1-7.8 4.1-7.8s4.1 5.2 4.1 7.8Z" fill="#c8182f"/></svg><b>Cena con delitto</b></a>
   <nav class="flinks" aria-label="Collegamenti"><a href="#storie">Le storie</a><a href="#regole">Come si gioca</a><a href="#prepara">Prepara la serata</a><a href="#busta">La mia busta</a></nav>
-  <p class="small">Un gioco da tavola per amici, da quattro a quaranta persone. Storia scelta, giocatori, buste aperte e storie già giocate restano salvati su questo dispositivo.</p></div></footer>
+  <p class="small">Un gioco da tavola per amici, da otto a quaranta persone. Storia scelta, giocatori, buste aperte e storie già giocate restano salvati su questo dispositivo.</p></div></footer>
 <div class="ov" id="ov" hidden></div>
 <div class="cine" id="cine" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
 <div class="intro" id="intro" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
@@ -1306,7 +1319,9 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 <script>
 {
 const CASI = window.CASI || [];
-const KEY = "cenaDelitto.v2", PREF = "cenaDelitto.prefs", PLAYKEY = "cenaDelitto.played", MIN_P = 4, MAX_P = 40;
+const KEY = "cenaDelitto.v2", PREF = "cenaDelitto.prefs", PLAYKEY = "cenaDelitto.played", MAX_P = 40;
+/* il minimo dell'app è quello della storia più piccola: sotto non si potrebbe giocare niente */
+const MIN_P = Math.min(...CASI.map(c => c.min));
 const SAMPLE = ["Giulia","Marco","Chiara","Luca","Sara","Andrea","Francesca","Davide","Elena","Matteo","Martina","Simone","Valentina","Paolo","Federica","Lorenzo"];
 const NAMES = ["Aldo Ferri","Bruna Valli","Carlo Neri","Dora Bassi","Elio Conti","Fiamma Riva","Guido Sala","Ida Marchi","Lino Greco","Maria Testa","Nino Rizzo","Olga Serra","Piero Gatti","Rina Costa","Sergio Villa","Tina Bruno","Ugo Fabbri","Vera Leone","Walter Pace","Zita Monti"];
 const MINUTES = { aperitivo: 15, delitto: 5, atto: 25, accuse: 15, soluzione: 10 };
@@ -1474,7 +1489,7 @@ function wYears(w) { if (w.y) return w.y; const ys = byWorld(w.k).map(c => c.yea
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 /* ---------- stato ---------- */
-const NIGHT0 = () => ({ step: 0, reached: 0, clues: {}, ballots: {}, closed: false, revealed: false, goals: {}, seen: {}, pw: {}, pwLast: {}, pwLog: [], silenced: {}, shield: {}, double: {}, pwSeen: {}, early: {}, frozen: {}, bon: {}, hintN: 0, evt: {} });
+const NIGHT0 = () => ({ step: 0, reached: 0, clues: {}, ballots: {}, closed: false, revealed: false, goals: {}, seen: {}, pw: {}, pwLast: {}, pwLog: [], silenced: {}, shield: {}, double: {}, pwSeen: {}, early: {}, frozen: {}, bon: {}, hintN: 0, evt: {}, tm: null });
 function fix(s) { const d = NIGHT0(); for (const k in d) if (s[k] === undefined || s[k] === null) s[k] = d[k]; s.opened = s.opened || {}; return s; }
 function fresh() { const n = 16, seed = rseed(); return fix({ cid: CASI[0].id, n, names: SAMPLE.slice(), sample: true, seed, perm: shuffle(n, seed), opened: {} }); }
 function load() { const s = lget(KEY, null); if (s && s.cid && Array.isArray(s.perm) && s.perm.length === s.n) return fix(s); return null; }
@@ -1488,14 +1503,27 @@ let PL = lget(PLAYKEY, {});
 const saveP = () => lset(PREF, P), savePL = () => lset(PLAYKEY, PL);
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const fdate = d => { try { return new Date(d + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return d; } };
-const T = { left: 0, run: false, step: -1 };
-function resetNight() { Object.assign(S, NIGHT0()); T.step = -1; }
+/* il timer segue l'orologio e si salva in S.tm: resta giusto se la pagina si ricarica o il telefono si blocca */
+const T = { left: 0, run: false, step: -1, end: 0 };
+function tmSave() { if (T.run) T.end = Date.now() + T.left * 1000; S.tm = { step: T.step, left: T.left, run: T.run, end: T.end }; save(); }
+function tmTick() { T.left = Math.max(0, Math.ceil((T.end - Date.now()) / 1000)); if (T.left === 0) { T.run = false; tmSave(); } }
+function tmLoad(i, secs) {
+  const m = S.tm && S.tm.step === i ? S.tm : null;
+  T.step = i; T.run = !!(m && m.run); T.left = m ? m.left : secs; T.end = m ? m.end : 0;
+  if (T.run) tmTick();
+}
+function resetNight() { Object.assign(S, NIGHT0()); T.step = -1; T.run = false; }
 function resetGame() { resetNight(); S.opened = {}; }
 let justPlayed = null;
 function markPlayed(id) { if (PL[id]) return; PL[id] = { d: today() }; savePL(); justPlayed = id; const c = CASI.find(x => x.id === id); toast("«" + (c ? c.title : id) + "» ora risulta giocata"); }
 
 const C = () => CASI.find(c => c.id === S.cid) || CASI[0];
 const ordered = c => c.chars.filter(x => x.core).concat(c.chars.filter(x => !x.core));
+/* finiti i nomi della lista, nome e cognome si mescolano: nessun doppione fino a MAX_P giocatori */
+function extraName(seed, j) {
+  const L = NAMES.length, k = (seed + j * 7) % L, turn = Math.floor(j / L);
+  return turn ? NAMES[k].split(" ")[0] + " " + NAMES[(k + turn) % L].split(" ")[1] : NAMES[k];
+}
 function makeExtra(c, j, seed) {
   const L = c.extra.length, t = c.extra[j % L];
   const pool = c.chars.filter(x => x.core && x.id !== c.ghost).map(x => x.id);
@@ -1503,7 +1531,7 @@ function makeExtra(c, j, seed) {
   while (picks.length < 3) { const id = pool[Math.floor(r() * pool.length)]; if (!picks.includes(id)) picks.push(id); }
   const fill = s => s.replace(/\{\{r(\d)\}\}/g, (m, k) => "[[" + picks[(+k - 1) % 3] + "]]");
   const round = Math.floor(j / L), xp = c.extraPow && c.extraPow.length ? c.extraPow[j % c.extraPow.length] : null;
-  return { id: "x" + j, key: "x" + j, extra: 1, n: NAMES[(seed + j * 7) % NAMES.length], r: t.r + (round ? " " + (round + 1) : ""), pub: t.pub, look: "Libero, in tema con l'ambientazione.", sec: t.sec, obj: t.obj.map(fill), know: [], acts: t.acts.map(fill), pow: xp || undefined };
+  return { id: "x" + j, key: "x" + j, extra: 1, n: extraName(seed, j), r: t.r + (round ? " " + (round + 1) : ""), pub: t.pub, look: "Libero, in tema con l'ambientazione.", sec: t.sec, obj: t.obj.map(fill), know: [], acts: t.acts.map(fill), pow: xp || undefined };
 }
 function entry(c, i, seed) { const o = ordered(c); return i < o.length ? Object.assign({ key: o[i].id }, o[i]) : makeExtra(c, i - o.length, seed); }
 const pname = p => (S.names[p] || "").trim() || "Giocatore " + (p + 1);
@@ -1622,7 +1650,7 @@ function vPrepara() {
     ${PL[c.id] ? `<p class="warn">Avete già giocato «${esc(c.title)}» il ${esc(fdate(PL[c.id].d))}: chi c'era conosce la soluzione. Se il gruppo è lo stesso, scegliete un'altra storia.</p>` : ""}
     ${opened ? `<p class="warn">${opened === 1 ? "Una busta è già stata aperta" : opened + " buste sono già state aperte"}. Se cambiate storia, numero di giocatori o ruoli, i personaggi cambiano e le buste vanno riaperte.</p>` : ""}
     <div class="setup" id="giocatori"><div class="tile"><h3>Quanti siete</h3>
-      <div class="stepper"><button data-a="n" data-d="-1" aria-label="Un giocatore in meno">−</button><input id="nIn" type="number" min="${MIN_P}" max="${MAX_P}" value="${n}" aria-label="Numero di giocatori"><button data-a="n" data-d="1" aria-label="Un giocatore in più">+</button><span class="small">da ${MIN_P} a ${MAX_P}</span></div>
+      <div class="stepper"><button data-a="n" data-d="-1" aria-label="Un giocatore in meno">−</button><input id="nIn" type="number" min="${MIN_P}" max="${MAX_P}" value="${n}" aria-label="Numero di giocatori"><button data-a="n" data-d="1" aria-label="Un giocatore in più">+</button><span class="small">per questa storia da ${c.min} a ${MAX_P}</span></div>
       ${note}${S.sample ? '<p class="small">Nomi di esempio: sostituiteli con i vostri.</p>' : ""}<div class="names">${names}</div></div>
     <div class="tile"><h3>Chi interpreta chi</h3><p class="small">Estrazione casuale. Potete rimescolare o scambiare a mano, per esempio per adattare i ruoli maschili e femminili, ma fatelo prima di aprire le buste.</p>
       <div class="assign" id="assign">${assignHTML()}</div>
@@ -2900,12 +2928,15 @@ document.addEventListener("change", ev => { const r = ev.target.closest && ev.ta
 
 
 /* ---------- buste ---------- */
+/* indirizzo da mandare agli invitati: quello di questa pagina, o il sito pubblico se la pagina è un'anteprima o un file locale */
+const SITE = "https://emanueleborto.github.io/Cena-con-delitto/";
+const appLink = () => (location.protocol === "https:" && !/claude/i.test(location.hostname) ? location.origin + location.pathname : SITE) + "#busta";
 function vBuste() {
   const c = C();
   if (S.n < c.min) return `<div class="wrap page"><p class="warn">Servono almeno ${c.min} giocatori per «${esc(c.title)}». <a href="#prepara">Torna a Prepara</a>.</p></div>`;
   const envs = S.perm.map((ri, p) => {
     const e = entry(c, ri, S.seed), code = codeFor(c, ri, S.seed), nm = pname(p), op = !!S.opened[p];
-    const msg = `Cena con delitto «${c.title}». ${nm}, il tuo personaggio è ${e.n} (${e.r}). Apri l'app, vai su «La mia busta» e inserisci il tuo codice segreto: ${code}. Non mostrarlo a nessuno!`;
+    const msg = `Cena con delitto «${c.title}». ${nm}, il tuo personaggio è ${e.n} (${e.r}). Apri ${appLink()} e inserisci il tuo codice segreto: ${code}. Non mostrarlo a nessuno!`;
     return `<div class="envt ${op ? "open" : ""}"><button class="envb" data-a="open" data-p="${p}" aria-label="Busta di ${esc(nm)}">${ILL.env(nm.charAt(0).toUpperCase(), op)}<span class="nm">${esc(nm)}</span><span class="st">${op ? "aperta, tocca per rileggerla" : "sigillata"}</span></button>
       <div class="meta"><span class="code">${code}</span><button data-a="copy" data-t="${esc(code)}">Copia</button><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`;
   }).join("");
@@ -2943,7 +2974,7 @@ let freshClue = null;
 function vSerata() {
   const c = C(), st = c.steps, i = Math.min(S.step, st.length - 1), s = st[i], map = pmap();
   if (S.n < c.min) return `<div class="wrap page"><p class="warn">Servono almeno ${c.min} giocatori per «${esc(c.title)}». <a href="#prepara">Torna a Prepara</a>.</p></div>`;
-  if (T.step !== i) { T.step = i; T.run = false; T.left = (MINUTES[s.k] || 20) * 60; }
+  if (T.step !== i) tmLoad(i, (MINUTES[s.k] || 20) * 60);
   const strip = st.map((x, k) => `<button class="cs ${k === i ? "on" : ""} ${k > S.reached ? "lock" : ""}" data-a="step" data-i="${k}" ${k > S.reached ? 'aria-disabled="true"' : ""} ${k === i ? 'aria-current="step"' : ""}><b>${esc(x.course)}</b><span>${k < i ? "fatto" : k === i ? "ora" : k > S.reached ? "chiusa" : "già vista"}</span></button>`).join("");
   let main = "", side = `<div class="tile todo"><h3>Cosa fare ora</h3><ol>${todo(s, i, c).map(t => "<li>" + t + "</li>").join("")}</ol></div>`;
   side += tableHTML(c, i);
@@ -3408,8 +3439,21 @@ function menuClose(focus) { if (!menu.classList.contains("open")) return; menu.c
 function topSync() {
   document.querySelectorAll(".tright .tlink").forEach(a => { if (navOn(a.getAttribute("href").slice(1))) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const cta = document.getElementById("tcta"); cta.href = started() ? "#serata" : "#prepara"; cta.textContent = started() ? "Torna alla serata" : "Prepara la serata";
-  document.getElementById("mlab").textContent = { home: "Menu", storie: "Le storie", storia: "Le storie", prepara: "Prepara", buste: "Le buste", serata: "Serata", regole: "Come si gioca", busta: "La mia busta" }[cur] || "Menu";
+  document.getElementById("mlab").textContent = { home: "Menu", storie: "Le storie", storia: "Le storie", prepara: "Prepara", buste: "Le buste", serata: "Serata", regole: "Regole", busta: "Busta" }[cur] || "Menu";
 }
+
+/* ---------- schermo acceso durante la serata ---------- */
+let WL = null, wlBusy = false;
+async function wakeSync() {
+  const want = cur === "serata" && !document.hidden;
+  if (!want) { if (WL) { const w = WL; WL = null; w.release().catch(() => {}); } return; }
+  if (WL || wlBusy || !navigator.wakeLock) return;
+  wlBusy = true;
+  try { const w = await navigator.wakeLock.request("screen"); w.addEventListener("release", () => { if (WL === w) WL = null; }); WL = w; } catch (e) {} /* negato, per esempio con batteria scarica */
+  wlBusy = false;
+  if (WL && (cur !== "serata" || document.hidden)) wakeSync();
+}
+document.addEventListener("visibilitychange", wakeSync);
 
 /* ---------- router e render ---------- */
 const VIEWS = { home: vHome, storie: vStorie, prepara: vPrepara, buste: vBuste, serata: vSerata, regole: vRegole, busta: vBusta };
@@ -3435,6 +3479,7 @@ function render() {
   autoCine();
   if (cur === "storia") introAuto(CASI.find(x => x.id === arg));
   auPage(cur, c, arg);
+  wakeSync();
 }
 /* dove sono e cosa viene dopo: storia › prepara › buste › serata */
 const FLOW = ["prepara", "buste", "serata"];
@@ -3452,9 +3497,9 @@ function route() {
 }
 setInterval(() => {
   if (!T.run) return;
-  T.left = Math.max(0, T.left - 1);
+  tmTick();
   const tv = document.getElementById("tv"); if (tv) tv.textContent = Math.floor(T.left / 60) + ":" + String(T.left % 60).padStart(2, "0");
-  if (T.left === 0) { T.run = false; if (cur === "serata") render(); }
+  if (T.left === 0 && cur === "serata") render();
 }, 1000);
 function openFinal() { S.revealed = true; freshReveal = true; markPlayed(S.cid); save(); auSfx("reveal"); }
 function bindHold() {
@@ -3552,8 +3597,8 @@ document.addEventListener("click", ev => {
   else if (a === "vreopen") { S.closed = false; save(); render(); }
   else if (a === "goal") { const p = +b.dataset.p, e = entry(c, S.perm[p], S.seed); S.goals[p] = Math.max(0, Math.min(e.obj.length, (S.goals[p] || 0) + +b.dataset.d)); save(); render(); }
   else if (a === "newnight") confirmOv("Ricominciare la serata?", "Indizi, poteri, voti e busta finale tornano chiusi. Personaggi e buste restano gli stessi.", () => { resetNight(); }, "Ricomincia");
-  else if (a === "t-run") { if (T.left === 0) T.left = (MINUTES[c.steps[S.step].k] || 20) * 60; T.run = !T.run; render(); }
-  else if (a === "t-add") { T.left = Math.max(0, T.left + +b.dataset.d); render(); }
+  else if (a === "t-run") { if (T.left === 0) T.left = (MINUTES[c.steps[S.step].k] || 20) * 60; T.run = !T.run; tmSave(); render(); }
+  else if (a === "t-add") { T.left = Math.max(0, T.left + +b.dataset.d); if (T.left === 0) T.run = false; tmSave(); render(); }
   else if (a === "hidecard") document.getElementById("pcard").innerHTML = "";
 });
 document.addEventListener("change", ev => {
