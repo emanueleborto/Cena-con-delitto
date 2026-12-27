@@ -1,6 +1,6 @@
 /* Uso senza connessione: prima si prova la rete, così il sito resta sempre aggiornato; se manca o è lenta si usa l'ultima copia salvata. */
-const CACHE = "cena-2";
-const FILES = ["./", "storie.js", "qr.js", "manifest.webmanifest", "icona.png", "icona-512.png"];
+const CACHE = "cena-archivio-3";
+const FILES = ["./", "style.css","archive.css","session.js","app.js","storie.js", "qr.js", "manifest.webmanifest", "icona.png", "icona-512.png"];
 const FONTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
@@ -16,7 +16,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET" || (!own && !FONTS.includes(u.hostname))) return;
   const key = req.mode === "navigate" ? "./" : req;
   e.respondWith((async () => {
-    const saved = await caches.match(key, { ignoreSearch: own });
+    const saved = await (await caches.open(CACHE)).match(key, { ignoreSearch: own });
     if (!saved) return fromNet(req, key);
     if (!own) return saved;
     const net = fromNet(req, key); net.catch(() => {});
