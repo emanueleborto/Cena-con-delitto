@@ -1,14 +1,17 @@
 window.Regia=(()=>{
  const pi=Math.PI, clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
  function ease(a,b,p){const t=clamp((p-a)/(b-a));return t*t*(3-2*t)}
- function camera(p,aspect,t){
+ function camera(p,aspect,t,frame){
   const narrow=aspect<.85, fit=Math.max(1,.96/aspect);
   const closed=Math.max(14.1,9.20/aspect),spread=Math.max(11.9,15.25/aspect);
-  const idle=1-ease(0,.085,p),yaw=.18*Math.sin(t*.32)*idle;
+  // Il prologo segue la larghezza dell’arco, poi la camera inquadra il volume aperto.
+  const portrait=4.78*2.85/(2*.665*frame);
+  const idle=1-ease(0,.085,p),yaw=.115*Math.sin(t*.32)*idle;
   // Ogni nodo definisce posizione, punto di mira e decentramento verticale.
   const path=[
-   [0,1.66-closed*((narrow?.115:.24)+yaw*.23),closed*.868+Math.sin(t*.77)*.062,closed*.42,1.66,.15,0,-.086],
-   [.072,-1.23,closed*(narrow?1.13:.92),closed*.23,narrow?1.8:1.55,.22,-.13,-.02],
+   [0,1.65-portrait*(.137+yaw*.22),portrait*.91+Math.sin(t*.77)*.045,portrait*.38,1.65,.18,0,0],
+   [.052,-.68,closed*1.08,closed*.37,1.64,.18,0,.03],
+   [.079,-.44,closed*1.16,closed*.34,1.44,.22,0,.015],
    [.122,spread*.13,spread*1.37,spread*.38,.44,.2,0,.055],
    [.151,-.1,spread*1.37,spread*.22,0,.2,0,-.015],
    [.21,spread*(narrow?.12:.23),spread*.73,spread*.87,0,.57,0,.06],
@@ -51,9 +54,9 @@ window.Regia=(()=>{
  }
  function render(g,p,t,aspect,x=0,y=0){
   const e=(a,b)=>ease(a,b,p),open=e(.052,.126),book=e(.127,.185),world=e(.181,.28)*(1-e(.59,.66)),inside=e(.295,.386)*(1-e(.485,.61));
-  const draw=g.draw,cam=camera(p,aspect,t);
+  const draw=g.draw,cam=camera(p,aspect,t,g.frame);
   const targets=[];
-  const sway=1-inside;
+  const sway=(1-inside)*(.42+.58*e(.08,.16));
   cam.eye[0]+=x*sway*.72;cam.eye[1]+=y*sway*.48;
   g.begin(cam,{tick:t,engraving:e(.065,.115)*(1-e(.174,.216))+e(.86,.917)*(1-e(.94,.972)),lit:e(.007,.077)*(1-e(.082,.13)),world,fog:inside*.48,arcane:e(.746,.794)*(1-e(.857,.888))});
   draw("back");draw("spine",[0,-.045*open,0],[1-.83*open,1-.6*open,1]);draw("block",[0,0,0],[1,1-book*.49,1]);

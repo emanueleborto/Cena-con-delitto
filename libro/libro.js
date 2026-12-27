@@ -193,6 +193,8 @@ window.Libro=(()=>{
   function size(){
     const w=stage.clientWidth,h=stage.clientHeight;
     if(!w||!h)return;
+    // offsetWidth esclude la trasformazione animata della cornice.
+    g.frame=(q(".notte").offsetWidth||Math.min(w*.43,h*.62))/h;
     const d=Math.min(devicePixelRatio||1,[1,1.45,1.8][quality],Math.sqrt([610000,1300000,2350000][quality]/(w*h)));
     const width=Math.round(w*d),height=Math.round(h*d);
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
