@@ -1,0 +1,125 @@
+/* Navigazione nativa e ciclo di vita della scena */
+window.Libro=(()=>{
+ const base=new URL("./",document.currentScript.src);
+ const episodes=[
+  [0,"Prologo","Cena con delitto","Ogni storia nasconde un segreto."],
+  [.102,"I","Il risveglio","Tra le pagine filtra una luce."],
+  [.269,"II","La dimora","Nei Carpazi, un conte vi aspetta per la cena di Ognissanti."],
+  [.386,"III","Oltre le pagine","Superate l’arco. Qualcuno ha lasciato la porta aperta."],
+  [.5,"IV","Il banchetto degli dèi","Sull’Olimpo, Zeus sta per incidere un decreto nel bronzo."],
+  [.578,"IV","Le tre lune","A Valdombra il cielo si ripete una volta ogni cento anni."],
+  [.707,"V","La parte che vi spetta","Una marchesa, un professore, una regina. Quale segreto difenderete?"],
+  [.823,"VI","Arcana","Un potere a testa. Con Visione puoi scoprire in privato un indizio della prossima portata."],
+  [.916,"VII","Il ritorno","Il mondo torna sulla carta. A tavola resta un posto per voi."],
+  [1,"Epilogo","La prossima storia la scrivi tu.",""]
+ ];
+ const end='<div class="lbEnd"><a href="#storie">Scegli la tua storia</a><a href="#regole">Scopri come si gioca</a></div>';
+ const image=(file)=>new URL(file,base).href;
+ function html(){
+  return `<section class="lb" aria-label="Il libro delle storie">
+   <div class="lbScene">
+    <div class="lbAir" aria-hidden="true"></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="lbStatic"><img src="${image('cuoio.webp')}" alt="Il libro dei misteri, rilegato in pelle con una chiave dorata"></div>
+    <div class="lbHead"><span>Il libro delle storie</span><h1>Cena con delitto</h1><p>Ogni storia nasconde un segreto.</p></div>
+    <div class="lbStart"><button data-lb="1"><span aria-hidden="true">↓</span> Scorri per aprire</button><a href="#storie">Vai al catalogo ↗</a></div>
+    <div class="lbCaption" hidden><span></span><h2></h2><p></p></div>
+    <div class="lbFinal" hidden>${end}</div>
+    <nav class="lbNav" aria-label="Capitoli"><button data-lb="prev" aria-label="Capitolo precedente">←</button><span aria-live="polite"></span><button data-lb="next" aria-label="Capitolo successivo">→</button><a href="#storie">Catalogo ↗</a></nav>
+    <div class="lbFallback"><a href="#storie">Scegli la tua storia</a> · <a href="#regole">Come si gioca</a></div>
+   </div>
+   <div class="lbSummary"><ol>${episodes.slice(1).map(([v,n,title,desc],i)=>'<li><span>'+n+'</span><h2>'+title+'</h2><p>'+desc+'</p>'+(i===5?'<img loading="lazy" src="'+image('ritratti.webp')+'" alt="La marchesa Isabella di Belfiore, il professor Van Hellen e Persefone">':'')+'</li>').join("")}</ol>${end}</div>
+  </section>`;
+ }
+ let dispose=()=>{};
+ function mount(opt){
+  dispose();
+  const root=document.querySelector(".lb");if(!root)return;
+  const abort=new AbortController(),signal=abort.signal;
+  const q=s=>root.querySelector(s),stage=q(".lbScene"),canvas=q("canvas"),cap=q(".lbCaption");
+  let g,raf=0,live=false,shown=true,progress=0,goal=0,clock=0,previous=-1,last=0,slow=0,frames=0;
+  let quality=navigator.connection?.saveData||navigator.hardwareConcurrency<=2?0:innerWidth<800?1:2;
+  const media=matchMedia("(prefers-reduced-motion: reduce)");
+  const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0};
+  dispose=()=>{stop();abort.abort();g?.dispose();g=null};
+  function simple(){
+    stop();live=false;root.classList.remove("enhanced","running","ending");q(".lbHead").hidden=false;
+    q(".lbStart").hidden=true;cap.hidden=true;q(".lbFinal").hidden=true;g?.dispose();g=null;
+  }
+  media.addEventListener("change",()=>{simple();mount(opt)},{signal});
+  if(opt.reduced()||media.matches||!window.Officina||!window.Regia||!window.Legatoria)return;
+  function show(k){
+    if(previous===k)return;
+    const [,chapter,title,line]=episodes[k];
+    const wasStart=q(".lbStart").contains(document.activeElement);
+    const wasNav=q(".lbNav").contains(document.activeElement);
+    previous=k;
+    q(".lbHead").hidden=k!==0;q(".lbStart").hidden=k!==0;
+    cap.hidden=!k;cap.querySelector("span").textContent=chapter;
+    cap.querySelector("h2").textContent=title;cap.querySelector("p").textContent=line;
+    q(".lbFinal").hidden=k!==9;
+    root.classList.toggle("running",k!==0);root.classList.toggle("ending",k===9);
+    q(".lbNav span").textContent=chapter+" · "+title;
+    q('.lbNav [data-lb=next]').setAttribute("aria-label",k===9?"Vai all’indice":"Capitolo successivo");
+    stage.dataset.chapter=k;
+    if(k&&wasStart)q('[data-lb="next"]').focus({preventScroll:true});
+    if(!k&&wasNav)q('[data-lb="1"]').focus({preventScroll:true});
+  }
+  const span=()=>Math.max(1,root.offsetHeight-stage.offsetHeight);
+  const position=()=>Math.min(1,Math.max(0,-root.getBoundingClientRect().top/span()));
+  function size(){
+    const w=stage.clientWidth,h=stage.clientHeight;
+    if(!w||!h)return;
+    const d=Math.min(devicePixelRatio||1,[1,1.45,1.8][quality],Math.sqrt([610000,1300000,2350000][quality]/(w*h)));
+    const width=Math.round(w*d),height=Math.round(h*d);
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+    root.dataset.quality=quality;
+  }
+  const tick=now=>{
+    raf=0;if(!live||!shown||document.hidden||signal.aborted)return;
+    const dt=last?now-last:16;last=now;
+    if(dt<200){frames++;if(dt>32)slow++}
+    if(frames>=60){if(slow>23&&quality){quality--;size()}slow=frames=0}
+    clock+=Math.min(dt,60)*.001;
+    const delta=goal-progress;
+    progress=Math.abs(delta)<.00008?goal:progress+delta*(1-Math.exp(-Math.min(dt,80)/(Math.abs(delta)>.13?53:103)));
+    const k=[.049,.174,.322,.435,.539,.647,.761,.879,.956].reduce((i,v)=>i+(progress>=v),0);
+    show(k);
+    Regia.render(g,progress,clock,canvas.width/canvas.height);
+    opt.sound(progress);
+    if(progress!==goal||progress<.085||progress>.75&&progress<.915||quality>0&&progress>.195&&progress<.64)start();
+  };
+  function start(){if(!raf&&live&&shown&&!document.hidden)raf=requestAnimationFrame(tick)}
+  function scroll(){goal=position();start()}
+  function jump(key){
+   const i=key==="next"?previous+1:key==="prev"?previous-1:Number(key);
+   if(i>=episodes.length){document.querySelector("#porte")?.scrollIntoView();return}
+   const target=scrollY+root.getBoundingClientRect().top+span()*episodes[Math.max(0,i)][0];
+   window.scrollTo({top:target,behavior:opt.transition()?"smooth":"auto"});
+  }
+  root.addEventListener("click",ev=>{const el=ev.target.closest("[data-lb]");if(el)jump(el.dataset.lb)},{signal});
+  window.addEventListener("keydown",ev=>{
+   if(!live||!shown||ev.altKey||ev.ctrlKey||ev.metaKey||!opt.free()||ev.target.closest("input,textarea,select")||stage.getBoundingClientRect().bottom<innerHeight*.45)return;
+   if(["ArrowLeft","ArrowRight"].includes(ev.key)){ev.preventDefault();jump(ev.key==="ArrowLeft"?"prev":"next")}
+  },{signal});
+  const load=async file=>{const i=new Image();i.src=image(file);await i.decode();return i};
+  async function boot(){
+   try{
+    const [img,people,editions]=await Promise.all(["cuoio.webp","ritratti.webp","edizioni.webp"].map(load));if(signal.aborted)return;
+    g=Officina.create(canvas,quality);if(!g)return;g.texture("cover",img);
+    g.texture("people",people);g.texture("end",editions);
+    root.classList.add("enhanced");size();progress=goal=position();live=true;start();
+    const observer=new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;if(shown){scroll()}else stop()});
+    observer.observe(stage);signal.addEventListener("abort",()=>observer.disconnect());
+    window.addEventListener("scroll",scroll,{passive:true,signal});
+    window.addEventListener("resize",()=>{size();scroll()},{signal});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else scroll()},{signal});
+    canvas.addEventListener("webglcontextlost",ev=>{ev.preventDefault();simple()},{signal});
+    canvas.addEventListener("webglcontextrestored",()=>mount(opt),{signal});
+
+   }catch(error){if(!signal.aborted){simple();console.warn("Libro in lettura statica",error.message)}}
+  }
+  boot();
+ }
+ return {html,mount};
+})();

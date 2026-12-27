@@ -1365,6 +1365,7 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 @media (max-width:720px){.ifili{padding:0 0 8vh}.ibrd{height:56vh}.iprop{top:9%}}
 .intro.rm .ircr path,.intro.rm .ibrd>svg path{stroke-dashoffset:0;animation:none!important}
 </style>
+<link rel="stylesheet" href="libro/libro.css">
 </head>
 <body class="home">
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -1388,6 +1389,11 @@ body.rmode .rail,body.rmode .mskip,body.rmode .hint2{display:none!important}
 <div class="intro" id="intro" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="setp" id="setp" hidden></div>
+<script src="libro/geometrie.js"></script>
+<script src="libro/luce.js"></script>
+<script src="libro/regia.js"></script>
+<script src="libro/partitura.js"></script>
+<script src="libro/libro.js"></script>
 <script src="storie.js"></script>
 <script>
 {
@@ -1602,7 +1608,7 @@ function fresh() { const n = 16, seed = rseed(); return fix({ cid: CASI[0].id, n
 function load() { const s = lget(KEY, null); if (s && s.cid && Array.isArray(s.perm) && s.perm.length === s.n) return fix(s); return null; }
 let S = load() || fresh();
 function save() { lset(KEY, S); }
-const SND0 = { on: false, vol: .8, sfx: true, sfxV: .8, amb: true, ambV: .5 };
+const SND0 = { theme:"Magica", music:true, musicV:.34, on: false, vol: .8, sfx: true, sfxV: .8, amb: true, ambV: .5 };
 let P = Object.assign({ cine: true, fx: true, trans: true, rmode: false, filt: "all", gen: "all", kind: "all", world: "all" }, lget(PREF, {}));
 P.snd = Object.assign({}, SND0, P.snd || {});
 RMF = !!P.rmode;
@@ -2002,63 +2008,13 @@ const SCN6 = { dimore: scDimore, citta: scCitta, noir: scNoir, isolati: scIsolat
 /* lo stesso quadro, fermo e in un solo disegno: per le porte del libro e le pagine finali */
 const SCN = k => `<svg class="wsv" viewBox="300 60 1000 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCN6[k]("s" + (++SCNU)).slice(0, -1).map(l => l[1]).join("")}</svg>`;
 let SCNU = 0;
-/* varco di ogni mondo: centro e forma, nelle stesse unità del disegno; S è quanto bisogna ingrandire per attraversarlo */
-const GATES = [
-  { x: 860, y: 612, w: 96, h: 108, k: "arch", S: 21 },
-  { x: 810, y: 684, w: 224, h: 152, k: "arch", S: 11 },
-  { x: 800, y: 648, w: 86, h: 86, k: "round", S: 23 },
-  { x: 800, y: 689, w: 60, h: 98, k: "rect", S: 29 },
-  { x: 800, y: 717, w: 104, h: 130, k: "arch", S: 19 }
-];
-
-/* personaggi veri, presi dalle storie: sulle carte c'è solo il mestiere */
-const CAST = [["villa", "beatrice", "La contessa"], ["berlino", "hans", "Il commissario"], ["porto", "vanda", "La diva"], ["castello", "grigore", "Il maggiordomo"], ["incantesimo", "mcgranitt", "La maga"], ["tortuga", "bones", "Il nostromo"], ["circo", "bubu", "Il clown"]];
 const castSvg = c => { const s = CASI.find(x => x.id === c[0]), ch = s && s.chars.find(x => x.id === c[1]); return bust(ch || { id: c[1], look: "" }); };
-
-const COVER = `<svg viewBox="0 0 300 420" aria-hidden="true"><g fill="none" stroke="#e2c276" stroke-width="1.4"><rect x="16" y="16" width="268" height="388" rx="6"/><rect x="26" y="26" width="248" height="368" rx="3" stroke-opacity=".55"/>
-<path d="M26 60a34 34 0 0 0 34-34M274 60a34 34 0 0 1-34-34M26 360a34 34 0 0 1 34 34M274 360a34 34 0 0 0-34 34"/><circle cx="150" cy="176" r="62"/><circle cx="150" cy="176" r="52" stroke-opacity=".5"/>
-<path d="M150 106v-16M150 262v-16M80 176H64M236 176h-16M101 127l-11-11M210 236l-11-11M101 225l-11 11M210 116l-11 11" stroke-opacity=".7"/></g>
-<path d="M150 138a38 38 0 1 0 26 66 30 30 0 1 1-26-66Z" fill="#e2c276"/><path d="M128 170c0 9-6 16-13 16 4-4 6-10 6-16" fill="#e2c276"/>
-<g fill="#e2c276" font-family="Cormorant Garamond,Georgia,serif" text-anchor="middle"><text x="150" y="300" font-size="30" font-style="italic">Il libro</text><text x="150" y="332" font-size="30" font-style="italic">dei misteri</text><text x="150" y="362" font-size="13" opacity=".8">${numIt(CASI.length)} storie da giocare a tavola</text></g></svg>`;
-function endpaper() { const r = rng(8); let s = "", l = ""; const pts = Array.from({ length: 26 }, () => [20 + r() * 260, 30 + r() * 300]); pts.forEach(([x, y], i) => { s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1 + r() * 2.2).toFixed(1)}" fill="#e2c276"/>`; if (i % 3 && i > 0) l += `M${pts[i - 1][0].toFixed(0)} ${pts[i - 1][1].toFixed(0)}L${x.toFixed(0)} ${y.toFixed(0)}`; });
-  return `<svg viewBox="0 0 300 420" aria-hidden="true"><path d="${l}" stroke="#e2c276" stroke-opacity=".35" fill="none"/>${s}<g fill="#e2c276" font-family="Cormorant Garamond,Georgia,serif" text-anchor="middle"><text x="150" y="372" font-size="24" font-style="italic">Ex libris</text><text x="150" y="394" font-size="11" opacity=".8">di chi stasera apparecchia la tavola</text></g></svg>`; }
-const PAGE_TXT = "Chi apre questo libro accetta un invito. C'è una tavola apparecchiata, un ospite che non arriverà al dolce e una busta per ciascuno, con un nome, un segreto e qualcosa da nascondere. " + numIt(CASI.length).replace(/^./, ch => ch.toUpperCase()) + " storie aspettano tra queste pagine: scegliete la vostra.";
-function pageText() { let n = 0; return PAGE_TXT.split(" ").map((w, i) => i % 3 === 1 ? `<span class="wdn">${Array.from(w).map(ch => `<span class="flt" data-i="${n++}">${esc(ch)}</span>`).join("")}</span>` : `<span class="wdn fd">${esc(w)}</span>`).join(" "); }
-const POPS = [
-  [.42, .4, `<svg viewBox="0 0 480 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170V120L60 96 110 118 170 70 230 110 300 60 360 104 420 84 480 118V170Z" fill="#e9dcbb"/><path d="M190 170V98h100v72ZM176 76h28v94h-28ZM276 70h28v100h-28ZM228 60h24v38h-24Z" fill="#efe3c4"/><path d="M172 78l18-40 18 40ZM272 72l18-42 18 42ZM224 62l16-44 16 44Z" fill="#e3d3ad"/><path d="M0 120L60 96 110 118 170 70 230 110 300 60 360 104 420 84 480 118" fill="none" stroke="#b59456" stroke-width="1.5"/><g fill="#e3b85d"><rect x="210" y="110" width="8" height="12" rx="4"/><rect x="262" y="110" width="8" height="12" rx="4"/><rect x="186" y="96" width="7" height="11" rx="3"/><rect x="286" y="90" width="7" height="11" rx="3"/><rect x="236" y="74" width="7" height="11" rx="3"/></g></svg>`],
-  [.64, .3, `<svg viewBox="0 0 480 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130V70L30 30 60 70 70 40 100 80 120 50 150 90V130ZM330 130V90L360 50 380 80 410 36 440 74 460 44 480 80V130Z" fill="#e4d6b3"/><path d="M0 70L30 30 60 70 70 40 100 80 120 50 150 90M330 90L360 50 380 80 410 36 440 74 460 44 480 80" fill="none" stroke="#b59456" stroke-width="1.5"/><path d="M200 130V96a40 40 0 0 1 80 0v34Z" fill="#ead9b4" stroke="#b59456" stroke-width="1.5"/></svg>`],
-  [.84, .2, `<svg viewBox="0 0 480 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V54Q120 30 240 50T480 46V90Z" fill="#dfcfa8"/><path d="M0 54Q120 30 240 50T480 46" fill="none" stroke="#b59456" stroke-width="1.5"/><g fill="#a8854a"><path d="M150 50V18h4v32ZM326 48V16h4v32Z"/></g><rect x="146" y="8" width="12" height="12" rx="2" fill="#e3b85d"/><rect x="322" y="6" width="12" height="12" rx="2" fill="#e3b85d"/></svg>`]
-];
-const BOOK = .2, WKEY = ["dimore", "citta", "noir", "isolati", "magia", "tavola"];
-const WIN = [[.2, .355], [.355, .5], [.5, .645], [.645, .785], [.785, .915], [.915, 1]];
-const CH = [["Il libro", 0], ["Castelli", .2], ["Città", .355], ["Noir", .5], ["Isolati", .645], ["Magia", .785], ["La tavola", .915]];
-const MCAPS = [[.042, .108, "bot", "Aprite piano", "Le parole non restano sulla carta."], [.115, .175, "bot", "Entrate", "Da qui in poi non si torna indietro: si va solo avanti."]];
-/* in ogni mondo c'è qualcosa che non torna: sta anche nel disegno */
-const GND = ["#2c0a22", "#0b3a42", "#10141f", "#dbe8f5", "#241058", "#3c0b17"];
-const ODD = ["Una sola finestra brucia di rosso.", "Una maschera galleggia, e nessuno la cerca.", "La cornetta dondola ancora.", "Le impronte entrano. Nessuna esce.", "L'ingresso è aperto. Vi stavano aspettando."];
-
+const E = { o: t => 1 - (1 - t) ** 3, io: t => t < .5 ? 4 * t ** 3 : 1 - ((-2 * t + 2) ** 3) / 2, s: t => t * t * (3 - 2 * t) };
+const lerp = (a, b, t) => a + (b - a) * t;
 function vHome() {
   const N = CASI.length, arcs = SORTED.filter(isArc), nc = N - arcs.length;
-  const caps = MCAPS.map(c => `<div class="mcap ${c[2]}" data-a0="${c[0]}" data-a1="${c[1]}"><p class="mk">${c[3]}</p><p class="mt">${c[4]}</p></div>`).join("")
-    + REALMS.map((r, i) => `<div class="mcap tl w-${r.k}" data-a0="${(WIN[i][0] + (i ? .006 : .012)).toFixed(3)}" data-a1="${lerp(WIN[i][0], WIN[i][1], .62).toFixed(3)}"><h2 class="mh">${esc(r.n)}</h2><p class="mt2">${ODD[i]}</p><div class="mchips">${r.list.map(c => `<a href="#storia-${c.id}">${esc(c.title)}</a>`).join("")}</div></div>`).join("")
-    + `<div class="mcap bot tav" data-a0=".921" data-a1=".947"><p class="mt">Un posto è vuoto. Sulla busta c'è il vostro nome.</p></div>`;
   const sample = (CASI.find(c => c.id === "olimpo") || arcs[0] || {}).chars, sp = sample && sample.find(x => x.pow && x.pow.t === "vision");
-  return `<section class="mb" id="mb"><div class="mstage">
-    <canvas class="mdust" id="mdB" aria-hidden="true"></canvas><div class="mglow" id="mglow" aria-hidden="true"></div>
-    <div class="worlds" aria-hidden="true">${WKEY.map((k, i) => { const L = SCN6[k]("w" + i), pl = l => `<div class="pl" data-d="${l[0]}"><svg class="wsv" viewBox="-300 -200 2200 1300">${l[1]}</svg></div>`; return `<div class="wb" data-i="${i}" style="z-index:${i};display:none;background:linear-gradient(${PAL[k].top} 50%,${GND[i]} 50%)">${L.filter(l => l[0] <= 1).map(pl).join("")}</div><div class="wfr" data-i="${i}" style="z-index:${20 - i};display:none">${L.filter(l => l[0] > 1).map(pl).join("")}</div>`; }).join("")}</div>
-    <div class="mgrain" aria-hidden="true"></div><div class="mdark" id="mdark" aria-hidden="true"></div>
-    <div class="env6" id="env6" aria-hidden="true"><i class="e-bk"></i><i class="e-fr"></i><i class="e-fl" id="eflap"><b></b><b></b></i><span class="e-wx" id="ewax"><svg viewBox="0 0 80 80"><path d="M40 3C54 1 60 10 68 17S79 32 77 43 70 60 62 67 49 78 38 77 20 73 13 65 2 50 3 39 9 20 17 13 29 4 40 3Z" fill="#a3142a"/><path d="M40 3C54 1 60 10 68 17S79 32 77 43 70 60 62 67c8-14 10-30 2-42S50 8 40 3Z" fill="#d43a4e" opacity=".7"/><circle cx="40" cy="40" r="24" fill="#8a0f22"/><path d="M42 23a17 17 0 1 0 11 29 14 14 0 1 1-11-29Z" fill="#f0b9a8"/></svg></span></div>
-    <div class="bkw" id="bkw" aria-hidden="true"><div class="book" id="book"><div class="bk-back"></div><div class="bk-edge er"></div><div class="bk-edge eb"></div><div class="bk-edge et"></div>
-      <div class="bk-page"><p class="ptext"><span class="dc">C</span>${pageText().replace(/^<span class="wdn fd">Chi/, '<span class="wdn fd">hi')}</p></div><div class="bk-gut"></div>
-      ${POPS.map((q, i) => `<div class="pop" data-i="${i}" style="--y:${q[0]};--h:${q[1]}">${q[2]}</div>`).join("")}
-      <div class="bk-cover" id="cover"><div class="cf">${COVER}</div><div class="ci">${endpaper()}</div></div></div></div>
-    <canvas class="mdust" id="mdF" aria-hidden="true"></canvas>
-    <div class="pgs" id="pgs">${REALMS.map((r, i) => `<button class="pgc" data-a="goto" data-t="porta-${r.k}" data-j="${i}"><span class="pwin">${SCN(r.k)}</span><span class="pn2">${esc(r.n)}</span></button>`).join("")}</div>
-    <div class="mtitle" id="mtitle"><h1>Cena con delitto</h1><p>Un libro custodisce ${N} storie da giocare a tavola tra amici, da ${MIN_P} a ${MAX_P} persone. Apritelo: ogni pagina è un mondo, ogni ospite un personaggio, e uno di voi è l'assassino.</p><div class="row"><a class="btn main" href="#storie">Scegli una storia <span class="ar">→</span></a><button class="btn" data-a="mbgo" data-p=".105">Apri il libro</button></div><p class="hint2"><i></i>Scorrete piano: il libro si apre da solo</p></div>
-    <div class="mcaps" id="mcaps">${caps}</div>
-    <div class="fin6" id="fin6"><div><h2>Siete invitati</h2><p>Cinque mondi, una sola tavola. Scegliete dove sarà servita la cena.</p></div><div class="row"><button class="btn main" data-a="goto" data-t="porte">Entra in un mondo <span class="ar">↓</span></button><a class="btn" href="#storie">Tutte le storie</a></div></div>
-    <nav class="rail" aria-label="Capitoli del libro">${CH.map((c, i) => `<button data-a="mbgo" data-p="${c[1] + .01}" data-c="${i}" aria-label="${c[0]}"><i></i><span>${c[0]}</span></button>`).join("")}</nav>
-    <button class="mskip" id="mskip" data-a="goto" data-t="porte">Salta il viaggio <span aria-hidden="true">↓</span></button></div></section>
+  return `${window.Libro?Libro.html():'<div class="wrap page"><h1>Cena con delitto</h1><a href="#storie">Scegli una storia</a></div>'}
   <section class="band porte" id="porte"><div class="wrap"><div class="hhead"><h2>Le porte del libro</h2><p class="lead">Cinque mondi, ${N} storie. Ognuna si gioca una sola volta con lo stesso gruppo: scegliete quella che vi somiglia e aprite la sua scheda.</p></div>
     <div class="pgrid">${REALMS.map((r, i) => `<article class="porta" id="porta-${r.k}"><div class="parch">${SCN(r.k)}</div><div class="pbody"><p class="pk">${r.list.length} storie</p><h3>${esc(r.n)}</h3><p class="pd">${esc(r.d)}</p><ul class="plist">${r.list.map(c => `<li><a href="#storia-${c.id}"><span>${esc(c.title)}</span>${isArc(c) ? `<em class="ab">${SIGIL}Arcano</em>` : ""}<small>${esc(c.era)}</small></a></li>`).join("")}</ul></div></article>`).join("")}
     <article class="porta all"><div class="pbody"><h3>Tutte le storie, una dopo l'altra</h3><p class="pd">Filtrate per epoca, per tipo o per quelle che non avete ancora giocato. Se non sapete decidere, lasciate scegliere al libro.</p><div class="row"><a class="btn main" href="#storie">Sfoglia il catalogo <span class="ar">→</span></a><button class="btn" data-a="lucky">Pesca una storia</button></div></div></article></div></div></section>
@@ -2182,160 +2138,6 @@ const fo = E.io(k(.945, .97)); M.flp.setAttribute("transform", `translate(0 ${(-
 const mobS = m => m ? 1.25 : 1.4;
 function ceGo(i) { if (!CE) return; const r = CE.box.getBoundingClientRect(), m = [.1, .27, .43, .69, .845, .998][i]; if (CE.box.classList.contains("still")) { ceSet(m); return; } scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * m, behavior: "smooth" }); }
 addEventListener("resize", () => ceSize());
-
-/* motore della scena */
-let MB = null;
-const BW = 300, BH = 420, BT = 26;
-function mbInit() {
-  const box = document.getElementById("mb"); if (MB && MB.raf) cancelAnimationFrame(MB.raf); MB = null; if (!box) return;
-  const q = s => box.querySelector(s), qa = s => [...box.querySelectorAll(s)];
-  MB = { box, st: q(".mstage"), bkw: q("#bkw"), book: q("#book"), cover: q("#cover"), gut: q(".bk-gut"), glow: q("#mglow"), pops: qa(".pop"), dark: q("#mdark"), wds: q(".worlds"), env: q("#env6"), flap: q("#eflap"), wax: q("#ewax"), pgs: qa(".pgc"), title: q("#mtitle"), fin: q("#fin6"), caw: q("#mcaps"), caps: qa(".mcap"), rail: qa(".rail button"), skip: q("#mskip"),
-    fl: qa(".flt"), fd: qa(".fd"), cvB: q("#mdB"), cvF: q("#mdF"), last: 0, raf: 0, parts: [], wx: [], W: 0, H: 0, mx: 0, my: 0, px: 0, py: 0, wi: -1, flow: 0 };
-  MB.wl = WKEY.map((_, i) => { const B = q(`.wb[data-i="${i}"]`), F = q(`.wfr[data-i="${i}"]`); return { B, F, on: false, thr: B.querySelector(".thr"), L: [...B.querySelectorAll(".pl"), ...F.querySelectorAll(".pl")].map(el => ({ el, d: +el.dataset.d })) }; });
-  const r = rng(4242);
-  MB.vec = MB.fl.map(() => ({ x: (r() - .5) * 520, y: -120 - r() * 380, z: 120 + r() * 420, rot: (r() - .5) * 220, d: r() * .55 }));
-  mbSize();
-  for (let i = 0; i < 70; i++) MB.parts.push({ o: 1, a: r() * 6.28, rr: .75 + r() * .55, sp: .00018 + r() * .00032, yo: (r() - .5) * .5, s: .6 + r() * 1.8, ph: r() * 6.28 });
-  for (let i = 0; i < (innerWidth < 760 ? 60 : 110); i++) MB.parts.push({ o: 0, x: r(), y: r(), z: .3 + r() * .9, vy: -(.000012 + r() * .00004), vx: (r() - .5) * .00001, s: .4 + r() * 1.5, ph: r() * 6.28 });
-  for (let i = 0; i < 140; i++) MB.wx.push({ x: r(), y: r(), z: .35 + r() * 1.2, ph: r() * 6.28 });
-  if (RM()) { mbSet(0, 0); mbDraw(0, 0); return; }
-  MB.raf = requestAnimationFrame(mbLoop);
-}
-addEventListener("pointermove", e => { if (MB && e.pointerType === "mouse") { MB.px = .5 - e.clientX / innerWidth; MB.py = .5 - e.clientY / innerHeight; } }, { passive: true });
-function mbSize() {
-  if (!MB) return;
-  const d = Math.min(innerWidth < 760 ? 1.5 : 2, devicePixelRatio || 1); MB.W = MB.st.clientWidth; MB.H = MB.st.clientHeight;
-  [MB.cvB, MB.cvF].forEach(c => { c.width = Math.round(MB.W * d); c.height = Math.round(MB.H * d); c.getContext("2d").setTransform(d, 0, 0, d, 0, 0); });
-}
-function mbP() { const r = MB.box.getBoundingClientRect(), span = r.height - innerHeight; return { p: span > 0 ? clamp(-r.top / span) : 0, vis: r.bottom > 0 && r.top < innerHeight }; }
-function mbLoop(now) {
-  if (!MB || cur !== "home") { if (MB) MB.raf = 0; return; }
-  MB.raf = requestAnimationFrame(mbLoop);
-  if (document.hidden) return;
-  const { p, vis } = mbP(); if (!vis) return;
-  const dt = MB.last ? Math.min(60, now - MB.last) : 16; MB.last = now;
-  /* lo scorrimento a scatti della rotella diventa un movimento continuo di macchina */
-  MB.sp = MB.sp === undefined || Math.abs(p - MB.sp) > .12 ? p : MB.sp + (p - MB.sp) * (1 - Math.exp(-dt / 90));
-  MB.mx += (MB.px - MB.mx) * .05; MB.my += (MB.py - MB.my) * .05;
-  mbSet(MB.sp, now); mbDraw(MB.sp, now, dt); auHome(MB.sp);
-}
-const E = { o: t => 1 - (1 - t) ** 3, io: t => t < .5 ? 4 * t ** 3 : 1 - ((-2 * t + 2) ** 3) / 2, s: t => t * t * (3 - 2 * t) };
-const lerp = (a, b, t) => a + (b - a) * t;
-function mbSet(p, now) {
-  const M = MB, vw = M.W || innerWidth, vh = M.H || innerHeight, mob = vw < 760, t = now || 0, seg = (a, b) => clamp((p - a) / (b - a));
-  /* il libro occupa il primo tratto: i suoi tempi sono scritti sulla vecchia durata di .345 */
-  const pb = p * .345 / BOOK, k = (a, b) => clamp((pb - a) / (b - a)), inn = p < BOOK + .01;
-  const sc = Math.min(vh * .56 / BH, vw * (mob ? .6 : .34) / BW), so = Math.min(vh * .6 / BH, vw * (mob ? .82 : .8) / (2 * BW));
-  const a1 = E.io(k(.05, .11)), op = E.io(k(.09, .16)), a3 = E.io(k(.185, .23)), dv = E.io(k(.285, .345));
-  let tx = lerp(mob ? 0 : vw * .2, 0, a1), ty = lerp(mob ? vh * .17 : vh * .02, 0, a1), s = lerp(sc, so, op), rx = lerp(lerp(16, 6, a1), 60, a3), ry = lerp(-28, -4, a1) * (1 - op), rz = lerp(-5, 0, a1);
-  ty += lerp(0, vh * .03, a3); s *= lerp(1, 1.06, a3) * lerp(1, 4.6, dv); ty += lerp(0, vh * .55, dv); rx -= 18 * dv;
-  const bob = Math.sin(t / 1300) * 9 * (1 - k(.16, .2)), sway = Math.sin(t / 2100) * 1.4 * (1 - op), bop = 1 - k(.318, .34);
-  M.bkw.style.visibility = bop > .002 ? "" : "hidden"; M.glow.style.opacity = ((.5 + .5 * k(.1, .17)) * (1 - k(.3, .35))).toFixed(3);
-  if (inn || M.inn) {
-    M.bkw.style.opacity = bop.toFixed(3);
-    M.bkw.style.transform = `translate(${tx.toFixed(1)}px,${(ty + bob).toFixed(1)}px) scale(${s.toFixed(4)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${(rz + sway).toFixed(2)}deg)`;
-    M.book.style.transform = `translateX(${(-BW / 2 * (1 - op)).toFixed(1)}px)`;
-    M.cover.style.transform = `translateZ(${BT / 2 + 1}px) rotateY(${(-178 * op).toFixed(2)}deg)`;
-    M.gut.style.opacity = (k(.1, .15) * (1 - k(.3, .34))).toFixed(3);
-    M.glow.style.transform = `translate(${tx.toFixed(0)}px,${ty.toFixed(0)}px) scale(${(1 + .5 * k(.1, .2)).toFixed(3)})`;
-    const lt = k(.11, .215);
-    M.fl.forEach((el, i) => { const v = M.vec[i], u = E.o(clamp((lt - v.d * .6) / .4)); el.style.transform = u ? `translate3d(${(v.x * u).toFixed(1)}px,${(v.y * u).toFixed(1)}px,${(v.z * u).toFixed(1)}px) rotate(${(v.rot * u).toFixed(1)}deg)` : ""; el.style.opacity = (1 - u * u).toFixed(3); });
-    M.fd.forEach((el, i) => { el.style.opacity = (1 - clamp((lt - i / M.fd.length * .5) / .35)).toFixed(3); });
-    M.pops.forEach((el, i) => { const u = E.o(k(.205 + i * .018, .262 + i * .018)); el.style.opacity = k(.19, .205).toFixed(3); el.style.transform = `translateZ(${BT / 2 + 2 + i * 2}px) rotateX(${(-92 * u).toFixed(2)}deg)`; });
-  }
-  M.inn = inn;
-  /* i mondi, in un'unica ripresa in avanti. La camera percorre t (da 0 a 1 c'è il piano del varco): un piano a profondità d cresce di 1/(1-t*d) e,
-     quando t*d arriva a 1, è alle nostre spalle. Dentro il varco il mondo seguente è già lì, piccolo, e cresce fino a riempire lo schermo. */
-  const U = Math.max(vw / 1600, vh / 900), cxs = vw / 2, cys = vh / 2;
-  let base = null, clip = "none", cur6 = -1, flow = 0;
-  for (let i = 0; i < 6; i++) {
-    const w = M.wl[i], [a, b] = WIN[i]; let show = false, bs = 1, bx = 0, by = 0, cl = "none", op1 = 1;
-    if (i === 0 && p > BOOK * .84 && p <= b) { const v = E.io(k(.292, .35)); show = true; bs = lerp(.42, 1, v); by = lerp(vh * .1, 0, v); op1 = k(.295, .322); cl = v >= 1 ? "none" : `inset(${((1 - v) * 30).toFixed(2)}% ${((1 - v) * 28).toFixed(2)}% ${((1 - v) * 22).toFixed(2)}% round ${(240 * (1 - v)).toFixed(0)}px ${(240 * (1 - v)).toFixed(0)}px 8px 8px)`; }
-    else if (base) { show = true; ({ bs, bx, by } = base); cl = clip; }
-    else if (p > a && p <= b) show = true;
-    base = null;
-    if (w.on !== show) { w.on = show; w.B.style.display = w.F.style.display = show ? "" : "none"; }
-    if (!show) continue;
-    const u = seg(a, b), g = GATES[i], last = i === 5; if (p > a) { cur6 = i; }
-    /* passo lento mentre si legge, poi la spinta attraverso il varco */
-    const q = last ? 0 : .1 * E.s(clamp(u / .56)) + .9 * E.s(clamp((u - .5) / .5)) ** 1.35, Z = last ? 1 + .16 * E.s(u) : Math.pow(g.S, q), tt = 1 - 1 / Z, m = last ? 0 : 1 - (1 - q) ** 2.4;
-    const gx = last ? 800 : g.x, gy = last ? 640 : g.y, Gx = cxs + (gx - 800) * U, Gy = cys + (gy - 450) * U, Px = lerp(Gx, cxs, m), Py = lerp(Gy, cys, m); if (p > a) flow = q;
-    [w.B, w.F].forEach(e => { e.style.clipPath = cl; e.style.opacity = op1.toFixed(3); });
-    w.L.forEach(l => {
-      const den = 1 - tt * l.d; if (den < .16) { if (!l.off) { l.off = true; l.el.style.visibility = "hidden"; } return; } if (l.off) { l.off = false; l.el.style.visibility = ""; }
-      const z = 1 / den, X = Px + (0 - gx) * U * z, Y = Py + (0 - gy) * U * z, sway2 = (Math.sin(t / 4200 + i) * 5 + M.mx * 14) * l.d * (1 - m) * (bs > .9 ? 1 : 0);
-      l.el.style.transform = `translate(${(cxs + bx + (X + sway2 - cxs) * bs).toFixed(2)}px,${(cys + by + (Y + M.my * 7 * l.d * (1 - m) - cys) * bs).toFixed(2)}px) scale(${(U * z * bs).toFixed(5)})`;
-      l.el.style.opacity = last && l.d === .35 ? (1 - clamp((u - .42) / .12)).toFixed(3) : den < .5 ? clamp((den - .16) / .34).toFixed(3) : 1;
-    });
-    if (w.thr) w.thr.style.strokeDashoffset = (1 - E.s(clamp((u - .1) / .5))).toFixed(4);
-    if (!last && q > .004) {
-      const gw = g.w * U * Z / 2, gh = g.h * U * Z / 2, L = Px - gw, T = Py - gh, R = vw - Px - gw, D = vh - Py - gh, rd = g.k === "rect" ? "0" : g.k === "round" ? "50%" : `${gw.toFixed(1)}px ${gw.toFixed(1)}px 0 0`;
-      base = { bs: Math.max(Z / g.S, .02), bx: Px - cxs, by: Py - cys }; clip = g.k === "round" ? `circle(${gw.toFixed(1)}px at ${Px.toFixed(1)}px ${Py.toFixed(1)}px)` : `inset(${T.toFixed(1)}px ${R.toFixed(1)}px ${D.toFixed(1)}px ${L.toFixed(1)}px round ${rd})`;
-      if (gw * .72 > vw && gh > vh) clip = "none";
-    }
-  }
-  M.wi = cur6; M.flow = flow; M.wds.style.zIndex = p < WIN[0][0] + .03 ? 9 : 3;
-  const pal = cur6 >= 0 ? PAL[WKEY[cur6]] : null; if (M.pi !== cur6) { M.pi = cur6; M.caw.style.setProperty("--ink", pal ? pal.ink : "#03050f"); M.st.dataset.w = cur6; }
-  /* la busta sulla tavola: si apre e ne escono i cinque inviti */
-  const u6 = seg(WIN[5][0], 1), vis6 = p > WIN[5][0] - .004; M.env.style.visibility = vis6 ? "visible" : "hidden";
-  if (vis6) {
-    const ew = Math.min(vw * (mob ? .62 : .27), 400), wdrop = E.o(seg(WIN[5][0] - .004, WIN[5][0] + .03)), f = E.io(clamp((u6 - .34) / .2)), y = lerp(vh * .33, vh * .3, E.io(clamp((u6 - .28) / .3)));
-    M.env.style.width = ew.toFixed(0) + "px"; M.env.style.opacity = wdrop.toFixed(3);
-    M.env.style.transform = `translate(-50%,-50%) translateY(${(y + (1 - wdrop) * -60).toFixed(1)}px) scale(${lerp(.62, 1, E.s(clamp((u6 - .12) / .24))).toFixed(3)}) rotate(${lerp(-5, 0, E.s(clamp(u6 / .3))).toFixed(2)}deg)`;
-    M.flap.style.transform = `rotateX(${(180 * f).toFixed(1)}deg)`; M.flap.style.zIndex = f > .5 ? 0 : 3;
-    const br = E.o(clamp((u6 - .26) / .1)); M.wax.style.opacity = (1 - clamp((u6 - .32) / .06)).toFixed(3); M.wax.style.transform = `translate(-50%,-50%) scale(${(1 + .16 * Math.sin(br * Math.PI)).toFixed(3)}) rotate(${(-12 * br).toFixed(1)}deg)`;
-  }
-  const short = vh < 520 && vw > vh, pw = mob ? Math.min(vw * .25, 120) : Math.min(Math.max(vw * .12, 112), 168, short ? vh * .24 : 999);
-  M.pgs.forEach((el, j) => {
-    const u = E.o(clamp((u6 - .5 - j * .05) / .26)); let x, y; if (mob) { const row = j < 3 ? 0 : 1, col = row ? j - 3 - .5 : j - 1; x = col * pw * 1.12; y = -vh * .13 + row * (pw * 1.2 + 74); } else { x = (j - 2) * pw * 1.16; y = (short ? vh * .02 : -vh * .015) + Math.abs(j - 2) * (short ? 6 : 12); }
-    el.style.width = pw.toFixed(0) + "px"; el.style.visibility = u > 0 ? "visible" : "hidden"; el.style.opacity = Math.min(1, u * 2).toFixed(3); el.style.pointerEvents = u > .9 ? "auto" : "none";
-    el.style.transform = `translate(-50%,-50%) translate(${(x * u).toFixed(1)}px,${(lerp(vh * .26, y, u) - Math.sin(u * Math.PI) * vh * .1).toFixed(1)}px) rotate(${((j - 2) * 3 * u).toFixed(2)}deg) scale(${lerp(.25, 1, u).toFixed(3)})`;
-  });
-  /* testi */
-  const tf = seg(.012, .036); M.title.style.opacity = (1 - tf).toFixed(3); M.title.style.transform = `translateY(${(-30 * tf).toFixed(1)}px)`; M.title.style.visibility = tf >= 1 ? "hidden" : "";
-  const fo = clamp((u6 - .48) / .2); M.fin.style.opacity = fo.toFixed(3); M.fin.style.visibility = fo > 0 ? "visible" : "hidden"; M.fin.style.transform = `translateY(${((1 - fo) * 20).toFixed(1)}px)`; M.dark.style.opacity = (.62 * fo).toFixed(3);
-  M.caps.forEach(c => { const on = p >= +c.dataset.a0 && p < +c.dataset.a1; if (on !== c.classList.contains("on")) c.classList.toggle("on", on); });
-  let ci = 0; CH.forEach((c, i) => { if (p >= c[1]) ci = i; }); M.rail.forEach((b, i) => b.classList.toggle("on", i === ci));
-  M.skip.style.opacity = p > .93 ? 0 : 1; M.skip.style.pointerEvents = p > .93 ? "none" : "";
-  M.bk = { x: vw / 2 + tx, y: vh / 2 + ty + bob, w: BW * s, h: BH * s };
-}
-/* polvere, brace, pioggia, neve: un solo sistema di particelle che cambia materia con il mondo e corre incontro quando si attraversa un varco */
-const WTH = [
-  { c: "#ffb36a", n: 46, vx: .00003, vy: -.00006, s: 1.7, wob: 1 }, { c: "#ffe9c2", n: 30, vx: .00002, vy: -.00002, s: 1.5, wob: 1 },
-  { c: "#a9bcd8", n: 130, vx: -.00016, vy: .00125, s: 1.2, rain: 1 }, { c: "#ffffff", n: 110, vx: -.00005, vy: .00011, s: 2.6, wob: 1 },
-  { c: "#ffd6ea", n: 70, vx: .00001, vy: -.00005, s: 2, wob: 1, star: 1 }, { c: "#ffd08a", n: 40, vx: .00001, vy: -.00004, s: 1.5, wob: 1 }
-];
-function mbDraw(p, now, dt) {
-  const M = MB, gB = M.cvB.getContext("2d"), gF = M.cvF.getContext("2d"), W = M.W, H = M.H, bk = M.bk || { x: W / 2, y: H / 2, w: 200, h: 280 };
-  gB.clearRect(0, 0, W, H); gF.clearRect(0, 0, W, H); if (!P.fx) return;
-  const pb = p * .345 / BOOK, k = (a, b) => clamp((pb - a) / (b - a)), orb = 1 - k(.15, .24), disp = k(.12, .24), dust = (.45 + .55 * k(.1, .2)) * (1 - k(.3, .345));
-  if (pb < .36) for (const q of M.parts) {
-    const tw = .45 + .55 * Math.abs(Math.sin(now / 900 + q.ph)); let x, y, g = gB, al, sz = q.s;
-    if (q.o) {
-      if (orb <= .01) continue; q.a += q.sp * dt * (1 + disp * 2);
-      const R = Math.max(bk.w, 140) * .95 * q.rr * (1 + disp * 1.8), cs = Math.cos(q.a), sn = Math.sin(q.a);
-      x = bk.x + cs * R; y = bk.y + sn * R * .3 + q.yo * bk.h * .7 - disp * 60 * q.rr; g = sn > 0 ? gF : gB; al = orb * tw * (sn > 0 ? .95 : .55); sz *= sn > 0 ? 1.25 : .85;
-    } else { q.y += q.vy * dt; q.x += q.vx * dt; if (q.y < -.02) { q.y = 1.02; q.x = Math.random(); } x = ((q.x % 1) + 1) % 1 * W; y = q.y * H; al = dust * tw * .55 * q.z; sz *= q.z; }
-    g.globalAlpha = al * .22; g.fillStyle = "#f1c86f"; g.beginPath(); g.arc(x, y, sz * 3.2, 0, 6.29); g.fill();
-    g.globalAlpha = al; g.fillStyle = "#fff1cf"; g.beginPath(); g.arc(x, y, sz, 0, 6.29); g.fill();
-  }
-  if (M.wi >= 0) {
-    const w = WTH[M.wi], v = M.vel = (M.vel || 0) * .86 + clamp((M.flow - (M.fl0 || 0)) * (M.wi === M.wl0 ? 1 : 0), -.05, .05) * .14 * 60 / Math.max(8, dt), n = Math.round(w.n * (W < 760 ? .55 : 1)); M.fl0 = M.flow; M.wl0 = M.wi;
-    const al0 = k(.33, .36), rush = v * dt * .02;
-    gF.fillStyle = gF.strokeStyle = w.c; gF.lineCap = "round";
-    for (let i = 0; i < n; i++) {
-      const q = M.wx[i], z = q.z; q.x += w.vx * dt * z + (w.wob ? Math.sin(now / 1700 + q.ph) * .00003 * dt : 0) + (q.x - .5) * rush * z; q.y += w.vy * dt * z + (q.y - .5) * rush * z;
-      if (q.x < -.05 || q.x > 1.05 || q.y < -.06 || q.y > 1.06) { if (Math.abs(rush) > .004) { q.x = .35 + Math.random() * .3; q.y = .35 + Math.random() * .3; } else { q.x = Math.random(); q.y = w.vy > 0 ? -.05 : 1.05; } }
-      const x = q.x * W, y = q.y * H, r = w.s * z * (.7 + .3 * Math.sin(now / 700 + q.ph));
-      gF.globalAlpha = al0 * Math.min(.95, .3 + z * .42);
-      if (w.rain) { gF.lineWidth = z * 1.1; gF.globalAlpha *= .5; gF.beginPath(); gF.moveTo(x, y); gF.lineTo(x + 3.5 * z, y - 30 * z); gF.stroke(); }
-      else if (w.star) { gF.beginPath(); for (let a = 0; a < 8; a++) { const rr = a % 2 ? r * .5 : r * 2.2, an = a * Math.PI / 4; gF.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } gF.fill(); }
-      else { gF.beginPath(); gF.arc(x, y, r, 0, 6.29); gF.fill(); }
-    }
-  }
-  gB.globalAlpha = 1; gF.globalAlpha = 1;
-}
-function mbGo(f) { if (!MB) return; const r = MB.box.getBoundingClientRect(), span = r.height - innerHeight; scrollTo({ top: scrollY + r.top + span * f, behavior: RM() ? "auto" : "smooth" }); }
 
 /* ---------- introduzione cinematografica di ogni storia ----------
    Un solo componente (playIntro) e una configurazione per storia (INTRO).
@@ -2832,18 +2634,22 @@ function auApply() {
   ramp(AU.M.gain, s.on ? s.vol : 0, s.on ? .6 : .06);
   ramp(AU.bus.sfx.gain, s.sfx ? s.sfxV * .9 : 0, f);
   ramp(AU.bus.amb.gain, s.amb ? s.ambV * .7 : 0, f);
+  music?.sync();
   if (!s.sfx || !s.on) auStopSfx();
   if (!s.on) { auStopAll(.06); if (SIL) SIL.pause(); setTimeout(() => { if (!P.snd.on && AU.ctx && AU.ctx.state === "running") AU.ctx.suspend(); }, 160); }
 }
-function auStopAll(f) { if (AU.amb) { AU.amb.stop(f); AU.amb = null; } auStopSfx(); auClearLater(); }
+function auStopAll(f) { music?.stop(); if (AU.amb) { AU.amb.stop(f); AU.amb = null; } auStopSfx(); auClearLater(); }
 
 /* --- scene sonore: cosa suona dove ---
    view = la pagina; over = un'introduzione o una cinematica che si apre sopra la pagina */
 function auView(v) { AU.view = v; auSync(); }
 function auOver(o) { AU.over = o; auSync(); }
+const music=window.Partitura?.({AU,play,padVoice,drum,nGain:(...args)=>nGain(...args),ramp:(...args)=>ramp(...args),prefs:()=>P.snd,active:()=>!AU.over&&["home","storie","storia"].includes(cur)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)music?.stop()});
 function auSync() {
   if (!AU.ctx || !P.snd.on) return;
   if (AU.ctx.state !== "running") { AU.ctx.resume().then(() => { if (AU.ctx.state === "running") auSync(); }).catch(() => {}); return; }
+  music?.sync();
   const sc = AU.over || AU.view || {};
   const aid = P.snd.amb ? sc.a : null;
   const ak = aid && AMB[aid] && AMB[aid].length ? aid : null;
@@ -3073,13 +2879,13 @@ function auScene(sc, durMs, c) {
   else if (["sparkle", "stars"].includes(sc.fx) && !sc.cast) auSfx("sparkle", { v: .25 }, 900);
 }
 /* homepage: gli effetti scattano quando lo scorrimento attraversa un momento preciso, solo in avanti */
-const HOMESND = [[.036, "swell", { root: 62 }], [.058, "pages", { n: 2 }], [.075, "sparkle", {}], [.118, "paper", { v: .4 }], [.128, "magic", { root: 74, v: .4 }], [.172, "trans", {}], [.335, "portal", { v: .5 }], [.48, "portal", { v: .5 }], [.625, "portal", { v: .5 }], [.765, "portal", { v: .5 }], [.895, "trans", { v: .5 }], [.94, "paper", {}], [.955, "title", {}]];
+const HOMESND = [[.061,"creak",{v:.31}],[.121,"pages",{n:2}],[.227,"swell",{v:.3}],[.352,"steps",{v:.28}],[.441,"portal",{v:.28}],[.541,"ethereal",{v:.36}],[.663,"paper",{v:.31}],[.776,"magic",{v:.31}],[.898,"pages",{n:2}],[.971,"title",{v:.32}]];
 let homeP = -1, homeT = 0;
 function auHome(p) {
   if (homeP < 0) { homeP = p; return; }
   const a = homeP, now = performance.now(); homeP = p;
   if (!auOn() || !P.snd.sfx || p <= a || p - a > .04) return;
-  for (const [x, n, o] of HOMESND) if (a < x && p >= x && now - homeT > 350) { homeT = now; auSfx(n, o); }
+  for (const [x, n, o] of HOMESND) if (a < x && p >= x && now - homeT > 950) { homeT = now; auSfx(n, o); }
 }
 
 /* --- interruttore discreto nell'intestazione --- */
@@ -3119,6 +2925,7 @@ function visApply(rerender) {
   if (rerender) render();
 }
 const SROWS = [
+  ["snd.music","Musica","Accompagna il libro e il catalogo. Si ferma durante la partita.","musicV","Volume della musica"],
   ["snd.sfx", "Effetti sonori", "Pagine, sigilli, indizi, poteri e momenti delle scene.", "sfxV", "Volume degli effetti"],
   ["snd.amb", "Atmosfere", "Vento, pioggia, fuoco, sale piene: sempre a volume basso.", "ambV", "Volume delle atmosfere"]
 ];
@@ -3138,7 +2945,7 @@ function setHTML() {
       <div class="srow main"><div class="stx"><b id="sl-snd-on">Tutti i suoni</b><span>Ha la precedenza su tutto: spento, il sito tace.</span></div>${sw("snd.on")}</div>
       ${vol("vol", "Volume generale")}
       <div class="sset">${SROWS.map(([k, l, d, vk, vl]) => `<div class="srow"><div class="stx"><b id="sl-${k.replace(".", "-")}">${l}</b><span>${d}</span></div>${sw(k)}</div>${vol(vk, vl)}`).join("")}</div>
-      <p class="snote" id="snote"></p>
+      <label class="lbMusic">Colonna sonora<select id="themeBook">${(music?.labels||[]).map(label=>'<option>'+label+'</option>').join("")}</select></label><p class="snote" id="snote"></p>
     </section>
     <section class="sgrp" aria-labelledby="sh-vis"><h3 id="sh-vis">Esperienza visiva</h3>
       ${VROWS.map(([k, l, d]) => `<div class="srow"><div class="stx"><b id="sl-${k}">${l}</b><span>${d}</span></div>${sw(k)}</div>`).join("")}
@@ -3147,11 +2954,13 @@ function setHTML() {
   </aside>`;
 }
 const getK = k => k.startsWith("snd.") ? P.snd[k.slice(4)] : P[k];
+document.addEventListener("change",e=>{if(e.target.id==="themeBook"){P.snd.theme=e.target.value;saveP();auSync();setMsg("Colonna sonora · "+P.snd.theme)}});
 function setSync() {
   sndSync();
   const el = document.getElementById("setp"); if (!el || el.hidden) return;
   el.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-checked", !!getK(b.dataset.k)));
   el.querySelectorAll("[data-vk]").forEach(r => { r.value = Math.round(P.snd[r.dataset.vk] * 100); r.nextElementSibling.textContent = r.value + "%"; r.style.setProperty("--v", r.value + "%"); });
+  el.querySelector("#themeBook").value=P.snd.theme;
   const on = P.snd.on;
   el.querySelector(".sset").classList.toggle("muted", !on);
   el.querySelector('[data-vk="vol"]').disabled = !on;
@@ -3179,10 +2988,10 @@ function setToggle(k) {
   if (k === "snd.on") { sndSet(!P.snd.on); setMsg(P.snd.on ? "Suono attivato" : "Tutti i suoni spenti"); return; }
   if (k.startsWith("snd.")) {
     const q = k.slice(4); P.snd[q] = !P.snd[q]; saveP(); auApply(); auSync();
-    setMsg({ sfx: ["Effetti sonori disattivati", "Effetti sonori attivati"], amb: ["Atmosfere disattivate", "Atmosfere attivate"] }[q][+P.snd[q]]);
+    setMsg({ music:["Musica spenta","Musica attiva"], sfx: ["Effetti sonori disattivati", "Effetti sonori attivati"], amb: ["Atmosfere disattivate", "Atmosfere attivate"] }[q][+P.snd[q]]);
     if (q === "sfx" && P.snd.sfx) auSfx("title", { v: .45 }, 60);
   } else {
-    P[k] = !P[k]; saveP(); visApply(k !== "trans" && cur !== "home" || k === "fx" || k === "rmode");
+    P[k] = !P[k]; saveP(); visApply(k !== "trans" && cur !== "home" || k === "fx" || k === "rmode" || k === "cine");
     setMsg({ cine: "Animazioni cinematiche", fx: "Particelle ed effetti", trans: "Transizioni elaborate", rmode: "Animazioni ridotte" }[k] + (P[k] ? ": attive" : ": spente"));
   }
   setSync();
@@ -3741,7 +3550,7 @@ function fxBurst() {
   fxStart();
 }
 let rsT = 0;
-addEventListener("resize", () => { if (fxT && fxT !== "none") { const t = fxT; fxT = ""; fxSet(t, fxCol); } clearTimeout(rsT); rsT = setTimeout(mbSize, 120); });
+addEventListener("resize", () => { if (fxT && fxT !== "none") { const t = fxT; fxT = ""; fxSet(t, fxCol); }  });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) fxStart(); });
 
 /* ---------- scorrimento ---------- */
@@ -3818,7 +3627,7 @@ function render() {
   topSync();
   const on = document.querySelector(".courses .cs.on"), m = on && on.parentElement;
   if (on && m.scrollWidth > m.clientWidth) m.scrollLeft = on.offsetLeft - (m.clientWidth - on.offsetWidth) / 2;
-  mbInit(); ceInit();
+  window.Libro?.mount({reduced:()=>RM()||!P.cine,transition:()=>P.trans,free:()=>ov.hidden&&!menu.classList.contains("open")&&document.getElementById("setp").hidden,sound:auHome}); ceInit();
   reveal(v, anim);
   bindHold();
   if (freshReveal) { freshReveal = false; setTimeout(fxBurst, 250); }
@@ -3911,7 +3720,6 @@ document.addEventListener("click", ev => {
   else if (a === "nav-kind") navFilter(b.dataset.v, "all");
   else if (a === "nav-world") navFilter("all", b.dataset.v);
   else if (a === "lucky") lucky();
-  else if (a === "mbgo") mbGo(+b.dataset.p);
   else if (a === "n") setN(S.n + +b.dataset.d);
   else if (a === "shuffle") { guard(() => { S.seed = rseed(); S.perm = shuffle(S.n, S.seed); resetGame(); save(); }); render(); }
   else if (a === "goto") { const el = document.getElementById(b.dataset.t); if (el) el.scrollIntoView({ behavior: RM() ? "auto" : "smooth", block: "start" }); }
