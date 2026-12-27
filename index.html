@@ -2503,25 +2503,46 @@ function olympus(o,p){
  ${R_(10,j=>`<path d="M${670-j*19} ${692+j*15+j*j}h${260+j*38}"/>`)}</g>
  ${[370,1230].map(x=>`<g transform="translate(${x} 710)"><path d="M-25 30L-11 -105H11L25 30M-48 -130H48L17 -102H-17" fill="${ink}" stroke="${gold}"/><path class="iwin" d="M-20 -131Q-41 -158 2 -201Q-6 -177 14 -166L24 -180Q41 -158 19 -131" fill="${gold}"/></g>`).join('')}`;
 }
+/* Luce tra cielo e fondali, foschia davanti al paesaggio. */
+function luceScena(id) {
+  const cieli = {
+    boreale: ["villa","rifugio","inverno"],
+    cometa: ["lune","arcanta","titano","olimpo","giuramento","incantesimo"],
+    ribalta: ["circo","canto","rimini","dolcevita","vigilanti"],
+    faro: ["porto","tortuga","berlino","venezia","castello"]
+  };
+  const lume = Object.keys(cieli).find(k => cieli[k].includes(id)) || "tramonto";
+  const cielo = lume === "cometa" ? IL(`<g fill="none" stroke="currentColor">
+    <path class="traccia" pathLength="1" stroke-width="1.5" d="M215 302L443 178 539 233 684 117 821 146 981 62 1052 137 1320 212"/>
+    ${[[215,302],[443,178],[539,233],[684,117],[821,146],[981,62],[1052,137],[1320,212]].map(([x,y],j)=>
+      `<g transform="translate(${x} ${y})"><circle r="${j%2?13:7}" opacity=".52"/><path fill="currentColor" d="M0 -15L3 -3 10 0 3 3 0 15 -3 3 -10 0 -3 -3Z"/></g>`).join("")}
+  </g>`, "xMidYMin slice") : "";
+  return `<div aria-hidden="true" class="iLuce ${lume}">${cielo}<i></i><i></i></div>`;
+}
 function sceneHTML(c, sc, k) {
-  const I = SETS[c.id] || SETS.nando, P = I.pal, u = "i" + (++IUID), sk = sc.sky || I.sky || {}, far = sc.far || [], mid = sc.mid || [], near = sc.near || [];
-  const defs = `<defs><radialGradient id="ISh"><stop offset="0" stop-color="${P.glow}" stop-opacity=".35"/><stop offset="1" stop-color="${P.glow}" stop-opacity="0"/></radialGradient></defs>`;
+  const effetti = !RM() && P.cine && P.fx;
+  const panorama = effetti && !sc.dim && !sc.title && !sc.cast && !sc.obj && !sc.ritr && !sc.prop && !sc.fili;
+  const I = SETS[c.id] || SETS.nando, pal = I.pal, u = "i" + (++IUID), sk = sc.sky || I.sky || {}, far = sc.far || [], mid = sc.mid || [], near = sc.near || [];
+  const defs = `<defs><radialGradient id="ISh"><stop offset="0" stop-color="${pal.glow}" stop-opacity=".35"/><stop offset="1" stop-color="${pal.glow}" stop-opacity="0"/></radialGradient></defs>`;
   const interior = mid[0] === "stage" || mid[0] === "hall";
   let h = `<div class="icam cam-${sc.cam || "drift"}">`;
-  if (!sc.prop && !sc.ritr && !sc.fili) h += `<div class="ily l0">${IL(lSky(c.id==="lune"?{...sk,moons:[[543,245,39,"#e8e2ff"],[905,153,29,"#ffd9a8"],[1100,250,21,"#b8f0ff"]]}:c.id==="venezia"?{...sk,moons:[[1110,237,42,"#f6ecd6",1]]}:sk, P, u) + (interior ? "" : iHaze(P, u)), "xMidYMid slice")}</div>`;
-  if (far[0] && !interior) h += `<div class="ily l1">${IL(lFar(far[0], far[1] || {}, P, u) + `<defs><radialGradient id="${u}fh"><stop offset="0" stop-color="${P.glow}" stop-opacity=".5"/><stop offset="1" stop-color="${P.glow}" stop-opacity="0"/></radialGradient></defs>`)}</div>`;
-  if (mid[0] && !interior && !sc.dim && !sc.obj && c.id!=="olimpo" && !sc.title) h+=orologio(c,P);
-  if (mid[0]) h += `<div class="ily l2">${IL((c.id==="venezia"?canal(P):"")+(c.id==="olimpo"&&mid[0]==="temple"?olympus:(MIDS[mid[0]] || MIDS.castle))(mid[1] || {}, P))}</div>`;
-  if (near[0]) h += `<div class="ily l3">${IL(lNear(near[0], near[1] || {}, P))}</div>`;
-  if (sc.prop) h += `<div class="iwall" style="background:radial-gradient(55% 60% at 50% 46%,${P.bot},${P.top} 90%)"></div><div class="ily iprop"><svg viewBox="-330 -300 660 790" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${defs + PG}<circle r="430" fill="url(#ISh)"/><g class="iprin">${PROP[c.id][1](P)}</g></svg></div>`;
-  if (sc.frame && !RM()) h += `<div class="ily l4">${IL(PG + FRMS[sc.frame](P), "xMidYMid slice")}</div>`;
-  if (sc.obj) h += `<div class="ily l2 io">${IL(defs + IOBJ[sc.obj](P) + (sc.extra ? IOBJ[sc.extra](P) : ""), "xMidYMid meet")}</div>`;
+  if (!sc.prop && !sc.ritr && !sc.fili) h += `<div class="ily l0">${IL(lSky(c.id==="lune"?{...sk,moons:[[543,245,39,"#e8e2ff"],[905,153,29,"#ffd9a8"],[1100,250,21,"#b8f0ff"]]}:c.id==="venezia"?{...sk,moons:[[1110,237,42,"#f6ecd6",1]]}:sk, pal, u) + (interior ? "" : iHaze(pal, u)), "xMidYMid slice")}</div>`;
+  if (panorama && !interior) h += luceScena(c.id);
+  if (far[0] && !interior) h += `<div class="ily l1">${IL(lFar(far[0], far[1] || {}, pal, u) + `<defs><radialGradient id="${u}fh"><stop offset="0" stop-color="${pal.glow}" stop-opacity=".5"/><stop offset="1" stop-color="${pal.glow}" stop-opacity="0"/></radialGradient></defs>`)}</div>`;
+  if (mid[0] && !interior && !sc.dim && !sc.obj && c.id!=="olimpo" && !sc.title) h+=orologio(c,pal);
+  if (mid[0]) h += `<div class="ily l2">${IL((c.id==="venezia"?canal(pal):"")+(c.id==="olimpo"&&mid[0]==="temple"?olympus:(MIDS[mid[0]] || MIDS.castle))(mid[1] || {}, pal))}</div>`;
+  if (panorama) h += (interior ? luceScena("canto") : "") + '<div aria-hidden="true" class="iBruma"></div>';
+  if (near[0]) h += `<div class="ily l3">${IL(lNear(near[0], near[1] || {}, pal))}</div>`;
+  if (sc.prop) h += `<div class="iwall" style="background:radial-gradient(55% 60% at 50% 46%,${pal.bot},${pal.top} 90%)"></div><div class="ily iprop"><svg viewBox="-330 -300 660 790" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${defs + PG}<circle r="430" fill="url(#ISh)"/><g class="iprin">${PROP[c.id][1](pal)}</g></svg></div>`;
+  if (sc.frame && !RM()) h += `<div class="ily l4">${IL(PG + FRMS[sc.frame](pal), "xMidYMid slice")}</div>`;
+  if (sc.obj) h += `<div class="ily l2 io">${IL(defs + IOBJ[sc.obj](pal) + (sc.extra ? IOBJ[sc.extra](pal) : ""), "xMidYMid meet")}</div>`;
   h += `</div>`;
-  if (sc.ritr) h += ritrHTML(c, P);
-  if (sc.fili) h += filiHTML(c, P);
+  if (sc.ritr) h += ritrHTML(c, pal);
+  if (sc.fili) h += filiHTML(c, pal);
   if (sc.dim) h += `<div class="idim d${sc.dim}"></div>`;
   if (sc.motif) h += `<div class="imot">${SVC((MOT[sc.motif] || MOT.question)())}</div>`;
-  if (sc.fx && !RM() && P.fx) h += ifxHTML(sc.fx);
+  const clima = sc.fx || (panorama && (I.fx || (c.id === "inverno" ? "snow" : "dust")));
+  if (effetti && clima) h += ifxHTML(clima);
   (sc.light || "").split(" ").filter(Boolean).forEach(l => { h += `<div class="ilt lt-${l}"></div>`; });
   if (sc.cast) {
     const cs = c.chars.filter(x => x.core).slice(0, 10);
@@ -2611,7 +2632,10 @@ function playIntro(c, from) {
       else if (prev && prev.focus && document.contains(prev)) try { prev.focus({ preventScroll: true }); } catch (e) {}
     }, 520);
   };
-  const vis=()=>{if(!paused){if(document.hidden)freeze();else schedule()}};
+  const vis=()=>{
+    el.classList.toggle("inattiva",document.hidden);
+    if(!paused && !scenes[k]?.title){if(document.hidden)freeze();else schedule()}
+  };
   document.addEventListener("visibilitychange", vis);
   IN = { next, back, end: e => { document.removeEventListener("visibilitychange", vis); end(e); }, again: () => { k = -1; next(); }, title: () => !!(scenes[k] || {}).title };
   auOver({ a: c.id });

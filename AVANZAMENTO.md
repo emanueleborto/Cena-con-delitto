@@ -1,3 +1,11 @@
+# Luce, materiali e incipit · 27 dicembre 2026
+
+[Libro e Tre Lune](docs/luce11.jpg) · [Villa in verticale](docs/mobile11.jpg)
+
+La copertina mantiene la texture WebP della correzione iOS. Lo shader aggiunge grana alla pelle, riflessi sulla lamina, fibre alla carta, variazioni nella pietra e un anello luminoso sulle pagine di Arcana. Gli incipit recuperano i movimenti di camera specifici e leggono la preferenza degli effetti dalle impostazioni. Cinque famiglie di luce accompagnano le ambientazioni. Nessuna nuova dipendenza, modifica ai dati delle storie o intervento audio.
+
+Test locali in Chrome con Playwright e SwiftShader. Generazione del markup di 206 scene su 25 storie, controllo dell’esclusione degli effetti nelle aperture con preferenza disattivata e movimento ridotto. Verifiche visive a campione a 1200 × 800 e 390 × 785, apertura e ritorno del libro, pausa e cambio scena nelle Tre Lune. Con movimento ridotto verificati il fallback del libro e l’avvio manuale di un incipit. Restano da misurare gli FPS su GPU fisica e da verificare Safari iOS e Android reali.
+
 # Il viaggio del libro · PR 8
 
 [Dodici fotogrammi desktop](docs/viaggio-notturno.jpg) · [Nove fotogrammi verticali](docs/viaggio-verticale.jpg)

@@ -80,8 +80,10 @@ window.Libro=(()=>{
  function html(){
   return `<section class="lb" aria-label="Il libro delle storie">
    <div class="lbScene">
-    ${panorama()}${scenografia()}<div class="lbAir" aria-hidden="true"></div>
+    ${panorama()}${scenografia()}<div class="lbAir" aria-hidden="true"><i class="lbStella"></i></div>
     <div class="orbita" aria-hidden="true"><i>✦</i><i>✧</i></div>
+    <div class="lbScia" aria-hidden="true">${Array.from({length:16},(_,i)=>
+     `<i style="--a:${i*137.5}deg;--dist:${20+i*7%26}vmin;--delay:-${(i*.83).toFixed(2)}s"></i>`).join("")}</div>
     <canvas aria-hidden="true"></canvas>
     <div aria-hidden="true" class="lbFlash"><svg viewBox="-180 -180 360 360" fill="none" stroke="currentColor">
      <circle r="118"/><circle r="111" stroke-width="2" stroke-dasharray="2 7"/>
@@ -226,6 +228,7 @@ window.Libro=(()=>{
     set("--push",ramp(.26,.41)*(1-ramp(.48,.6)));
     set("--light",ramp(.404,.423)*(1-ramp(.445,.475)));
     set("--halo",.49*ramp(.043,.082)*(1-ramp(.14,.213))+.64*ramp(.728,.818)*(1-ramp(.852,.907)));
+    set("--scia",ramp(.028,.1)*(1-ramp(.145,.245))+ramp(.734,.796)*(1-ramp(.846,.919)));
     set("--orbit",.72+.35*ramp(.045,.18)+.45*ramp(.827,.91));
     set("--pass",ramp(.405,.473));
     g.highlight=lift;
@@ -278,7 +281,7 @@ window.Libro=(()=>{
     g=Officina.create(canvas,quality);if(!g)return;g.texture("cover",img);
     g.texture("people",people);g.texture("end",editions);
     root.classList.add("enhanced");size();progress=goal=position();live=true;distance=span();scroll();
-    const observer=new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;if(shown){scroll()}else stop()});
+    const observer=new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;root.classList.toggle("fuori",!shown);if(shown){scroll()}else stop()});
     observer.observe(stage);signal.addEventListener("abort",()=>observer.disconnect());
     window.addEventListener("scroll",scroll,{passive:true,signal});
     window.addEventListener("resize",reframe,{signal});
