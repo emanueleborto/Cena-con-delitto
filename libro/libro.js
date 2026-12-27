@@ -274,7 +274,7 @@ window.Libro=(()=>{
   const load=async file=>{const i=new Image();i.src=image(file);await i.decode();return i};
   async function boot(){
    try{
-    const [img,people,editions]=await Promise.all(["sigillo.svg","ritratti.webp","edizioni.webp"].map(load));if(signal.aborted)return;
+    const [img,people,editions]=await Promise.all(["sigillo.webp","ritratti.webp","edizioni.webp"].map(load));if(signal.aborted)return;
     g=Officina.create(canvas,quality);if(!g)return;g.texture("cover",img);
     g.texture("people",people);g.texture("end",editions);
     root.classList.add("enhanced");size();progress=goal=position();live=true;distance=span();scroll();
