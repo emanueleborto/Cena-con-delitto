@@ -39,7 +39,7 @@ in vec2 tex;
 flat in float K;
 uniform sampler2D cover;
 uniform vec3 eye;
-uniform float tick,open,lit,world,fog,arcane;
+uniform float tick,open,lit,world,fog,arcane,engraving;
 out vec4 outColor;
 float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 void main(){
@@ -64,8 +64,20 @@ void main(){
   base*=.79+.21*smoothstep(.0,.44,g);
   base*=1.-.40*world*exp(-dot(P.xz,P.xz)*.34);
   if(tex.x>.92||tex.y<.03||tex.y>.97)base*=.94;
-  float seam=min(abs(tex.x-.94),abs(abs(tex.y-.5)-.45));
-  if(seam<.002)base*=vec3(.73,.58,.41);
+
+  if(engraving>.001){
+   vec2 xy=(tex-.5)*vec2(.711,1.);
+   float radius=length(xy),phi=atan(xy.y,xy.x+.00001);
+   float star=abs(radius-.09-.062*pow(abs(cos(phi*4.)),6.));
+   float ink=min(star,min(abs(radius-.189),abs(radius-.202)));
+   float motif=(1.-smoothstep(.001,.0035,ink))+.66*step(.91,cos(phi*48.))*(1.-smoothstep(.006,.009,abs(radius-.216)));
+   base=mix(base,vec3(.46,.22,.115),engraving*motif*.79);
+  }
+  float edge=min(tex.x-.044,min(.955-tex.x,.463-abs(tex.y-.5)));
+  float band=1.-smoothstep(.0012,.0038,min(abs(edge),abs(edge-.013)));
+  vec2 corner=vec2(abs(tex.x-.5)*.711,abs(tex.y-.5))-vec2(.309,.439);
+  float kite=1.-smoothstep(.012,.016,abs(corner.x)+abs(corner.y));
+  base=mix(base,mix(vec3(.57,.30,.15),vec3(.96,.75,.39),arcane),.72*max(band,kite));
  }
  if(K==6.||K==7.){
    base=mix(base,vec3(.18,.16,.29),.23);

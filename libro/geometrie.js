@@ -109,6 +109,12 @@ window.Legatoria=(()=>{
  for(let d of [-1,1]){box(d*.207,0,-.662,.046,.68,.106,sand);box(d*.285,.37,-.69,.06,.12,.08,light,8)}
  box(0,.66,-.665,.54,.055,.18,sand);
  for(let k=0;k<3;k++)box(0,k*.045,-.45-k*.085,.61-k*.06,.047,.18,sand);
+ // Battenti incernierati agli stipiti.
+ start("door");
+ box(.081,0,0,.162,.584,.024,skin);
+ for(let x of [.018,.144])box(x,.028,.014,.009,.53,.008,gold,3);
+ for(let y of [.028,.26,.56])box(.081,y,.014,.132,.009,.008,gold,3);
+ box(.128,.253,.023,.022,.03,.018,gold,3);
  start("gate");
  for(let d of [-1,1]){
    tower(d*.9,.94,.255,1.02,stone);box(.6*d,0,.94,.28,1.06,.36,sand,6);
@@ -151,6 +157,12 @@ window.Legatoria=(()=>{
    cone(x,0,z,.138,.096,.52,8,marble);cone(x,.52,z,.12,.19,.085,8,trim);
    cone(x,.6,z,.11,.01,.23,7,light,8);
  }
+ box(0,1.779,-.27,3.87,.034,.044,trim,3);
+ for(let j=0;j<36;j++){
+  const p=(n,r)=>[r*Math.cos(n*pi/18),2.015+r*Math.sin(n*pi/18),-.259];
+  quad(p(j,.136),p(j,.158),p(j+1,.158),p(j+1,.136),light,9);
+  if(j%3===0)quad(p(j,.171),p(j+.42,.171),p(j+.25,.205),p(j+.22,.205),gold,3)
+ }
  start("spire");
  for(let j=0;j<9;j++){
   let a=j*2*pi/9,x=Math.cos(a)*1.48,z=Math.sin(a)*.95-.4;
@@ -182,6 +194,9 @@ window.Legatoria=(()=>{
  start("rune");
  const rune=(x,y,u,v)=>quad([x,y,0],[x+.023,y,0],[u+.023,v,0],[u,v,0],0xffda96,9);
  rune(0,0,0,.32);rune(-.1,.19,0,.32);rune(0,.32,.1,.19);rune(-.1,.19,0,.08);rune(0,.08,.1,.19);
+ start("dust");
+ quad([0,.058,0],[.012,0,0],[0,-.058,0],[-.012,0,0],0xffdea6,9);
+ quad([0,.009,0],[.038,0,0],[0,-.009,0],[-.038,0,0],0xffdea6,9);
  start("seal");cone(0,0,0,.31,.25,.125,22,0x9b2b35);
  start("moon");for(let j=0;j<48;j++){
  const p=k=>[Math.cos(k*pi/24),Math.sin(k*pi/24),0];
