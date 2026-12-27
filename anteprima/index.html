@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cena con delitto · Anteprima</title>
+<title>Cena con delitto · Teatro di carta</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="App per giocare una cena con delitto tra amici, senza master: venticinque storie di epoche e generi diversi, ognuna con un'introduzione animata, comprese le storie Arcane in cui ogni personaggio ha un potere da usare a tavola. Si sceglie una storia dal catalogo, si indicano i giocatori e l'app distribuisce buste segrete e fa da narratore portata per portata, con cinematiche animate, indizi sigillati, voto segreto e busta finale. La home è un viaggio dentro un libro magico, in blu notte e oro, che si apre e attraversa cinque mondi narrativi. Un murder mystery party da tavola.">
 <meta name="description" content="Venticinque storie per una cena con delitto tra amici, da 8 a 40 persone. Senza master: gioca anche chi prepara.">
@@ -1446,7 +1446,61 @@ body.rmode .lamplight{animation:none}
 @media(max-width:760px){.mb{height:695svh}}
 body.rmode .mb{height:auto}
 @media(prefers-reduced-motion:reduce){.mb{height:auto}}
-</style><style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,[role=button]{touch-action:manipulation}.bk-cover,.book,.bkw{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}.turns,.mskip{bottom:calc(16px + env(safe-area-inset-bottom,0px))}#hold{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}@media(pointer:coarse){input:not([type=range]),select,textarea{font-size:16px!important}.ov,.setd,.menu{overscroll-behavior:contain}.ov{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}@supports not (height:100svh){.mb{height:750vh}.mstage{height:100vh}.mtitle{top:50%}@media(max-width:760px){.mtitle{top:78px}.mtitle h1{font-size:54px}}@media(prefers-reduced-motion:reduce){.mb{height:auto}}}</style></head>
+</style><style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,[role=button]{touch-action:manipulation}.bk-cover,.book,.bkw{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}.turns,.mskip{bottom:calc(16px + env(safe-area-inset-bottom,0px))}#hold{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}@media(pointer:coarse){input:not([type=range]),select,textarea{font-size:16px!important}.ov,.setd,.menu{overscroll-behavior:contain}.ov{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}@supports not (height:100svh){.mb{height:750vh}.mstage{height:100vh}.mtitle{top:50%}@media(max-width:760px){.mtitle{top:78px}.mtitle h1{font-size:54px}}@media(prefers-reduced-motion:reduce){.mb{height:auto}}}</style><style>body.home .top{background:#0b1c22ed;border-color:#dbb47c38}
+.theatre{height:365vh;height:365svh;margin-top:-69px;position:relative}
+.paperScene{--sky:#183f48;position:sticky;top:0;isolation:isolate;height:100vh;height:100svh;min-height:582px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:center;text-align:center;padding:clamp(83px,11vh,140px) 0 4vh;background:radial-gradient(ellipse at 50% 50%,transparent 15%,#07111d66 52%,#060f18 93%),linear-gradient(transparent 62%,#09111d 98%),var(--sky);overflow:hidden;transition:background-color .7s ease}
+.paperStars{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.paperStars i{position:absolute;font:18px Georgia;color:#ffdd96;animation:glint 4s ease-in-out infinite alternate}
+@keyframes glint{0%{opacity:.13}100%{opacity:.76}}
+.paperHeading span,.exitPaper{color:#f5ca87;font:600 11px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.21em}
+.paperHeading h1{font:400 min(8vw,11svh)/1.02 Georgia,serif;letter-spacing:-.06em;color:#ffebc5;margin:.09em 0 0}.paperHeading i{font-size:.77em;color:#e5ae77}
+.paperBody{height:100%;position:relative;display:grid;place-items:center;min-height:0;isolation:isolate}
+.pressBook{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;perspective:1200px;touch-action:pan-y pinch-zoom}
+.pressBook svg,.pressBook span{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pressBook .spread{filter:drop-shadow(0 13px 15px #030b15b0)}
+.pressBook #folds{transform-style:preserve-3d;transition:transform .65s ease}
+@media(hover:hover){.pressBook:hover #folds{transform:translateY(-4px)}}
+.cutout>g{transform-box:fill-box;transform-origin:50% 100%;animation:unfold .8s cubic-bezier(.16,.84,.21,1.1) both}
+.cutout .mansion{animation-delay:.1s}.cutout .treeline{animation-delay:.2s}
+@keyframes unfold{from{transform:perspective(680px) rotateX(-88deg);opacity:.2}to{transform:perspective(680px) rotateX(0);opacity:1}}
+.turnLeaf,.pageTabs button,.exitPaper{background:none;border:0;cursor:pointer}
+.turnLeaf{position:absolute;top:53%;transform:translateY(-50%);width:54px;height:54px;border:1px solid #e8c99866;border-radius:50%;font:26px Georgia;color:#fce0ac;transition:background .3s,color .3s}
+.prevLeaf{left:10%}.nextLeaf{right:10%}.turnLeaf:hover,.readCases:hover{color:#151c27;background:#ffdea6}
+.paperFoot{position:relative}.pageTabs,.choices{display:flex;align-items:center;justify-content:center;gap:12px}
+.pageTabs{gap:4px}.pageTabs button{width:42px;height:38px;position:relative;color:#c1bba8;font:15px Georgia}
+.pageTabs button[aria-pressed=true]{color:#ffdc99;background:#ffffff0b;box-shadow:inset 0 -2px #dfa866}
+.pageTabs:before,.pageTabs:after{content:"";width:56px;height:1px;background:#d9b67777}
+.paperFoot h2{margin:8px 0 4px;color:#ffebc5;font:400 clamp(28px,4.7svh,54px)/1.1 Georgia;letter-spacing:-.035em}
+.paperFoot p{margin:0 auto 18px;font-size:16px;line-height:1.45;color:#d4d7cf}
+.readCases,.choices a{min-height:46px;padding:12px 22px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:600 15px var(--sans);border-radius:5px}
+.readCases{background:#ecc07c;color:#18212b;border:0;cursor:pointer}.choices a{color:#f7d8a4;border:1px solid #e9c88d77}
+.exitPaper{position:absolute;right:3%;bottom:4%;font-size:10px;padding:12px}
+.chapterList a{display:grid;text-decoration:none;gap:2px;text-align:left;border-bottom:1px solid #ecd1a340;padding:13px 8px}.chapterList a:hover{background:#f2d18a11}.chapterList strong{font:24px Georgia;color:#f8d59b}.chapterList small{color:#c1c6d3}.chapterList button{margin-top:20px}
+@media(max-width:850px){.turnLeaf{width:42px;height:42px;background:#0e202fe6}.prevLeaf{left:3%}.nextLeaf{right:3%}.exitPaper{bottom:0;right:50%;transform:translateX(50%)}.paperScene{padding-bottom:48px}}
+@media(max-width:620px){
+.paperScene{padding-top:calc(68px + 3svh);grid-template-rows:auto minmax(0,1fr) auto}
+.paperHeading h1{font-size:clamp(46px,13.4vw,70px);max-width:7em;margin:12px auto 0;line-height:.95;text-wrap:balance}
+.paperHeading span{font-size:9px;letter-spacing:.13em}
+.pressBook{width:112%;left:-6%}.turnLeaf{top:auto;bottom:-41px;transform:none;width:40px;height:40px;z-index:5}
+.pageTabs:before,.pageTabs:after{display:none}.pageTabs button{width:34px}.paperFoot p{max-width:85%;font-size:15px;min-height:2.9em;margin-bottom:12px}.paperFoot h2{margin-top:18px}
+.choices{gap:8px}.choices a,.readCases{font-size:14px;padding:10px 13px}.paperFoot{pointer-events:none}.paperFoot button,.paperFoot a{pointer-events:auto}
+}
+@media(max-height:700px){.paperScene{padding-top:76px}.paperHeading h1{font-size:clamp(30px,7svh,48px);max-width:none}.paperFoot p{display:none}.choices{margin-top:12px}.paperFoot h2{font-size:26px}.paperHeading span{display:none}}
+@media(max-height:580px){.theatre{height:auto}.paperScene{position:relative;height:625px}}
+body.rmode .theatre{height:auto}
+@media(prefers-reduced-motion:reduce){.theatre{height:auto}.cutout>g,.paperStars i{animation:none}}
+body[data-view=storie] .phead{border-left:3px solid #e5b775;padding-left:22px}
+body:not(.home){--tile:#10232b;--bg:#08171f;--tile2:#17303a;--line:#314149;--line2:#536064;--r:6px}
+.case .ctit,.phead h1,.shead h2{font-weight:400;letter-spacing:-.035em}
+
+.paperStars{mask-image:linear-gradient(transparent 8%,black 29%,black 63%,transparent 80%)}
+.mansion rect[fill="#ffdc8a"]:nth-child(2){animation:lamps 5s ease-in-out infinite alternate}
+.mansion g:nth-child(odd) rect[fill="#ffdc8a"]{animation-delay:-3.2s}
+@keyframes lamps{0%,34%{opacity:.99}41%,44%{opacity:.62}60%,100%{opacity:1}}
+@media(max-width:620px) and (min-height:701px){.pressBook{width:106%;left:-3%}.paperHeading h1{max-width:5.6em;font-size:min(16vw,8svh)}}
+.paperScene .turnLeaf:focus-visible,.paperScene button:focus-visible{outline:2px solid #fff3bd;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.mansion rect{animation:none!important}}
+body.rmode .mansion rect{animation:none!important}</style></head>
 <body class="home">
 <canvas id="fx" aria-hidden="true"></canvas>
 <header class="top">
@@ -2166,32 +2220,119 @@ const MCAPS = [[.042, .108, "bot", "Aprite piano", "Le parole non restano sulla 
 const GND = ["#2c0a22", "#0b3a42", "#10141f", "#dbe8f5", "#241058", "#3c0b17"];
 const ODD = ["Una sola finestra brucia di rosso.", "Una maschera galleggia, e nessuno la cerca.", "La cornetta dondola ancora.", "Le impronte entrano. Nessuna esce.", "L'ingresso è aperto. Vi stavano aspettando."];
 
+/* Teatro di carta: cinque quinte scolpite, un dorso e due pagine. */
+const setsPaper=[
+ ["La dimora","La luce è accesa. Il padrone di casa è scomparso.","#183f48","#487879","#bd5644","#edab72"],
+ ["La città","Dietro ogni finestra, qualcuno ha visto qualcosa.","#223250","#6987ab","#ba6648","#deb580"],
+ ["La notte","La musica copre il rumore di un bicchiere infranto.","#351e44","#916391","#bd4164","#e6907e"],
+ ["L’ultimo rifugio","La neve ha cancellato tutte le impronte.","#122f45","#77a1b7","#9c443e","#cce7eb"],
+ ["L’incantesimo","Alla tavola degli immortali, un posto è vuoto.","#2c214c","#825b9d","#58499c","#e3b478"]
+];
+function paperStage(i){
+ const [, ,sky,hill,red,wall]=setsPaper[i], dark="#101e2c", lit="#ffdc8a", rand=rng(141+i);
+ const times=(n,f)=>Array.from({length:n},(_,k)=>f(k)).join("");
+ const path=(d,c,other="")=>'<path d="'+d+'" fill="'+c+'" '+other+'/>';
+ const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+ const group=(x,y,s,body)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+body+'</g>';
+ const pine=(x,y,s,c)=>group(x,y,s,path("M-3 0V-22L-29-18-14-46-24-43-10-73-17-69 0-127 17-69 10-73 24-43 14-46 29-18 3-22V0Z",c)+path("M0-127 17-69 10-73 24-43 14-46 29-18 3-22V0H0Z","#09142455"));
+ const house=(x,y,w,h,roof,paint,cols,rows,point=false)=>{
+ let a=rect(0,0,w,h,paint)+rect(w*.68,0,w*.32,h,"#21173340")+rect(-2,-4,w+4,7,dark);
+ a+=path('M-7 -4L'+(w*.5)+' '+(-roof)+' '+(w+7)+' -4Z',point?red:dark)+path('M'+(w*.5)+' '+(-roof)+' '+(w+7)+' -4H'+w*.66+'Z',"#0003");
+ if(point)a+=rect(w/2-1,-roof-21,2,23,dark)+path('M'+(w/2)+' '+(-roof-21)+'q15 5 30 0l-7 7 7 6q-15 5-30 0Z',red);
+ a+=times(rows,k=>times(cols,j=>{
+ const left=(j+.5)*w/cols-5,top=(k+.5)*h/rows-11;
+ return group(left,top,1,rect(-2,-2,14,24,dark)+rect(0,0,10,20,rand()>.35?lit:"#384956")+rect(4,0,1.8,20,dark)+rect(0,7,10,2,dark));
+ }));
+ return group(x,y-h,1,a);
+ };
+ const moon='<circle cx="535" cy="155" r="118" fill="#ffdb99" opacity=".09"/><circle cx="535" cy="155" r="99" fill="#ffe1a3"/><circle cx="535" cy="155" r="92" fill="#ffdb91"/>';
+ let backdrop=moon+times(7,k=>path('M'+(163+k*65)+' '+(110+rand()*65)+'q6 -6 12 1q7 -10 15 -7q-9 2-14 12Z',dark));
+ backdrop+=path("M109 333L209 233 247 249 335 169 400 226 454 190 535 251 627 169 687 224 737 193 873 333Z",hill);
+ if(i===3)backdrop+=path("M266 232L335 169 400 226 336 205 309 225 316 200ZM529 246L627 169 688 225 631 201 600 228 595 212Z",wall);
+ backdrop+=path("M121 339 Q240 213 395 285 T848 335L848 369H121Z",sky);
+ let mid="";
+ if(i===0){
+ mid=house(324,356,312,115,60,wall,10,2)+house(370,276,54,104,75,red,2,2,true)+house(548,272,58,98,68,red,2,2,true)+house(433,335,94,152,69,wall,3,3)+house(296,357,72,133,66,wall,2,3)+house(592,357,72,133,66,wall,2,3);
+ mid+=path("M411 356V244L480 177 549 244V356Z",red)+path("M398 246L480 165 562 246 552 252 480 185 408 252Z",dark)+'<circle cx="480" cy="231" r="21" fill="'+dark+'"/><circle cx="480" cy="231" r="16" fill="'+lit+'"/>'+path("M479 218H481V231L491 236 489 238 479 232Z",dark)+path("M453 356V302A27 27 0 0 1 507 302V356Z",dark)+path("M462 356V302A18 18 0 0 1 498 302V356Z",lit)+rect(479,287,2,70,dark);
+ }else if(i===1){
+ mid=times(9,k=>house(165+k*72,350,73,65+rand()*92,22,k%2?wall:red,3,2))+house(405,297,58,171,66,wall,2,4,true)+path("M270 370V337Q480 218 690 337V370H620Q480 265 340 370Z",dark);
+ }else if(i===2){
+ mid=times(12,k=>house(174+k*50,350,51,60+rand()*183,4,k%2?sky:hill,2,5))+house(328,357,305,116,8,red,9,2)+rect(352,223,256,66,dark)+'<text x="480" y="270" text-anchor="middle" fill="'+lit+'" font-size="44" letter-spacing="9">NOIR</text>';
+ }else if(i===3){
+ mid=house(338,356,285,104,91,red,7,2)+rect(559,142,24,94,dark)+path("M310 254L480 131 650 254 618 250 480 159 343 250Z",wall)+house(414,358,132,95,58,"#bc7848",3,1);
+ }else{
+ mid=times(7,k=>house(254+k*64,352,62,70+Math.sin(k*Math.PI/6)*139+rand()*55,67+rand()*44,k%2?hill:wall,2,3,true))+'<circle cx="304" cy="103" r="30" fill="#ddb9eb"/><circle cx="693" cy="145" r="20" fill="#fff3ca"/>';
+ }
+ const trees=times(14,k=>pine(k<7?132+k*37:832-(k-7)*37,357+rand()*19,.5+rand()*.95,k%2?sky:dark));
+ const foot=path("M106 365Q227 322 459 355L480 371 505 355Q687 323 851 366L875 399Q635 374 480 409Q277 369 90 399Z",dark)+path("M458 354H503L555 393 480 409 406 393Z",red)+times(5,k=>rect(455-k*8,360+k*7,50+k*16,2,"#f8c779"));
+ return '<svg class="cutout" viewBox="0 0 960 490" aria-hidden="true"><g class="backdrop">'+backdrop+'</g><g class="mansion">'+mid+'</g><g class="treeline">'+trees+foot+'</g></svg>';
+}
+function paperBase(){
+ const leaf='<path d="M480 331Q323 269 142 300L47 434Q253 399 480 466Z" fill="#813734" stroke="#351f29" stroke-width="6"/><path d="M480 310Q316 244 150 287L65 424Q260 394 480 457Z" fill="#c69461" stroke="#efcb86" stroke-width="3"/>'+Array.from({length:5},(_,k)=>'<path d="M480 '+(455-k*4)+'Q260 '+(393-k*5)+' '+(70+k*5)+' '+(420-k*5)+'L154 282Q310 243 480 308Z" fill="#f3d9a1" stroke="#ac8050" stroke-width="1.5"/>').join("")+'<path d="M480 309Q307 236 150 280L90 397Q257 365 480 437Z" fill="#fae8bc"/><path d="M480 309L480 438 391 403Z" fill="#bc8b5444"/>';
+ return '<svg class="spread" viewBox="0 0 960 490" aria-hidden="true">'+leaf+'<g transform="translate(960 0) scale(-1 1)">'+leaf+'</g><path fill="#8d352d" d="M480 438L528 426 632 467 594 466 584 485Z"/></svg>';
+}
+let chapter=0, bookWatch=null;
+function paperHome(){
+ const rnd=rng(113);
+ const sparks=Array.from({length:76},(_,j)=>'<i style="left:'+rnd()*100+'%;top:'+rnd()*95+'%;animation-delay:-'+rnd()*6+'s">'+(j%8?"·":"✦")+'</i>').join("");
+ return `<section class="theatre" id="teatro"><div class="paperScene">
+ <div class="paperStars" aria-hidden="true">${sparks}</div>
+ <div class="paperHeading"><span>25 misteri &nbsp; ✦ &nbsp; 8–40 giocatori &nbsp; ✦ &nbsp; Senza master</span>
+ <h1>Cena <i>con</i> delitto</h1></div>
+ <div class="paperBody"><button class="pressBook" data-paper="open" aria-label="Esplora le storie del capitolo">${paperBase()}<span id="folds"></span></button>
+ <button class="turnLeaf prevLeaf" data-paper="prev" aria-label="Capitolo precedente">←</button><button class="turnLeaf nextLeaf" data-paper="next" aria-label="Capitolo successivo">→</button></div>
+ <div class="paperFoot"><nav class="pageTabs" aria-label="Scegli il capitolo">${setsPaper.map((x,j)=>'<button data-paper="'+j+'" aria-label="'+x[0]+'">'+["I","II","III","IV","V"][j]+'</button>').join("")}</nav>
+ <div aria-live="polite"><h2 id="paperName"></h2><p id="paperLine"></p></div>
+ <div class="choices"><button data-paper="open" class="readCases"></button><a href="${started()?"#serata":"#storie"}">${started()?"Riprendi la serata":"Tutte le storie"} ↗</a></div>
+ </div><button class="exitPaper" data-a="goto" data-t="porte">Vai all’indice ↓</button></div></section>`;
+}
+function bookInit(){
+ bookWatch?.abort();bookWatch=null;
+ const root=document.getElementById("teatro");if(!root)return;
+ bookWatch=new AbortController();const {signal}=bookWatch,stage=root.firstElementChild,folds=root.querySelector("#folds");
+ let current=-1,x0,y0,swiped=-1000;
+ const paint=index=>{
+   if(current===index)return;
+   const reverse=index<current;current=chapter=index;
+   const [title,line,tone]=setsPaper[index];
+   stage.style.setProperty("--sky",tone);
+   folds.innerHTML=paperStage(index);
+   folds.classList.toggle("reverse",reverse);
+   root.querySelector("#paperName").textContent=title;
+   root.querySelector("#paperLine").textContent=line;
+   root.querySelector(".readCases").textContent="Scopri le "+REALMS[index].list.length+" storie";
+   root.querySelectorAll(".pageTabs button").forEach((el,k)=>el.setAttribute("aria-pressed",k===index));
+   if(!RM()&&index!==0)auSfx("page",{v:.36});
+ };
+ const span=()=>Math.max(0,root.offsetHeight-stage.offsetHeight);
+ const track=()=>{if(span()>1&&!RM())paint(Math.round(clamp(-root.getBoundingClientRect().top/span())*4))};
+ function move(k){
+   k=(k+5)%5;
+   paint(k);
+   if(span()>1&&!RM())window.scrollTo({top:root.getBoundingClientRect().top+scrollY+span()*k/4,behavior:"instant"});
+ }
+ root.addEventListener("click",ev=>{
+  const button=ev.target.closest("[data-paper]");if(!button||performance.now()-swiped<300)return;
+  const val=button.dataset.paper;
+  if(val==="open"){
+    const realm=REALMS[chapter];
+    showOv('<div class="dlg tile chapterList"><p class="kick">Capitolo '+["I","II","III","IV","V"][chapter]+'</p><h2>'+esc(realm.n)+'</h2>'+realm.list.map(c=>'<a href="#storia-'+c.id+'"><strong>'+esc(c.title)+'</strong><small>'+esc(c.era)+' · da '+c.min+' persone</small></a>').join("")+'<button class="btn" data-a="close">Chiudi</button></div>');
+  }else move(val==="next"?chapter+1:val==="prev"?chapter-1:+val);
+ });
+ stage.addEventListener("touchstart",ev=>{x0=ev.touches[0].clientX;y0=ev.touches[0].clientY},{passive:true});
+ stage.addEventListener("touchend",ev=>{const t=ev.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-y0)*1.5){swiped=performance.now();move(chapter+(dx<0?1:-1))}},{passive:true});
+ window.addEventListener("keydown",ev=>{
+  if(!ov.hidden||menu.classList.contains("open")||!document.getElementById("setp").hidden||stage.getBoundingClientRect().bottom<innerHeight/2||ev.altKey||ev.metaKey||ev.ctrlKey)return;
+  if(ev.key==="ArrowRight"||ev.key==="ArrowLeft"){ev.preventDefault();move(chapter+(ev.key==="ArrowRight"?1:-1))}
+ },{signal});
+ window.addEventListener("scroll",track,{passive:true,signal});
+ window.addEventListener("resize",track,{signal});
+ paint(0);track();
+}
 function vHome() {
   const N = CASI.length, arcs = SORTED.filter(isArc), nc = N - arcs.length;
-  const caps = MCAPS.map(c => `<div class="mcap ${c[2]}" data-a0="${c[0]}" data-a1="${c[1]}"><p class="mk">${c[3]}</p><p class="mt">${c[4]}</p></div>`).join("")
-    + REALMS.map((r, i) => `<div class="mcap tl w-${r.k}" data-a0="${(WIN[i][0] + (i ? .006 : .012)).toFixed(3)}" data-a1="${lerp(WIN[i][0], WIN[i][1], .62).toFixed(3)}"><h2 class="mh">${esc(r.n)}</h2><p class="mt2">${ODD[i]}</p><div class="mchips">${r.list.map(c => `<a href="#storia-${c.id}">${esc(c.title)}</a>`).join("")}</div></div>`).join("")
-    + `<div class="mcap bot tav" data-a0=".921" data-a1=".947"><p class="mt">Un posto è vuoto. Sulla busta c'è il vostro nome.</p></div>`;
   const sample = (CASI.find(c => c.id === "olimpo") || arcs[0] || {}).chars, sp = sample && sample.find(x => x.pow && x.pow.t === "vision");
-  return `<section class="mb" id="mb"><div class="mstage"><div class="lamplight" aria-hidden="true"></div>
-    <canvas class="mdust" id="mdB" aria-hidden="true"></canvas><div class="mglow" id="mglow" aria-hidden="true"></div>
-    <div class="worlds" aria-hidden="true">${WKEY.map((k, i) => { const L = SCN6[k]("w" + i), pl = l => `<div class="pl" data-d="${l[0]}"><svg class="wsv" viewBox="-300 -200 2200 1300">${l[1]}</svg></div>`; return `<div class="wb" data-i="${i}" style="z-index:${i};display:none;background:linear-gradient(${PAL[k].top} 50%,${GND[i]} 50%)">${L.filter(l => l[0] <= 1).map(pl).join("")}</div><div class="wfr" data-i="${i}" style="z-index:${20 - i};display:none">${L.filter(l => l[0] > 1).map(pl).join("")}</div>`; }).join("")}</div>
-    <div class="mgrain" aria-hidden="true"></div><div class="mdark" id="mdark" aria-hidden="true"></div>
-    <div class="env6" id="env6" aria-hidden="true"><i class="e-bk"></i><i class="e-fr"></i><i class="e-fl" id="eflap"><b></b><b></b></i><span class="e-wx" id="ewax"><svg viewBox="0 0 80 80"><path d="M40 3C54 1 60 10 68 17S79 32 77 43 70 60 62 67 49 78 38 77 20 73 13 65 2 50 3 39 9 20 17 13 29 4 40 3Z" fill="#a3142a"/><path d="M40 3C54 1 60 10 68 17S79 32 77 43 70 60 62 67c8-14 10-30 2-42S50 8 40 3Z" fill="#d43a4e" opacity=".7"/><circle cx="40" cy="40" r="24" fill="#8a0f22"/><path d="M42 23a17 17 0 1 0 11 29 14 14 0 1 1-11-29Z" fill="#f0b9a8"/></svg></span></div>
-    <div class="bkw" id="bkw" aria-hidden="true"><div class="book" id="book"><div class="bk-back"></div><div class="bk-edge er"></div><div class="bk-edge eb"></div><div class="bk-edge et"></div>
-      <div class="bk-page"><p class="ptext"><span class="dc">C</span>${pageText().replace(/^<span class="wdn fd">Chi/, '<span class="wdn fd">hi')}</p></div><div class="bk-gut"></div>
-      ${POPS.map((q, i) => `<div class="pop" data-i="${i}" style="--y:${q[0]};--h:${q[1]}">${q[2]}</div>`).join("")}
-      <div class="bk-cover" id="cover"><div class="cf">${COVER}</div><div class="ci">${endpaper()}</div></div></div></div>
-    <canvas class="mdust" id="mdF" aria-hidden="true"></canvas>
-    <div class="pgs" id="pgs">${REALMS.map((r, i) => `<button class="pgc" data-a="goto" data-t="porta-${r.k}" data-j="${i}"><span class="pwin">${SCN(r.k)}</span><span class="pn2">${esc(r.n)}</span></button>`).join("")}</div>
-    <div class="mtitle" id="mtitle"><div class="folio">Gioco investigativo da tavola</div><h1>Cena <i>con</i><br>delitto</h1><p>Un invito, un segreto per ogni ospite.<br>Tra voi si nasconde l’assassino.</p>
-    <div class="metrics">${N} storie <b>✦</b> 8–40 persone <b>✦</b> Senza master</div>
-    <div class="row"><a class="btn main" href="${started()?"#serata":"#storie"}">${started()?"Riprendi la serata":"Scegli una storia"} <span class="ar">→</span></a>${started()?'<a class="btn" href="#storie">Le storie</a>':'<button class="btn" data-a="mbgo" data-p=".157">Apri il libro</button>'}</div>
-    <p class="hint2"><i></i>Scorri per sfogliare il libro</p></div>
-    <div class="mcaps" id="mcaps">${caps}</div>
-    <div class="fin6" id="fin6"><div><h2>Siete invitati</h2><p>Cinque mondi, una sola tavola. Scegliete dove sarà servita la cena.</p></div><div class="row"><button class="btn main" data-a="goto" data-t="porte">Entra in un mondo <span class="ar">↓</span></button><a class="btn" href="#storie">Tutte le storie</a></div></div>
-    <nav class="rail" aria-label="Capitoli del libro">${CH.map((c, i) => `<button data-a="mbgo" data-p="${c[1] + .01}" data-c="${i}" aria-label="${c[0]}"><i></i><span>${c[0]}</span></button>`).join("")}</nav>
-    <div class="turns" hidden><button data-a="turn" data-dir="-1" aria-label="Pagina precedente">←</button><span></span><button data-a="turn" data-dir="1" aria-label="Pagina successiva">→</button></div>
-    <button class="mskip" id="mskip" data-a="goto" data-t="porte">Salta il viaggio <span aria-hidden="true">↓</span></button></div></section>
+  return `${paperHome()}
   <section class="band porte" id="porte"><div class="wrap"><div class="hhead"><h2>Le porte del libro</h2><p class="lead">Cinque mondi, ${N} storie. Ognuna si gioca una sola volta con lo stesso gruppo: scegliete quella che vi somiglia e aprite la sua scheda.</p></div>
     <div class="pgrid">${REALMS.map((r, i) => `<article class="porta" id="porta-${r.k}"><div class="parch">${SCN(r.k)}</div><div class="pbody"><p class="pk">${r.list.length} storie</p><h3>${esc(r.n)}</h3><p class="pd">${esc(r.d)}</p><ul class="plist">${r.list.map(c => `<li><a href="#storia-${c.id}"><span>${esc(c.title)}</span>${isArc(c) ? `<em class="ab">${SIGIL}Arcano</em>` : ""}<small>${esc(c.era)}</small></a></li>`).join("")}</ul></div></article>`).join("")}
     <article class="porta all"><div class="pbody"><h3>Tutte le storie, una dopo l'altra</h3><p class="pd">Filtrate per epoca, per tipo o per quelle che non avete ancora giocato. Se non sapete decidere, lasciate scegliere al libro.</p><div class="row"><a class="btn main" href="#storie">Sfoglia il catalogo <span class="ar">→</span></a><button class="btn" data-a="lucky">Pesca una storia</button></div></div></article></div></div></section>
@@ -4045,7 +4186,7 @@ function render() {
   topSync();
   const on = document.querySelector(".courses .cs.on"), m = on && on.parentElement;
   if (on && m.scrollWidth > m.clientWidth) m.scrollLeft = on.offsetLeft - (m.clientWidth - on.offsetWidth) / 2;
-  mbInit(); ceInit();
+  mbInit(); bookInit(); ceInit();
   reveal(v, anim);
   bindHold();
   if (freshReveal) { freshReveal = false; setTimeout(fxBurst, 250); }
