@@ -3,7 +3,7 @@ window.Regia=(()=>{
  function ease(a,b,p){const t=clamp((p-a)/(b-a));return t*t*(3-2*t)}
  function camera(p,aspect,t){
   const narrow=aspect<.85, fit=Math.max(1,.96/aspect);
-  const closed=Math.max(12.9,8.84/aspect),spread=Math.max(11.9,13.9/aspect);
+  const closed=Math.max(14.1,9.20/aspect),spread=Math.max(11.9,15.25/aspect);
   const idle=1-ease(0,.085,p),yaw=.18*Math.sin(t*.32)*idle;
   // Ogni nodo definisce posizione, punto di mira e decentramento verticale.
   const path=[
@@ -19,7 +19,7 @@ window.Regia=(()=>{
    [.426,0,.77,.27,0,.62,-1.31,0],
    [.48,.17,1.29,1.8*fit,0,1.06,-.8,0],
    [.54,-1.4*fit,2.15,4.35*fit,0,1,-.28,.03],
-   [.61,spread*.16,spread*.44,spread*.82,0,.82,0,.06],
+   [.61,spread*.16,spread*.49,spread*.91,0,.82,0,.06],
    [.69,0,spread*.27,spread*.815,0,1.03,0,.06],
    [.755,0,spread*.59,spread*.71,0,.82,0,.075],
    [.828,-spread*(narrow?.08:.18),spread*.66,spread*.65,0,.5,0,.075],
@@ -35,9 +35,11 @@ window.Regia=(()=>{
   };
   return {eye:[sample(1),sample(2),sample(3)],aim:[sample(4),sample(5),sample(6)],shift:sample(7)};
  }
- function render(g,p,t,aspect){
+ function render(g,p,t,aspect,x=0,y=0){
   const e=(a,b)=>ease(a,b,p),open=e(.06,.155),book=e(.116,.19),world=e(.181,.28)*(1-e(.59,.66)),inside=e(.295,.386)*(1-e(.485,.61));
   const draw=g.draw,cam=camera(p,aspect,t);
+  const sway=1-.92*inside;
+  cam.eye[0]+=x*sway*.72;cam.eye[1]+=y*sway*.48;
   g.begin(cam,{tick:t,lit:e(.007,.077)*(1-e(.082,.13)),world,fog:inside*.48,arcane:e(.746,.794)*(1-e(.875,.94))});
   draw("back");draw("spine",[0,-.045*open,0],[1-.83*open,1-.6*open,1]);draw("block",[0,0,0],[1,1-book*.49,1]);
   draw("front",[0,.45-.45*open,0],[1,1,1],open*pi,2);

@@ -68,9 +68,7 @@ void main(){
   if(seam<.002)base*=vec3(.73,.58,.41);
  }
  if(K==6.||K==7.){
-   vec2 p=vec2(P.x+P.z,P.y)*vec2(6.,12.);
-   p.x+=mod(floor(p.y),2.)*.5;
-   base*=.94+.1*hash(floor(p))-.12*max(step(.95,fract(p.y)),step(.977,fract(p.x)));
+   base=mix(base,vec3(.18,.16,.29),.23);
  }
  float nd=max(dot(N,L),0.),nv=max(dot(N,V),.01),nh=max(dot(N,H),0.);
  float a=rough*rough,k=(rough+1.)*(rough+1.)/8.;
@@ -87,7 +85,13 @@ void main(){
  if(K==9.)rgb=C*(1.+arcane*.18);
  if(K==11.){float r=length(tex-.5)*2.;if(r>=1.)discard;rgb=mix(C,vec3(.86,.74,.57),smoothstep(.0,1.,r));}
  if(K==10.)rgb=texture(cover,tex).rgb;
- rgb+=.025*(hash(gl_FragCoord.xy)-.5);
+ if(K==6.||K==7.||K==0.){
+   float h=dot(rgb,vec3(.25,.55,.2));
+   vec3 tint=mix(vec3(.063,.099,.19),vec3(.92,.56,.37),smoothstep(.06,.68,h));
+   rgb=mix(rgb,tint,.34);
+   rgb+=vec3(.13,.095,.07)*smoothstep(.76,.97,1.-nv);
+ }
+ rgb+=.035*(hash(gl_FragCoord.xy)-.5);
  if(K==5.&&P.x>0.)rgb*=1.-.42*(1.-smoothstep(0.,2.8,P.x))*lit;
  float haze=fog*smoothstep(1.7,6.,length(eye-P));
  outColor=vec4(mix(rgb,vec3(.18,.22,.33),haze),1.);
