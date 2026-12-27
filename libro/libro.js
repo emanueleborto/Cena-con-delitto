@@ -15,15 +15,56 @@ window.Libro=(()=>{
  ];
  const end='<div class="lbEnd"><a href="#storie">Scegli la tua storia</a><a href="#regole">Scopri come si gioca</a></div>';
  const image=(file)=>new URL(file,base).href;
+ function panorama(){
+  const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+  const pine=(x,y,h)=>`<path transform="translate(${x} ${y}) scale(${h/100})" d="M-1 0v-12Q-10 -19 -6 -49L0 -100Q5 -74 6 -51Q11 -20 1 -12V0Z"/>`;
+  function house(x,y,w,h,tower=false){
+   return `<g transform="translate(${x} ${y})"><path d="M0 10V-${h}h${w}V10M-4 -${h}l${w/2+4} -${tower?50:14} ${w/2+4} ${tower?50:14}Z"/>
+    ${rep(Math.floor(w/11),i=>`<path d="M${6+11*i} -${h-16}v-7a2 2 0 0 1 4 0v7" fill="#ffce87" opacity="${i%3===0?.34:.95}"/>`)}</g>`
+  }
+  return `<div class="notte" aria-hidden="true"><svg viewBox="0 0 600 760" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="sipSky" x2="0" y2="1">
+     <stop stop-color="#172240"/><stop offset=".31" stop-color="#564263"/><stop offset=".57" stop-color="#dc7861"/><stop offset=".69" stop-color="#ffbf79"/><stop offset="1" stop-color="#44263e"/>
+    </linearGradient>
+    <linearGradient id="sipLake" x2="0" y2="1"><stop stop-color="#ea9778"/><stop offset="1" stop-color="#271d37"/></linearGradient>
+    <clipPath id="sipFrame"><path d="M34 728V302a266 266 0 0 1 532 0V728Z"/></clipPath>
+   </defs>
+   <g clip-path="url(#sipFrame)">
+    <path d="M0 0H600V760H0Z" fill="url(#sipSky)"/>
+    ${rep(90,i=>`<circle cx="${(i*337)%581}" cy="${(i*i*17)%380}" r="${i%3*.45+.45}" fill="#fbe7be" opacity="${.22+.14*(i%5)}"/>`)}
+    <circle cx="352" cy="325" r="155" fill="#ffdfaa"/>
+    <g fill="none" stroke="#ffe0a0" opacity=".56"><circle cx="352" cy="325" r="169"/><circle cx="352" cy="325" r="178" stroke-dasharray="1 6" stroke-width="4"/>
+    ${rep(60,i=>`<path transform="rotate(${i*6} 352 325)" d="M352 139v-${i%5?7:35}"/>`)}</g>
+    <g fill="#f9b084" opacity=".65"><path d="M0 324L208 312 123 323 310 330H0ZM600 368L482 354 345 368H600ZM600 300L519 289 444 298Z"/></g>
+    <path fill="#92526a" d="M0 420L99 381 227 440 382 461 532 370 600 402V600H0Z"/>
+    <path fill="#533652" d="M0 458L128 431 238 488 310 510 508 433 600 408V600H0Z"/>
+    <path fill="url(#sipLake)" d="M0 520H600V760H0Z"/>
+    ${rep(52,i=>`<path d="M${40+(i*61)%520} ${524+i*3}h${i%6*7+6}" stroke="#ffdaad" stroke-width="1.7" opacity=".38"/>`)}
+    <g fill="#31233e">${house(78,515,60,55)}${house(121,513,31,104,true)}${house(147,520,45,38)}${house(445,515,75,60)}${house(462,483,25,84,true)}${house(413,520,36,39)}
+    <path d="M0 491Q131 487 245 534H0ZM600 457Q500 498 380 531L600 542Z"/></g>
+    <g fill="#1e1932">${pine(49,569,250)}${pine(85,560,158)}${pine(551,556,282)}${pine(520,556,147)}
+    <path d="M0 515Q59 499 188 575L0 610M600 516Q533 513 423 568L600 589Z"/></g>
+    <g fill="#0c1020"><path d="M0 534Q160 610 344 695Q475 620 600 542V780H0Z"/>
+     ${rep(12,i=>pine(i<6?44+i*26:556-(i-6)*26,625+i%6*13,206-(i%6)*24+(i%3)*22))}
+     <g class="stormo">${[[119,270,1],[147,243,.66],[98,227,.52],[474,210,.67]].map(([x,y,d])=>`<path transform="translate(${x} ${y}) scale(${d})" d="M-22 -8Q-4 -6 0 0Q7 -10 23 -10Q9 -6 0 6Z"/>`).join("")}</g>
+    </g>
+   </g>
+   <g fill="none" stroke="#d7ae75"><path d="M24 730V302a276 276 0 0 1 552 0V730Z"/><path opacity=".52" d="M12 741V302a288 288 0 0 1 576 0V741Z"/></g>
+   <g fill="#efcb90"><path d="M300 0l6 19 14 2-14 3-6 22-6-22-14-3 14-2Z"/>
+    ${[18,582].map(x=>`<path transform="translate(${x} 413)" d="M0 -46L4 -6 16 0 4 5 0 46 -4 5 -16 0 -4 -6Z"/>`).join("")}</g>
+  </svg></div>`
+ }
  function html(){
   return `<section class="lb" aria-label="Il libro delle storie">
    <div class="lbScene">
-    <div class="lbAir" aria-hidden="true"></div>
+    ${panorama()}<div class="lbAir" aria-hidden="true"></div>
     <div class="orbita" aria-hidden="true"><i>✦</i><i>✧</i></div>
     <canvas aria-hidden="true"></canvas>
     <div class="lbStatic"><img src="${image('cuoio.webp')}" alt="Il libro dei misteri, rilegato in pelle con una chiave dorata"></div>
-    <div class="lbHead"><span>Il libro delle storie</span><h1>Cena con delitto</h1><p>Ogni storia nasconde un segreto.</p></div>
-    <div class="lbStart"><button data-lb="1"><span aria-hidden="true">↓</span> Scorri per aprire</button><a href="#storie">Vai al catalogo ↗</a></div>
+    <div class="lbHead"><span>Il libro delle storie</span><h1>Cena <em>con</em> <br>Delitto</h1><p>Ogni storia nasconde un segreto.</p></div>
+    <div class="lbStart"><a href="#storie">Scegli la tua storia ↗</a><button data-lb="1"><span aria-hidden="true">↓</span> Scorri per aprire</button></div>
+    <button class="toccaLibro" data-lb="1" aria-label="Apri il libro"></button>
     <div class="lbCaption" hidden><span></span><h2></h2><p></p></div>
     <div class="lbFinal" hidden>${end}</div>
     <label class="sfoglia"><input type="range" min="0" max="1000" value="0" aria-label="Sfoglia il libro"></label>
@@ -46,7 +87,7 @@ window.Libro=(()=>{
   const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0};
   dispose=()=>{stop();abort.abort();g?.dispose();g=null};
   function simple(){
-    stop();live=false;root.classList.remove("enhanced","running","ending");q(".lbHead").hidden=false;
+    stop();stage.style.removeProperty("--intro");live=false;root.classList.remove("enhanced","running","ending");q(".lbHead").hidden=false;
     q(".lbStart").hidden=true;cap.hidden=true;q(".lbFinal").hidden=true;q(".varco").hidden=true;g?.dispose();g=null;
   }
   media.addEventListener("change",()=>{simple();mount(opt)},{signal});
@@ -67,7 +108,7 @@ window.Libro=(()=>{
   function show(k){
     if(previous===k)return;
     const [,chapter,title,line]=episodes[k];
-    const wasStart=q(".lbStart").contains(document.activeElement);
+    const wasStart=q(".lbStart").contains(document.activeElement)||document.activeElement===q(".toccaLibro");
     const wasNav=q(".lbNav").contains(document.activeElement);
     previous=k;
     q(".lbHead").hidden=k!==0;q(".lbStart").hidden=k!==0;
@@ -108,6 +149,8 @@ window.Libro=(()=>{
     x+=(tx-x)*f;y+=(ty-y)*f;
     range.value=Math.round(goal*1000);
     range.setAttribute("aria-valuetext",episodes[k][2]);
+    const intro=String(1-Regia.ease(0,.049,progress));
+    if(stage.style.getPropertyValue("--intro")!==intro)stage.style.setProperty("--intro",intro);
     stage.style.setProperty("--turn",progress*420+"deg");
     Regia.render(g,progress,clock,canvas.width/canvas.height,x,y);
     

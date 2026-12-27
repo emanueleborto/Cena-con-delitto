@@ -1,3 +1,13 @@
+# Notturno · homepage
+
+Base 4c4b380. Il prologo riprende la cornice delle introduzioni con un paesaggio SVG originale. Il libro WebGL si sposta verso il centro durante lo scorrimento. Si apre anche con click, tocco o tastiera. Il collegamento alle storie resta disponibile con movimento ridotto. Stessa regia sui due ingressi. Nessuna nuova dipendenza. Aggiornata la versione della cache.
+
+[Desktop](docs/home-notturno.jpg) · [Telefono](docs/home-verticale.jpg)
+
+Controlli locali in Chrome Windows con risorse esterne disattivate. Schermate a 1440 × 900, 768 × 1024, 390 × 844, 375 × 740 e 844 × 390 senza eccedenze orizzontali. Apertura, ritorno con freccia, accesso ai 25 casi, avvio dell’anteprima e lettura statica. Safari reale, Android fisico e resa dei font remoti ancora da verificare.
+
+---
+
 # Teatro inciso · revisione successiva al merge della PR 6
 
 Base verificata bec2136. Branch feature/teatro-inciso. Le note dopo il separatore documentano la precedente versione del libro.

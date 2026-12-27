@@ -1,5 +1,5 @@
 /* Uso senza connessione: prima si prova la rete, così il sito resta sempre aggiornato; se manca o è lenta si usa l'ultima copia salvata. */
-const CACHE = "cena-incisioni-v2";
+const CACHE = "cena-notturno-v3";
 const FILES = ["libro/geometrie.js","libro/regia.js","libro/luce.js","libro/libro.js","libro/libro.css","libro/partitura.js","libro/cuoio.webp","libro/edizioni.webp","libro/ritratti.webp", "./", "storie.js", "qr.js", "manifest.webmanifest", "icona.png", "icona-512.png"];
 const FONTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
