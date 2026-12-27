@@ -1,3 +1,29 @@
+# Il viaggio del libro · PR 8
+
+[Dodici fotogrammi desktop](docs/viaggio-notturno.jpg) · [Nove fotogrammi verticali](docs/viaggio-verticale.jpg)
+
+Il prologo con dorso a nervi e medaglione apre una sequenza continua. Il primo foglio si solleva dopo la copertina, il cielo cambia colore e il castello nasce sul libro. La camera attraversa l’arco e si avvicina al portone. I battenti ruotano sugli stipiti. Il fulmine accompagna la transizione verso l’Olimpo, poi il colonnato si ripiega e appaiono le torri di Valdombra.
+
+I ritratti si selezionano anche toccando il disegno. Nome, ruolo pubblico e collegamento corrispondono ai dati del caso. Arcana rientra nelle pagine e il foglio successivo porta alle tre copertine interattive. I comandi per accedere alle 25 storie e alle regole restano disponibili. Il cursore e le frecce funzionano nei due versi. Su desktop un indice laterale permette i salti diretti.
+
+## Verifiche
+
+Chrome Windows automatizzato, font remoti disabilitati. Controllo visivo a 1200 × 800 e 390 × 844, prova di rotazione a 844 × 390. Verificati apertura, salto ad Arcana, freccia indietro, cambi rapidi sul cursore, ritorno al prologo, selezione dei tre nomi e tocco sul ritratto di Van Hellen. La rotazione conserva la selezione di Persefone e il link apre Olimpo. La copertina centrale apre Villa Ardenza. Provati lettura a movimento ridotto, accesso al catalogo e avvio della pagina anteprima.
+
+Nuovi disegni e geometrie generati in codice. Nessuna dipendenza aggiunta. Cache aggiornata. Test sui dispositivi fisici e misure dei tempi GPU ancora da eseguire.
+
+---
+
+# Notturno · homepage
+
+Base 4c4b380. Il prologo riprende la cornice delle introduzioni con un paesaggio SVG originale. Il libro WebGL si sposta verso il centro durante lo scorrimento. Si apre anche con click, tocco o tastiera. Il collegamento alle storie resta disponibile con movimento ridotto. Stessa regia sui due ingressi. Nessuna nuova dipendenza. Aggiornata la versione della cache.
+
+[Desktop](docs/home-notturno.jpg) · [Telefono](docs/home-verticale.jpg)
+
+Controlli locali in Chrome Windows con risorse esterne disattivate. Schermate a 1440 × 900, 768 × 1024, 390 × 844, 375 × 740 e 844 × 390 senza eccedenze orizzontali. Apertura, ritorno con freccia, accesso ai 25 casi, avvio dell’anteprima e lettura statica. Safari reale, Android fisico e resa dei font remoti ancora da verificare.
+
+---
+
 # Teatro inciso · revisione successiva al merge della PR 6
 
 Base verificata bec2136. Branch feature/teatro-inciso. Le note dopo il separatore documentano la precedente versione del libro.

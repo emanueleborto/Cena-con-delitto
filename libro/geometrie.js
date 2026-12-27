@@ -28,16 +28,12 @@ window.Legatoria=(()=>{
   }
  }
  function flat(x,z,y,w,d,c,t=0){quad([x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2],c,t)}
- const gold=0xc6a267,ink=0x202136,skin=0x291e28,paper=0xeed8ac;
+ const gold=0xc6a267,ink=0x202136,skin=0x391222,paper=0xeed8ac;
  function board(top){
    box(1.7,-.115,0,3.4,.112,4.78,skin,1);
    if(top)flat(1.7,0,0,3.398,4.779,0xffffff,2);
    flat(1.7,0,-.116,3.3,4.65,0x542a37,1);
-   for(let z of [-2.32,2.32]){
-     box(3.21,-.12,z,.36,.132,.138,gold,3);box(3.34,-.122,z*.952,.12,.134,.33,gold,3);
-     box(.15,-.12,z,.3,.135,.135,gold,3);
-   }
-   for(let k=0;k<52;k++)box(.115,.001,-2.21+k*.086,.016,.009,.057,0xc0a37c,3);
+
  }
  start("back");board(false);
  start("front");board(true);
@@ -45,14 +41,18 @@ window.Legatoria=(()=>{
  for(let i=0;i<18;i++){
   const arc=(n,z)=>[-.20*Math.sin(n*pi/18),.203+.314*Math.cos(n*pi/18),z];
   quad(arc(i,-2.38),arc(i,2.38),arc(i+1,2.38),arc(i+1,-2.38),skin,1);
-  for(let z of [-2.2,-1.86,-.93,.93,1.86,2.2]){
-   const band=(n,k)=>{let p=arc(n,k);p[0]-=.014;return p};
-   quad(band(i,z),band(i,z+.047),band(i+1,z+.047),band(i+1,z),gold,3)
+  for(const z of [-2.08,-1.34,0,1.34,2.08]){
+   const band=(n,k,r)=>{const a=n*pi/18;return [-(.20+r)*Math.sin(a),.203+(.314+r)*Math.cos(a),z+k]};
+   const edge=[-.088,-.068,-.04,.04,.068,.088],relief=[0,.022,.034,.034,.022,0];
+   for(let j=0;j<5;j++){
+    const at=(n,k)=>band(n,edge[k],relief[k]);
+    quad(at(i,j),at(i,j+1),at(i+1,j+1),at(i+1,j),j%2?gold:0x591e30,j%2?3:1);
+   }
   }
  }
  start("block");
  box(1.65,0,0,3.245,.32,4.56,paper,4);
- for(let j=0;j<20;j++)box(1.656,j*.016,0,3.25+rand()*.023,.011,4.56+rand()*.036,j%3?0xe1c79f:0xbd956d,4);
+ for(let j=0;j<20;j++)box(1.656,j*.016,0,3.25+rand()*.023,.011,4.56+rand()*.036,j%3?0xe0b976:0xa37239,4);
  start("leaf");
  for(let j=0;j<48;j++){
    const p=(n,z)=>[.018+n*3.27/48,0,z];
@@ -109,6 +109,12 @@ window.Legatoria=(()=>{
  for(let d of [-1,1]){box(d*.207,0,-.662,.046,.68,.106,sand);box(d*.285,.37,-.69,.06,.12,.08,light,8)}
  box(0,.66,-.665,.54,.055,.18,sand);
  for(let k=0;k<3;k++)box(0,k*.045,-.45-k*.085,.61-k*.06,.047,.18,sand);
+ // Battenti incernierati agli stipiti.
+ start("door");
+ box(.081,0,0,.162,.584,.024,skin);
+ for(let x of [.018,.144])box(x,.028,.014,.009,.53,.008,gold,3);
+ for(let y of [.028,.26,.56])box(.081,y,.014,.132,.009,.008,gold,3);
+ box(.128,.253,.023,.022,.03,.018,gold,3);
  start("gate");
  for(let d of [-1,1]){
    tower(d*.9,.94,.255,1.02,stone);box(.6*d,0,.94,.28,1.06,.36,sand,6);
@@ -151,6 +157,12 @@ window.Legatoria=(()=>{
    cone(x,0,z,.138,.096,.52,8,marble);cone(x,.52,z,.12,.19,.085,8,trim);
    cone(x,.6,z,.11,.01,.23,7,light,8);
  }
+ box(0,1.779,-.27,3.87,.034,.044,trim,3);
+ for(let j=0;j<36;j++){
+  const p=(n,r)=>[r*Math.cos(n*pi/18),2.015+r*Math.sin(n*pi/18),-.259];
+  quad(p(j,.136),p(j,.158),p(j+1,.158),p(j+1,.136),light,9);
+  if(j%3===0)quad(p(j,.171),p(j+.42,.171),p(j+.25,.205),p(j+.22,.205),gold,3)
+ }
  start("spire");
  for(let j=0;j<9;j++){
   let a=j*2*pi/9,x=Math.cos(a)*1.48,z=Math.sin(a)*.95-.4;
@@ -182,6 +194,9 @@ window.Legatoria=(()=>{
  start("rune");
  const rune=(x,y,u,v)=>quad([x,y,0],[x+.023,y,0],[u+.023,v,0],[u,v,0],0xffda96,9);
  rune(0,0,0,.32);rune(-.1,.19,0,.32);rune(0,.32,.1,.19);rune(-.1,.19,0,.08);rune(0,.08,.1,.19);
+ start("dust");
+ quad([0,.058,0],[.012,0,0],[0,-.058,0],[-.012,0,0],0xffdea6,9);
+ quad([0,.009,0],[.038,0,0],[0,-.009,0],[-.038,0,0],0xffdea6,9);
  start("seal");cone(0,0,0,.31,.25,.125,22,0x9b2b35);
  start("moon");for(let j=0;j<48;j++){
  const p=k=>[Math.cos(k*pi/24),Math.sin(k*pi/24),0];
