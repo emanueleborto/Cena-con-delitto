@@ -41,7 +41,7 @@ window.Legatoria=(()=>{
  for(let i=0;i<18;i++){
   const arc=(n,z)=>[-.20*Math.sin(n*pi/18),.203+.314*Math.cos(n*pi/18),z];
   quad(arc(i,-2.38),arc(i,2.38),arc(i+1,2.38),arc(i+1,-2.38),skin,1);
-  for(let z of [-1.95,1.95]){
+  for(let z of [-2.06,-1.95,1.90,2.01]){
    const band=(n,k)=>{let p=arc(n,k);p[0]-=.014;return p};
    quad(band(i,z),band(i,z+.047),band(i+1,z+.047),band(i+1,z),gold,3)
   }
