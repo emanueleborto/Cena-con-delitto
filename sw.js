@@ -14,7 +14,8 @@ async function fromNet(req, key) {
 self.addEventListener("fetch", e => {
   const req = e.request, u = new URL(req.url), own = u.origin === location.origin;
   if (req.method !== "GET" || (!own && !FONTS.includes(u.hostname))) return;
-  const key = req.mode === "navigate" ? "./" : req;
+  const preview = new URL("anteprima/", self.registration.scope);
+  const key = req.mode === "navigate" ? (u.pathname.startsWith(preview.pathname) ? preview.href : "./") : req;
   e.respondWith((async () => {
     const saved = await caches.match(key, { ignoreSearch: own });
     if (!saved) return fromNet(req, key);
