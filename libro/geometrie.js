@@ -28,7 +28,7 @@ window.Legatoria=(()=>{
   }
  }
  function flat(x,z,y,w,d,c,t=0){quad([x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2],c,t)}
- const gold=0xc6a267,ink=0x202136,skin=0x291e28,paper=0xeed8ac;
+ const gold=0xc6a267,ink=0x202136,skin=0x391222,paper=0xeed8ac;
  function board(top){
    box(1.7,-.115,0,3.4,.112,4.78,skin,1);
    if(top)flat(1.7,0,0,3.398,4.779,0xffffff,2);
@@ -41,14 +41,18 @@ window.Legatoria=(()=>{
  for(let i=0;i<18;i++){
   const arc=(n,z)=>[-.20*Math.sin(n*pi/18),.203+.314*Math.cos(n*pi/18),z];
   quad(arc(i,-2.38),arc(i,2.38),arc(i+1,2.38),arc(i+1,-2.38),skin,1);
-  for(let z of [-2.06,-1.95,1.90,2.01]){
-   const band=(n,k)=>{let p=arc(n,k);p[0]-=.014;return p};
-   quad(band(i,z),band(i,z+.047),band(i+1,z+.047),band(i+1,z),gold,3)
+  for(const z of [-2.08,-1.34,0,1.34,2.08]){
+   const band=(n,k,r)=>{const a=n*pi/18;return [-(.20+r)*Math.sin(a),.203+(.314+r)*Math.cos(a),z+k]};
+   const edge=[-.088,-.068,-.04,.04,.068,.088],relief=[0,.022,.034,.034,.022,0];
+   for(let j=0;j<5;j++){
+    const at=(n,k)=>band(n,edge[k],relief[k]);
+    quad(at(i,j),at(i,j+1),at(i+1,j+1),at(i+1,j),j%2?gold:0x591e30,j%2?3:1);
+   }
   }
  }
  start("block");
  box(1.65,0,0,3.245,.32,4.56,paper,4);
- for(let j=0;j<20;j++)box(1.656,j*.016,0,3.25+rand()*.023,.011,4.56+rand()*.036,j%3?0xe1c79f:0xbd956d,4);
+ for(let j=0;j<20;j++)box(1.656,j*.016,0,3.25+rand()*.023,.011,4.56+rand()*.036,j%3?0xe0b976:0xa37239,4);
  start("leaf");
  for(let j=0;j<48;j++){
    const p=(n,z)=>[.018+n*3.27/48,0,z];

@@ -50,12 +50,12 @@ void main(){
  float rough=.78,metal=0.,shine=0.;
  if(K==2.){
    vec3 al=texture(cover,tex).rgb;
-   float line=smoothstep(.35,.8,al.r);
+   float line=smoothstep(.18,.70,al.g);
    base=al*vec3(1.,.96,.97);
    metal=line*.73;rough=.57-.23*line;
    vec2 slope=vec2(dFdx(al.r),dFdy(al.r));
    N=normalize(N+vec3(-slope.x,0.,slope.y)*.41);
-   shine=line*lit*(.35+1.25*exp(-abs(tex.y+tex.x*.25-lit*1.3)*8.));
+   shine=line*(.11+.17*exp(-abs(tex.x+.4*tex.y-.64-.32*sin(tick*.58))*10.))+line*lit*(.35+1.25*exp(-abs(tex.y+tex.x*.25-lit*1.3)*8.));
  }
  if(K==3.){metal=.82;rough=.34;}
  if(K==4.)base*=.93+.055*cos(650.*P.y);
