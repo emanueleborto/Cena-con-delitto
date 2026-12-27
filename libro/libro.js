@@ -61,7 +61,7 @@ window.Libro=(()=>{
     ${panorama()}<div class="lbAir" aria-hidden="true"></div>
     <div class="orbita" aria-hidden="true"><i>✦</i><i>✧</i></div>
     <canvas aria-hidden="true"></canvas>
-    <div class="lbStatic"><img src="${image('cuoio.webp')}" alt="Il libro dei misteri, rilegato in pelle con una chiave dorata"></div>
+    <div class="lbStatic"><img src="${image('sigillo.svg')}" alt="Libro in pelle bordeaux con il logo di Cena con delitto"></div>
     <div class="lbHead"><span>Il libro delle storie</span><h1>Cena <em>con</em> <br>Delitto</h1><p>Ogni storia nasconde un segreto.</p></div>
     <div class="lbStart"><a href="#storie">Scegli la tua storia ↗</a><button data-lb="1"><span aria-hidden="true">↓</span> Scorri per aprire</button></div>
     <button class="toccaLibro" data-lb="1" aria-label="Apri il libro"></button>
@@ -172,7 +172,7 @@ window.Libro=(()=>{
   const load=async file=>{const i=new Image();i.src=image(file);await i.decode();return i};
   async function boot(){
    try{
-    const [img,people,editions]=await Promise.all(["cuoio.webp","ritratti.webp","edizioni.webp"].map(load));if(signal.aborted)return;
+    const [img,people,editions]=await Promise.all(["sigillo.svg","ritratti.webp","edizioni.webp"].map(load));if(signal.aborted)return;
     g=Officina.create(canvas,quality);if(!g)return;g.texture("cover",img);
     g.texture("people",people);g.texture("end",editions);
     root.classList.add("enhanced");size();progress=goal=position();live=true;start();

@@ -33,11 +33,7 @@ window.Legatoria=(()=>{
    box(1.7,-.115,0,3.4,.112,4.78,skin,1);
    if(top)flat(1.7,0,0,3.398,4.779,0xffffff,2);
    flat(1.7,0,-.116,3.3,4.65,0x542a37,1);
-   for(let z of [-2.32,2.32]){
-     box(3.21,-.12,z,.36,.132,.138,gold,3);box(3.34,-.122,z*.952,.12,.134,.33,gold,3);
-     box(.15,-.12,z,.3,.135,.135,gold,3);
-   }
-   for(let k=0;k<52;k++)box(.115,.001,-2.21+k*.086,.016,.009,.057,0xc0a37c,3);
+
  }
  start("back");board(false);
  start("front");board(true);
@@ -45,7 +41,7 @@ window.Legatoria=(()=>{
  for(let i=0;i<18;i++){
   const arc=(n,z)=>[-.20*Math.sin(n*pi/18),.203+.314*Math.cos(n*pi/18),z];
   quad(arc(i,-2.38),arc(i,2.38),arc(i+1,2.38),arc(i+1,-2.38),skin,1);
-  for(let z of [-2.2,-1.86,-.93,.93,1.86,2.2]){
+  for(let z of [-1.95,1.95]){
    const band=(n,k)=>{let p=arc(n,k);p[0]-=.014;return p};
    quad(band(i,z),band(i,z+.047),band(i+1,z+.047),band(i+1,z),gold,3)
   }

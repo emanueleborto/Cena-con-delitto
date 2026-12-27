@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1080" viewBox="0 0 768 1080">
+ <defs>
+  <linearGradient id="pelle" x2=".85" y2="1">
+   <stop stop-color="#692c40"/><stop offset=".54" stop-color="#441828"/><stop offset="1" stop-color="#290f20"/>
+  </linearGradient>
+  <linearGradient id="piega">
+   <stop stop-color="#2f101c"/><stop offset=".43" stop-color="#a26c6d" stop-opacity=".22"/>
+   <stop offset=".78" stop-color="#120810" stop-opacity=".65"/><stop offset="1" stop-opacity="0"/>
+  </linearGradient>
+ </defs>
+ <rect width="768" height="1080" fill="url(#pelle)"/>
+ <rect width="65" height="1080" fill="url(#piega)"/>
+ <g transform="translate(244 400) scale(7)" color="#f0cd8b">
+  <circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/><path d="M26.6 22.4c0 2.7-1.9 4.6-4.1 4.6s-4.1-1.9-4.1-4.6c0-2.6 4.1-7.8 4.1-7.8s4.1 5.2 4.1 7.8Z" fill="#c8182f"/>
+ </g>
+</svg>
