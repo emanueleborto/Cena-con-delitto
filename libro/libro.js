@@ -19,12 +19,15 @@ window.Libro=(()=>{
   return `<section class="lb" aria-label="Il libro delle storie">
    <div class="lbScene">
     <div class="lbAir" aria-hidden="true"></div>
+    <div class="orbita" aria-hidden="true"><i>✦</i><i>✧</i></div>
     <canvas aria-hidden="true"></canvas>
     <div class="lbStatic"><img src="${image('cuoio.webp')}" alt="Il libro dei misteri, rilegato in pelle con una chiave dorata"></div>
     <div class="lbHead"><span>Il libro delle storie</span><h1>Cena con delitto</h1><p>Ogni storia nasconde un segreto.</p></div>
     <div class="lbStart"><button data-lb="1"><span aria-hidden="true">↓</span> Scorri per aprire</button><a href="#storie">Vai al catalogo ↗</a></div>
     <div class="lbCaption" hidden><span></span><h2></h2><p></p></div>
     <div class="lbFinal" hidden>${end}</div>
+    <label class="sfoglia"><input type="range" min="0" max="1000" value="0" aria-label="Sfoglia il libro"></label>
+    <a class="varco" hidden></a>
     <nav class="lbNav" aria-label="Capitoli"><button data-lb="prev" aria-label="Capitolo precedente">←</button><span aria-live="polite"></span><button data-lb="next" aria-label="Capitolo successivo">→</button><a href="#storie">Catalogo ↗</a></nav>
     <div class="lbFallback"><a href="#storie">Scegli la tua storia</a> · <a href="#regole">Come si gioca</a></div>
    </div>
@@ -44,10 +47,23 @@ window.Libro=(()=>{
   dispose=()=>{stop();abort.abort();g?.dispose();g=null};
   function simple(){
     stop();live=false;root.classList.remove("enhanced","running","ending");q(".lbHead").hidden=false;
-    q(".lbStart").hidden=true;cap.hidden=true;q(".lbFinal").hidden=true;g?.dispose();g=null;
+    q(".lbStart").hidden=true;cap.hidden=true;q(".lbFinal").hidden=true;q(".varco").hidden=true;g?.dispose();g=null;
   }
   media.addEventListener("change",()=>{simple();mount(opt)},{signal});
   if(opt.reduced()||media.matches||!window.Officina||!window.Regia||!window.Legatoria)return;
+  const range=q(".sfoglia input"),link=q(".varco");
+  let x=0,y=0,tx=0,ty=0;
+  range.addEventListener("input",()=>{
+    if(!live)return;
+    const pos=Number(range.value)/1000;
+    window.scrollTo({top:scrollY+root.getBoundingClientRect().top+span()*pos,behavior:"instant"});
+    goal=pos;start()
+  },{signal});
+  stage.addEventListener("pointermove",ev=>{
+    if(ev.pointerType!=="mouse"||!live)return;
+    tx=(ev.clientX/innerWidth-.5)*2;ty=1-2*ev.clientY/innerHeight;start()
+  },{signal,passive:true});
+  stage.addEventListener("pointerleave",()=>{tx=ty=0;start()},{signal});
   function show(k){
     if(previous===k)return;
     const [,chapter,title,line]=episodes[k];
@@ -61,6 +77,9 @@ window.Libro=(()=>{
     root.classList.toggle("running",k!==0);root.classList.toggle("ending",k===9);
     q(".lbNav span").textContent=chapter+" · "+title;
     q('.lbNav [data-lb=next]').setAttribute("aria-label",k===9?"Vai all’indice":"Capitolo successivo");
+    const route=({2:"castello",3:"castello",4:"olimpo",5:"lune",7:"olimpo"})[k];
+    link.hidden=!route;
+    if(route){link.href="#storia-"+route;link.textContent=k===7?"Scopri il caso arcano ↗":"Apri la storia ↗"}
     stage.dataset.chapter=k;
     if(k&&wasStart)q('[data-lb="next"]').focus({preventScroll:true});
     if(!k&&wasNav)q('[data-lb="1"]').focus({preventScroll:true});
@@ -85,9 +104,14 @@ window.Libro=(()=>{
     progress=Math.abs(delta)<.00008?goal:progress+delta*(1-Math.exp(-Math.min(dt,80)/(Math.abs(delta)>.13?53:103)));
     const k=[.049,.174,.322,.435,.539,.647,.761,.879,.956].reduce((i,v)=>i+(progress>=v),0);
     show(k);
-    Regia.render(g,progress,clock,canvas.width/canvas.height);
-    opt.sound(progress);
-    if(progress!==goal||progress<.085||progress>.75&&progress<.915||quality>0&&progress>.195&&progress<.64)start();
+    const f=1-Math.exp(-Math.min(dt,70)/150);
+    x+=(tx-x)*f;y+=(ty-y)*f;
+    range.value=Math.round(goal*1000);
+    range.setAttribute("aria-valuetext",episodes[k][2]);
+    stage.style.setProperty("--turn",progress*420+"deg");
+    Regia.render(g,progress,clock,canvas.width/canvas.height,x,y);
+    
+    if(Math.abs(tx-x)+Math.abs(ty-y)>.004||progress!==goal||progress<.085||progress>.75&&progress<.915||quality>0&&progress>.195&&progress<.64)start();
   };
   function start(){if(!raf&&live&&shown&&!document.hidden)raf=requestAnimationFrame(tick)}
   function scroll(){goal=position();start()}

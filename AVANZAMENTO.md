@@ -1,3 +1,32 @@
+# Teatro inciso · revisione successiva al merge della PR 6
+
+Base verificata bec2136. Branch feature/teatro-inciso. Le note dopo il separatore documentano la precedente versione del libro.
+
+## Immagini dal browser
+
+![Sei introduzioni](docs/sipario.jpg)
+
+![Il viaggio sul libro](docs/viaggio.jpg)
+
+![Il libro verticale](docs/verticale.jpg)
+
+![Otto scene dell’Olimpo su telefono simulato](docs/seq.jpg)
+
+## Modifiche
+
+- Una regia condivisa per le 25 introduzioni con apertura ad arco, movimento delle quinte, oggetti, segni celesti e didascalie. I testi, i dati, le sequenze e la maggior parte degli SVG sono quelli dei casi. Rielaborati in particolare il tempio sull’Olimpo, il palazzo a Venezia e il cielo di Valdombra.
+- Pausa, ripresa, scena precedente e successiva. Corretto il passaggio rapido fra due introduzioni. Sul libro il cursore sotto la testata permette di cambiare punto della storia. Il puntatore sposta leggermente la camera. I collegamenti dei mondi portano ai casi.
+- Rimosso il vecchio codice di sintesi, incluse atmosfere e suoni delle azioni. Cinque nuove partiture strumentali Web Audio, con tempi, voci, armonie e frasi differenti. Le storie variano trasposizione e punto di ingresso. Un solo volume, preferenza locale e avvio su gesto. Nessun file musicale esterno.
+- Nessuna dipendenza aggiunta. Cache aggiornata. Nessun cambiamento ai dati dei casi o alle regole.
+
+## Verifiche
+
+Chrome Windows con risorse esterne bloccate. Generazione HTML delle 206 scene dei 25 casi. Ispezione fotografica a campione e sequenza completa dell’Olimpo. Larghezze 390, 768 e 1440 px senza eccedenze orizzontali della home. Collegamento touch dal libro alle Tre Lune, pausa per 6,5 secondi, avanti, indietro e uscita. Cinque temi con segnale misurato e silenzio dopo la disattivazione. Controllato il selettore anche in anteprima.
+
+Restano da provare Safari e Android reali, ascolto su altoparlanti diversi, tutte le introduzioni a durata naturale e una partita completa.
+
+---
+
 # Il libro delle storie · 27 dicembre 2026
 
 Branch di revisione `feature/libro-delle-storie` dalla base `ec19a44`. Nessun rilascio su Pages. Per provare il branch servire la radice con un server HTTP statico e aprire / oppure /anteprima/. La seconda pagina ora richiede anche la cartella libro.
