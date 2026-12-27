@@ -42,6 +42,12 @@ uniform vec3 eye;
 uniform float tick,open,lit,world,fog,arcane,engraving;
 out vec4 outColor;
 float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+// Grana ancorata alla superficie e attenuata in lontananza.
+float fibra(vec2 p){
+ vec2 a=floor(p),u=fract(p);u=u*u*(3.-2.*u);
+ return mix(mix(hash(a),hash(a+vec2(1,0)),u.x),
+            mix(hash(a+vec2(0,1)),hash(a+vec2(1,1)),u.x),u.y)-.5;
+}
 void main(){
  vec3 N=normalize(cross(dFdx(P),dFdy(P))), V=normalize(eye-P);
  if(dot(V,N)<0.)N=-N;
@@ -52,19 +58,34 @@ void main(){
    vec3 al=texture(cover,tex).rgb;
    float line=smoothstep(.18,.70,al.g);
    base=al*vec3(1.,.96,.97);
+   vec2 pelle=tex*vec2(162.,228.);
+   float grain=fibra(pelle)*(1.-smoothstep(.65,2.1,length(fwidth(pelle))));
+   base*=1.+grain*.18+fibra(pelle*.13)*.077;
    metal=line*.73;rough=.57-.23*line;
    vec2 slope=vec2(dFdx(al.r),dFdy(al.r));
    N=normalize(N+vec3(-slope.x,0.,slope.y)*.41);
-   shine=line*(.11+.17*exp(-abs(tex.x+.4*tex.y-.64-.32*sin(tick*.58))*10.))+line*lit*(.35+1.25*exp(-abs(tex.y+tex.x*.25-lit*1.3)*8.));
+   float sweep=tex.x+.32*tex.y-.65-.71*sin(tick*.52+V.x*.7);
+   float foil=exp(-abs(sweep)*21.);
+   rough-=grain*.095;
+   shine=foil*line*.64+line*(.11+.17*exp(-abs(tex.x+.4*tex.y-.64-.32*sin(tick*.58))*10.))+line*lit*(.35+1.25*exp(-abs(tex.y+tex.x*.25-lit*1.3)*8.));
  }
  if(K==3.){metal=.82;rough=.34;}
- if(K==4.)base*=.93+.055*cos(650.*P.y);
+ if(K==4.){
+   float layer=P.y*510.+.8*sin(5.*P.x+3.*P.z);
+   base*=.91+.083*cos(layer)*(1.-smoothstep(.8,3.,fwidth(layer)));
+   base+=vec3(.07,.035,.01)*smoothstep(.86,1.,cos(layer*.22));
+ }
  if(K==5.){
   base=mix(base,vec3(.112,.112,.23),arcane);float g=abs(P.x);
   base*=.79+.21*smoothstep(.0,.44,g);
   base*=1.-.40*world*exp(-dot(P.xz,P.xz)*.34);
   if(tex.x>.92||tex.y<.03||tex.y>.97)base*=.94;
 
+  vec2 paper=tex*vec2(125.,195.);
+  base*=1.+.046*fibra(paper*.16)+.055*fibra(paper)*(1.-smoothstep(.6,2.,length(fwidth(paper))));
+  base+=vec3(1.,.57,.18)*lit*exp(-g*1.72)*.66;
+  float ring=length(P.xz);
+  base+=arcane*vec3(.41,.21,.56)*exp(-abs(ring-1.6-.42*sin(tick*1.52))*5.);
   if(engraving>.001){
    vec2 xy=(tex-.5)*vec2(.711,1.);
    float radius=length(xy),phi=atan(xy.y,xy.x+.00001);
@@ -98,6 +119,9 @@ void main(){
  if(K==11.){float r=length(tex-.5)*2.;if(r>=1.)discard;rgb=mix(C,vec3(.86,.74,.57),smoothstep(.0,1.,r));}
  if(K==10.)rgb=texture(cover,tex).rgb;
  if(K==6.||K==7.||K==0.){
+   float stone=fibra((P.xy+P.zy*vec2(.81,.17))*18.);
+   rgb*=1.+stone*.12;
+   rgb+=vec3(.12,.059,.03)*world*exp(-abs(P.y-.18)*4.)*max(N.y,0.);
    float h=dot(rgb,vec3(.25,.55,.2));
    vec3 tint=mix(vec3(.063,.099,.19),vec3(.92,.56,.37),smoothstep(.06,.68,h));
    rgb=mix(rgb,tint,.34);
